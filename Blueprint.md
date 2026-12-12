@@ -216,8 +216,29 @@ lemmas below then force `h = id`.
   of order `e`, both fixing a place, is a power of it (`exists_eq_pow_of_commute`).
 - (G1, done) `LocAn/UniqueReduction.lean`: `InnerRigid` (a K-automorphism of `Spec Γ(U)` inducing an
   inner automorphism of `Π_U` is the identity) ⇒ uniqueness (`eq_of_isConjInduced_of_innerRigid`).
-- (G2–G3, open) π₁ glue for `InnerRigid`: cusps fixed;
-  centralising lift, fixed place above a cusp, ramified cover of index divisible by the order.
+- (G2–G3, done) π₁ glue for `InnerRigid`: `LocAn/InnerRigidGalois.lean` (cusps fixed,
+  centralising lift, fixed place above a cusp; `eq_of_chartHom_conj`) and
+  `LocAn/InnerRigidAffine.lean` (**`innerRigid`**, for slim `G_K`: number fields and finite
+  extensions of `ℚ_p`, `isSlimGk_padic`). Proper curves: `LocAn/UniqueProperNF.lean`,
+  `LocAn/UniqueProperMLF.lean`.
+- (Uniqueness half, done) `LocAn/UniqueNF.lean`: **`relIsomDGC_unique_numberField`**,
+  **`relIsomDGC_unique_padic`** (`RelIsomDGC.Unique`, unconditional).
+- (Thm C profinite, done) `LocAn/ThmC.lean`, `LocAn/ThmCMLF.lean`: points are determined by their
+  sections for curves of geometric genus `≠ 0` over finite extensions of `ℚ_p` (`*_padic`), number
+  fields (`*_numberField`) and subfields of finite extensions of `ℚ_p` (`*_of_padicExt`), with no
+  Kummer-faithfulness hypothesis (MR5's `jacDivFree_padic`, `jacDivFree_numberField`,
+  `jacDivFree_of_padicExt`). Open: subfields of finitely generated extensions of `ℚ_p` ([LocAn]
+  Def. 15.4(i)).
+- (S8 skeleton) `LocAn/ExistsAssembly.lean`: **`relIsomDGC_exists_mlf`**,
+  **`relIsomDGC_exists_numberField`** derive the existence half `RelIsomDGC.Exists` (MR8's
+  `hDGC`) from three explicit theorem arguments. These are the open MR7 debts:
+  1. **`ExistsProperMLF p`** (S4–S7, T6/T7): existence for *proper* hyperbolic curves over every
+     finite extension of `ℚ_p` ([TopSurr] Thm 4.12, [LocAn] §§7–14);
+  2. **`AffineReduction p`** (S8/T8 + glue G): over finite extensions of `ℚ_p`, the proper case
+     implies the general case (cusp preservation, filling cusps, cover argument before [LocAn]
+     Thm 14.1);
+  3. **`DescentNF p`** (S1, [LocAn] Cor. 15.5): existence over a finite extension `L ⊇ K` of `ℚ_p`
+     implies existence over the number field `K`.
 
 ### MR3 — [AbsTopI] Lemma 4.5 (v), cusp preservation (`CurvesJacobian/CuspChar/`, plan `iut-scratch/multiradial/MR3-plan.md`)
 
