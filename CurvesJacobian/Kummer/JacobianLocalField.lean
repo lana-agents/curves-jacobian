@@ -21,6 +21,8 @@ reduce to this case. For the Jacobian `J = jacK` of a curve `X` with a rational 
 * **`jacDivFree_padic`**: `JacDivFree X σ hσ k` for `k` a finite extension of `ℚ_p` given as
   `[Algebra ℚ_[p] k] [FiniteDimensional ℚ_[p] k]` (`k ↪ L` with `L` a proper normed field,
   `Padic.exists_localField_of_finiteDimensional`); `isKummerFaithfulJac_curveGaloisData_padic`;
+* **`jacDivFree_of_padicExt`**: `JacDivFree X σ hσ k` for `k` a subfield of a finite extension
+  `L` of `ℚ_p` (`[Algebra k L] [Algebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L]`);
 * **`jacDivFree_numberField`**: `JacDivFree X σ hσ k` for a number field `k`
   (`k ↪ L` with `L / ℚ_2` finite, `NumberField.exists_localField`, and `JacDivFree.of_ext`);
 * the curve forms of [AbsTopIII] Prop. 1.6(ii), (iii) and Prop. 1.8(i) "if" over number fields
@@ -73,6 +75,15 @@ theorem jacDivFree_padic (p : ℕ) [Fact p.Prime] [Algebra ℚ_[p] k] [FiniteDim
   obtain ⟨L, _, _, _, ⟨f⟩⟩ := Padic.exists_localField_of_finiteDimensional p k
   letI : Algebra k L := f.toAlgebra
   exact JacDivFree.of_ext L (jacDivFree_of_properSpace X σ hσ L)
+
+/-- **`⋂_N N · J(k) = 0` for a subfield `k` of a finite extension `L` of `ℚ_p`**
+(`k ↪ L ↪ L'` with `L'` a proper normed field, `Padic.exists_localField_of_finiteDimensional`).
+For example a number field `k` inside a finite extension of `ℚ_p`. -/
+theorem jacDivFree_of_padicExt (p : ℕ) [Fact p.Prime] (L : Type u) [Field L] [Algebra k L]
+    [Algebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L] : JacDivFree X σ hσ k := by
+  obtain ⟨L', _, _, _, ⟨f⟩⟩ := Padic.exists_localField_of_finiteDimensional p L
+  letI : Algebra k L' := (f.comp (algebraMap k L)).toAlgebra
+  exact JacDivFree.of_ext L' (jacDivFree_of_properSpace X σ hσ L')
 
 /-- **`⋂_N N · J(k) = 0` over a number field `k`** ([AbsTopIII] Rem. 1.5.4(i) for the Jacobian). -/
 theorem jacDivFree_numberField [NumberField k] : JacDivFree X σ hσ k := by
