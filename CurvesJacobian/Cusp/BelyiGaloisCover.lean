@@ -183,7 +183,7 @@ theorem normal_range_fundamentalGroupMap_comp_of_normal (CX : HypCurve K)
   exact normal_map_comap_of_comm₂ _ _ _ _ (resGal_injective M) hcomm
     (normal_range_fundamentalGroupMap FV rfl) _ hS
 
-omit [CharZero Ω] [Algebra.IsAlgebraic M Ω] in
+omit [CharZero Ω] [Algebra.IsAlgebraic M Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] [IsSlimGk M' Ω] in
 /-- **The base change `V' = V ×_M M' ⟶ V ⟶ X` of a Galois cover to a finite extension `M'/M`
 normal over `K` is Galois.** -/
 theorem isGalois_coverObj_comp_of_normal (CX : HypCurve K)

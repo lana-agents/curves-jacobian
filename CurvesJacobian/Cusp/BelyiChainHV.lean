@@ -382,7 +382,7 @@ omit [Algebra.IsAlgebraic K Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 lemma coe_kappaGeom₂ (γ) : (kappaGeom₂ C hc κ hΔ γ : π₁ᵉᵗ(basePoint Ω CX hcX ≫
     baseChangeSpec K Ω Γ(CX.Xbar, CX.U))) = κ (geomToPi Ω C hc γ) := rfl
 
-omit [Algebra.IsAlgebraic K Ω] in
+omit [Algebra.IsAlgebraic K Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 lemma ker_kappaGeom₂
     (hker : ∀ σ ∈ (projGk Ω C hc).toMonoidHom.ker, κ σ = 1 ↔ σ ∈ allCuspsClosure₂ Ω C hc) :
     (kappaGeom₂ C hc κ hΔ).toMonoidHom.ker = (geomFillTop₂ Ω C).toMonoidHom.ker := by
@@ -392,7 +392,7 @@ lemma ker_kappaGeom₂
   exact ⟨fun h ↦ (coe_kappaGeom₂ C hc κ hΔ γ).symm.trans (congrArg Subtype.val h),
     fun h ↦ Subtype.ext ((coe_kappaGeom₂ C hc κ hΔ γ).trans h)⟩
 
-omit [Algebra.IsAlgebraic K Ω] in
+omit [Algebra.IsAlgebraic K Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 lemma range_kappaGeom₂ : Set.range (kappaGeom₂ C hc κ hΔ) =
     {x : (projGk Ω CX hcX).toMonoidHom.ker | ∃ σ ∈ (projGk Ω C hc).toMonoidHom.ker, κ σ = x} := by
   refine Set.ext fun x ↦ ?_
