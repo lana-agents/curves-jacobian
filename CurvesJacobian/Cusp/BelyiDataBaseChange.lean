@@ -339,7 +339,7 @@ theorem exists_bcFV (hgen : ∀ (S : CommRingCat.{u}) (v w : CommRingCat.of M' �
       FV' ≫ Spec.map ((bcπ K₀ K CX₀.Xbar).appLE CX₀.U (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U) le_rfl) =
         Spec.map ((bcπ M₀ M' Xv).appLE Uv (bcπ M₀ M' Xv ⁻¹ᵁ Uv) le_rfl) ≫ FV ∧
       (haveI : IsIntegral (Spec Γ(bcX K₀ K CX₀.Xbar, bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U)) :=
-          isIntegral_specSections (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)
+          isIntegral_specSections (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀);
         IsGalois (coverObj FV')) := by
   -- the two base-change squares
   have SV := isPullback_specΓ (bcπ M₀ M' Xv) (isPullback_bcπ M₀ M' Xv) rfl hUv
@@ -559,13 +559,15 @@ theorem hasGaloisBelyiData_bcExt (CX₀ : HypCurve K₀) (hcX₀ : (CX₀.U : Se
   have e1 : ∀ t, hVa₀.fromSpec
       (Spec.map ((bcπ M₀ M D₀.CW.Xbar).appLE _ (bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW (Fin.last D₀.r))
         le_rfl) t) = bcπ M₀ M D₀.CW.Xbar (hVa.fromSpec t) := fun t ↦ by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
-    exact congrArg (fun φ ↦ φ t) (IsAffineOpen.SpecMap_appLE_fromSpec _ hVa₀ hVa le_rfl)
+    rw [← Scheme.Hom.comp_apply]
+    exact (congrArg (fun φ ↦ φ t) (IsAffineOpen.SpecMap_appLE_fromSpec _ hVa₀ hVa le_rfl)).trans
+      (Scheme.Hom.comp_apply _ _ t)
   have e2 : ∀ s, hX.fromSpec
       (Spec.map ((bcπ K₀ K CX₀.Xbar).appLE CX₀.U (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U) le_rfl) s) =
         bcπ K₀ K CX₀.Xbar (hXK.fromSpec s) := fun s ↦ by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
-    exact congrArg (fun φ ↦ φ s) (IsAffineOpen.SpecMap_appLE_fromSpec _ hX hXK le_rfl)
+    rw [← Scheme.Hom.comp_apply]
+    exact (congrArg (fun φ ↦ φ s) (IsAffineOpen.SpecMap_appLE_fromSpec _ hX hXK le_rfl)).trans
+      (Scheme.Hom.comp_apply _ _ s)
   change bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW ⟨D₀.r - m, by omega⟩ =
     hVa.fromSpec ''ᵁ (FV' ⁻¹ᵁ (hXK.fromSpec ⁻¹ᵁ (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀)))
   have k : ∀ t, D₀.FV (Spec.map ((bcπ M₀ M D₀.CW.Xbar).appLE _
