@@ -66,7 +66,7 @@ end AlgebraicGeometry.FiniteEtale
 
 namespace CurvesJacobian.Cusp.GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A) (hDGC : RelIsomDGC.Exists D.M) {P' : Subgroup D.Nrm}
@@ -170,7 +170,7 @@ theorem exists_toGk_enlPhi : ∃ c : π₁ᵉᵗ(sK), ∀ e : D.enlE₁ hDGC hre
   refine ⟨D.g₀ * c, fun e ↦ ?_⟩
   change a e = (D.g₀ * c) * b e * (D.g₀ * c)⁻¹
   have hz : ((D.g₀ * c) * b e)⁻¹ * a e * (D.g₀ * c) = 1 := by
-    refine isSlim_Gk (K := K) Ω ⟨_, hopen⟩ _ ?_
+    refine IsSlimGk.isSlim (K := K) (Ω := Ω) ⟨_, hopen⟩ _ ?_
     rintro _ ⟨m, hm, rfl⟩
     have hmE : m ∈ D.enlE₁ hDGC hrel :=
       coverSubgroup_le_quot (ρ := D.enlCoverAut hDGC hrel) (D.enlPt_spec hDGC hrel) hm
@@ -224,7 +224,7 @@ lemma lineQuotCurveIso_spec_enlZ0 :
         Spec.map (CommRingCat.ofHom (algebraMap K (D.enlM₀ hDGC hrel))) :=
   D.coverIso_spec_enlZ0 hDGC hrel
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] [IsAlgClosed Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] [IsAlgClosed Ω] [CharZero Ω] in
 /-- `Spec K ⟶ Spec K` is the identity. -/
 lemma specMap_algebraMap_self_enl : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 _ := by
   rw [Algebra.algebraMap_self]
@@ -235,6 +235,7 @@ theorem exists_projGk_enlZ0PiEquiv :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
     haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∃ c : π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K Ω))), ∀ γ,
       projGk Ω (D.enlL hDGC hrel) (D.enlL_cusp hDGC hrel)
         ((D.enlZ0PiEquiv hDGC hrel γ : D.enlE₁ hDGC hrel) : π₁ᵉᵗ(D.enlEta hDGC hrel)) =
@@ -242,6 +243,7 @@ theorem exists_projGk_enlZ0PiEquiv :
           (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel) γ) * c⁻¹ := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   have hF : ((lineQuotCurveIso K (D.enlT hDGC hrel) (D.enlH hDGC hrel) (D.enlH_ne_zero hDGC hrel)
       (D.finite_enlT hDGC hrel) (D.enlH_etale hDGC hrel) (D.enlRho hDGC hrel)
@@ -265,12 +267,14 @@ theorem exists_toGk_enlPhi_enlZ0 :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
     haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∃ g₀' : π₁ᵉᵗ(sK), ∀ γ,
       toGk A ((D.enlPhi hDGC hrel hPP' (D.enlZ0PiEquiv hDGC hrel γ) : D.Nrm) : A.grp) =
         g₀' * resGal K Ω (D.enlM₀ hDGC hrel)
           (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel) γ) * g₀'⁻¹ := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   obtain ⟨c', hc'⟩ := D.exists_toGk_enlPhi hDGC hrel hPP'
   obtain ⟨c, hc⟩ := D.exists_projGk_enlZ0PiEquiv hDGC hrel
@@ -282,13 +286,15 @@ theorem exists_toGk_enlPhi_enlZ0 :
 theorem mem_ker_projGk_enlZ0_iff :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∀ γ, γ ∈ (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel)).toMonoidHom.ker ↔
       ((D.enlPhi hDGC hrel hPP' (D.enlZ0PiEquiv hDGC hrel γ) : D.Nrm) : A.grp) ∈ A.Delta := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI : FiniteDimensional K (D.enlM₀ hDGC hrel) :=
-    Module.Finite.of_restrictScalars_finite ℚ K (D.enlM₀ hDGC hrel)
+    inferInstance
   intro γ
   obtain ⟨g, hg⟩ := D.exists_toGk_enlPhi_enlZ0 hDGC hrel hPP'
   rw [MonoidHom.mem_ker]

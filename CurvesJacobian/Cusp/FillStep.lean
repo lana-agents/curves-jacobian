@@ -104,7 +104,7 @@ end Group
 
 /-! ### Cuspidal inertia under filling -/
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)
@@ -113,7 +113,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 
 set_option backward.isDefEq.respectTransparency false
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] in
 /-- Places centred on a smaller open are centred on a larger one. -/
 lemma isCentredOn_mono {V V' : (geomCurve Ω C).Opens} [Nonempty V] [Nonempty V'] (hV : V ≤ V')
     {W : ValuationSubring (FFClosure (geomCurve Ω C))}
@@ -139,6 +139,7 @@ abbrev geomFill := fundamentalGroupMap
 
 omit [Nonempty (baseChangeOpen K Ω U')] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 include hc' in
+omit [IsSlimGk K Ω] in
 lemma basePoint_iso_homOfLE :
     (basePoint Ω C hc ≫ (specTensorIsoBaseChangeOpen K Ω (isAffineOpen_U C hc)).hom) ≫
       (geomCurve Ω C).homOfLE (baseChangeOpen_mono K Ω h) = fillPoint Ω C hc h ≫
@@ -168,11 +169,13 @@ def geomToPiFill (g : π₁ᵉᵗ(specPoint (geomData Ω C).L (FFClosure (geomCu
       (fillPoint Ω C hc h)).symm (autContinuousMulEquivOfIso (fillPointIso Ω C hc h hc') g))
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 lemma geomToPiFill_mul (a b) : geomToPiFill Ω C hc h hc' (a * b) =
     geomToPiFill Ω C hc h hc' a * geomToPiFill Ω C hc h hc' b := by
   simp only [geomToPiFill, map_mul]
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillMap_fundamentalGroupMap_baseChangeSpec (δ) :
     fillMap Ω C hc h (fundamentalGroupMap (baseChangeSpec K Ω Γ(C.Xbar, C.U))
       (rfl : basePoint Ω C hc ≫ _ = _) δ) =
@@ -192,6 +195,7 @@ lemma fillMap_fundamentalGroupMap_baseChangeSpec (δ) :
   exact congrArg (fun φ : _ →ₜ* _ ↦ φ δ) (c1.symm.trans (c3.trans c2))
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fundamentalGroupMap_homOfLE_specTensorIso (δ) :
     fundamentalGroupMap ((geomCurve Ω C).homOfLE (baseChangeOpen_mono K Ω h))
       (basePoint_iso_homOfLE Ω C hc h hc')
@@ -214,6 +218,7 @@ lemma fundamentalGroupMap_homOfLE_specTensorIso (δ) :
     (Category.assoc (basePoint Ω C hc) _ _).symm
   exact congrArg (fun φ : _ →ₜ* _ ↦ φ δ) (c1.symm.trans (c3.trans c2))
 
+omit [IsSlimGk K Ω] in
 /-- **`fillMap ∘ geomToPi = geomToPiFill ∘ geomFill`.** -/
 theorem fillMap_geomToPi (g) :
     fillMap Ω C hc h (geomToPi Ω C hc g) = geomToPiFill Ω C hc h hc' (geomFill Ω C h g) := by
@@ -238,6 +243,7 @@ theorem fillMap_geomToPi (g) :
 variable (hyp : haveI := IsCurveOver.isIntegral K C.Xbar
     2 < 2 * Anabelian.curveGenus K C.Xbar + cuspDegree K C.Xbar U')
 
+omit [IsSlimGk K Ω] in
 /-- **Base point change and `geomToPi`**: for an isomorphism of fibre functors `α₀` of
 `Spec (Ω ⊗ Γ(U'))` from the base point of the curve `(X̄, U')` to `fillPoint`, the induced
 isomorphism `Π_{U'}(basePoint) ≃ Π_{U'}(fillPoint)` maps `geomToPi` of `(X̄, U')` to a conjugate
@@ -283,6 +289,7 @@ theorem fillTransport_geomToPi
   change β'' (τ * _ * τ⁻¹) = β'' τ * β'' _ * (β'' τ)⁻¹
   rw [map_mul, map_mul, map_inv]
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia groups of `Π_{U'}` come from `Π_U`**: after the change of base point of
 `fillTransport_geomToPi`, every cuspidal inertia group of the curve `(X̄, U')` is the image under
 `fillMap : Π_U ↠ Π_{U'}` of a cuspidal inertia group of `Π_U`. -/
@@ -338,7 +345,7 @@ theorem exists_mem_arithCusps_map_fillMap
 
 section Step
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
   [Nonempty (baseChangeOpen K Ω U')] in
 lemma specMap_resAlg_comp {U₁ U₂ : C.Xbar.Opens} (h₁ : C.U ≤ U₁) (h₂ : U₁ ≤ U₂) :
     Spec.map (CommRingCat.ofHom (resAlg K h₁).toRingHom) ≫
@@ -361,6 +368,7 @@ variable {U₁ U₂ : C.Xbar.Opens} (h₁ : C.U ≤ U₁) (h₂ : U₁ ≤ U₂)
     2 < 2 * Anabelian.curveGenus K C.Xbar + cuspDegree K C.Xbar U₂)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillPoint_step :
     (fillPoint Ω C hc h₁ ≫ baseChangeSpec K Ω Γ(C.Xbar, U₁)) ≫
         Spec.map (CommRingCat.ofHom (resAlg K h₂).toRingHom) =
@@ -374,6 +382,7 @@ def fillStepMap : π₁ᵉᵗ(fillPoint Ω C hc h₁ ≫ baseChangeSpec K Ω Γ(
     (fillPoint_step Ω C hc h₁ h₂)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_fillMap (γ) :
     fillStepMap Ω C hc h₁ h₂ (fillMap Ω C hc h₁ γ) = fillMap Ω C hc (h₁.trans h₂) γ := by
   change ((fillStepMap Ω C hc h₁ h₂).comp (fillMap Ω C hc h₁)) γ = _
@@ -383,6 +392,7 @@ lemma fillStepMap_fillMap (γ) :
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
 include hc₂ in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_surjective : Function.Surjective (fillStepMap Ω C hc h₁ h₂) := fun y ↦ by
   obtain ⟨γ, rfl⟩ := fillMap_surjective Ω C hc (h₁.trans h₂) hc₂ y
   exact ⟨_, fillStepMap_fillMap Ω C hc h₁ h₂ γ⟩
@@ -414,6 +424,7 @@ def fillTransport : π₁ᵉᵗ(basePoint Ω (fillCurve C h₁ hyp₁) hc₁ ≫
     (fillAlpha Ω C hc h₁ hc₁ hyp₁))
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma ker_projGkFill_eq_map : (projGkFill Ω C hc h₁).toMonoidHom.ker =
     (projGk Ω (fillCurve C h₁ hyp₁) hc₁).toMonoidHom.ker.map
       (fillTransport Ω C hc h₁ hc₁ hyp₁).toMulEquiv.toMonoidHom :=
@@ -421,6 +432,7 @@ lemma ker_projGkFill_eq_map : (projGkFill Ω C hc h₁).toMonoidHom.ker =
     (basePoint_spec₂ Ω (fillCurve C h₁ hyp₁) hc₁) (fillPoint_spec₂ Ω C hc h₁) _
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_fillTransport (γ) :
     fillStepMap Ω C hc h₁ h₂ (fillTransport Ω C hc h₁ hc₁ hyp₁ γ) =
       autContinuousMulEquivOfIso (fiberIsoMap (Spec.map (CommRingCat.ofHom

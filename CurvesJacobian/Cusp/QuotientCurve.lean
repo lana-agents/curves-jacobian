@@ -448,7 +448,7 @@ theorem connectedSpace_lineQuot (htr : Transcendental K t) :
   haveI := connectedSpace_coverRing K t h hh htr
   connectedSpace_qObj (coverAut K t h hh hfin he ρ hinv)
 
-variable [NumberField K] (htr : Transcendental K t)
+variable (htr : Transcendental K t)
 
 /-- **The quotient curve `Z₀`**: `W` as a hyperbolic curve over its constant field
 (`CurvesJacobian.Cusp.coverCurve` of the connected finite étale `W ⟶ Spec Γ(ℙ¹, D(h'))`). -/
@@ -459,7 +459,6 @@ noncomputable def lineQuotCurve :
   haveI := connectedSpace_lineQuot K t h hh hfin he ρ hinv htr
   coverCurve (lineCurve K h hh) (lineCurve_cusp K h hh) (lineQuotHom K t h hh hfin he ρ hinv)
 
-omit [NumberField K] in
 /-- The quotient curve has a cusp. -/
 theorem lineQuotCurve_cusp :
     ((lineQuotCurve K t h hh hfin he ρ hinv htr).U :
@@ -480,7 +479,7 @@ variable {Ω : Type u} [Field Ω] [IsSepClosed Ω]
   (η : Spec (.of Ω) ⟶ Spec (.of (quotCoverRing K t h)))
   {η' : Spec (.of Ω) ⟶ Spec Γ((lineCurve K h hh).Xbar, (lineCurve K h hh).U)}
 
-omit [NumberField K] [IsDomain R] in
+omit [IsDomain R] in
 /-- **`π₁ᵉᵗ(Spec R_{h'}) ≤ π₁ᵉᵗ(W)`** inside `π₁ᵉᵗ(Spec Γ(ℙ¹, D(h')))`. -/
 theorem coverSubgroup_le_lineQuot (hη : η ≫ quotLineCover K t h hh = η') :
     haveI := isFiniteEtale_lineCover K t h hh hfin he
@@ -489,7 +488,6 @@ theorem coverSubgroup_le_lineQuot (hη : η ≫ quotLineCover K t h hh = η') :
   haveI := isFiniteEtale_lineCover K t h hh hfin he
   coverSubgroup_le_quot hη
 
-omit [NumberField K] in
 include htr in
 /-- **`π₁ᵉᵗ(Spec R_{h'})` is normal in `π₁ᵉᵗ(W)`** (for `ρ` injective). -/
 theorem normal_coverSubgroup_lineQuot (hρ : Function.Injective ρ)
@@ -501,7 +499,6 @@ theorem normal_coverSubgroup_lineQuot (hρ : Function.Injective ρ)
   haveI := connectedSpace_coverRing K t h hh htr
   normal_coverSubgroup_quot hη (coverAut_injective K t h hh hfin he ρ hinv htr hρ)
 
-omit [NumberField K] in
 /-- **`π₁ᵉᵗ(W) ⧸ π₁ᵉᵗ(Spec R_{h'}) ≃* G`** (`CurvesJacobian.Cusp.coverSubgroupQuotEquiv`). -/
 noncomputable def lineQuotEquiv (hρ : Function.Injective ρ) (hη : η ≫ quotLineCover K t h hh = η') :
     haveI := isFiniteEtale_lineCover K t h hh hfin he

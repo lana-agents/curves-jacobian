@@ -98,7 +98,7 @@ end AlgebraicGeometry.FiniteEtale
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)
@@ -111,7 +111,7 @@ set_option backward.isDefEq.respectTransparency false
 
 /-! ### Ring maps of `Γ(U)` -/
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 lemma coverRing_comp_apply (F₁ F₂ : Spec Γ(C.Xbar, C.U) ⟶ Spec Γ(C.Xbar, C.U))
     (b : Γ(C.Xbar, C.U)) : coverRing C C (F₁ ≫ F₂) b = coverRing C C F₁ (coverRing C C F₂ b) := by
   have e : Spec.preimage (F₁ ≫ F₂) = Spec.preimage F₂ ≫ Spec.preimage F₁ :=
@@ -119,13 +119,13 @@ lemma coverRing_comp_apply (F₁ F₂ : Spec Γ(C.Xbar, C.U) ⟶ Spec Γ(C.Xbar,
       Spec.map_preimage])
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom e) b
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 lemma coverRing_id_apply (b : Γ(C.Xbar, C.U)) : coverRing C C (𝟙 _) b = b := by
   have e : Spec.preimage (𝟙 (Spec Γ(C.Xbar, C.U))) = 𝟙 _ :=
     Spec.map_injective (by rw [Spec.map_preimage, Spec.map_id])
   exact DFunLike.congr_fun (congrArg CommRingCat.Hom.hom e) b
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 include h in
 lemma resAlg_injective : Function.Injective (resAlg K h) := fun a b hab ↦ by
   haveI := IsCurveOver.isIntegral K C.Xbar
@@ -167,12 +167,12 @@ variable {F : Spec Γ(C.Xbar, C.U) ≅ Spec Γ(C.Xbar, C.U)}
   (hext : ∀ a : Γ(C.Xbar, U'), ∃ a', coverRing C C F.hom (resAlg K h a) = resAlg K h a')
   (hext' : ∀ a : Γ(C.Xbar, U'), ∃ a', coverRing C C F.inv (resAlg K h a) = resAlg K h a')
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 lemma coverRing_hom_inv (b : Γ(C.Xbar, C.U)) :
     coverRing C C F.hom (coverRing C C F.inv b) = b := by
   rw [← coverRing_comp_apply, F.hom_inv_id, coverRing_id_apply]
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 lemma coverRing_inv_hom (b : Γ(C.Xbar, C.U)) :
     coverRing C C F.inv (coverRing C C F.hom b) = b := by
   rw [← coverRing_comp_apply, F.inv_hom_id, coverRing_id_apply]
@@ -204,7 +204,7 @@ def extRing : Γ(C.Xbar, U') ≃+* Γ(C.Xbar, U') where
         resAlg K h (hext a).choose + resAlg K h (hext b).choose := map_add _ _ _
     rw [e4, ← e1, ← e2, ← e3, map_add, map_add])
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 lemma resAlg_extRing (a : Γ(C.Xbar, U')) :
     resAlg K h (extRing C h hext hext' a) = coverRing C C F.hom (resAlg K h a) :=
   (hext a).choose_spec.symm
@@ -224,7 +224,7 @@ def extIso : Spec Γ(C.Xbar, U') ≅ Spec Γ(C.Xbar, U') where
     ext a
     exact (extRing C h hext hext').symm_apply_apply a
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 /-- `res ∘ F' = F ∘ res` as morphisms `Spec Γ(U) ⟶ Spec Γ(U')`. -/
 lemma specRes_extIso :
     Spec.map (CommRingCat.ofHom (resAlg K h).toRingHom) ≫ (extIso C h hext hext').hom =
@@ -235,7 +235,7 @@ lemma specRes_extIso :
   ext a
   exact resAlg_extRing C h hext hext' a
 
-omit [NumberField K] in
+omit [CharZero K] [IsSlimGk K Ω] in
 /-- `F'` is over `K` if `F` is. -/
 lemma extIso_over (hF : F.hom ≫ sKU C = sKU C) :
     (extIso C h hext hext').hom ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, U'))) =
@@ -270,7 +270,7 @@ lemma eq_one_of_forall_commute_fill
   have h1 : projGkFill Ω C hc h z ∈ Subgroup.center _ := Subgroup.mem_center_iff.2 fun g ↦ by
     obtain ⟨w, rfl⟩ := hsurj g
     rw [← map_mul, ← map_mul, hz]
-  rw [(isSlim_Gk (K := K) Ω).center_eq_bot, Subgroup.mem_bot] at h1
+  rw [(IsSlimGk.isSlim (K := K) (Ω := Ω)).center_eq_bot, Subgroup.mem_bot] at h1
   have h2 : (⟨z, h1⟩ : (projGkFill Ω C hc h).toMonoidHom.ker) ∈ Subgroup.center _ :=
     Subgroup.mem_center_iff.2 fun w ↦ Subtype.ext (hz w).symm
   rw [(isSlim_ker_projGkFill Ω C hc h hc' hyp).center_eq_bot, Subgroup.mem_bot] at h2
@@ -322,8 +322,19 @@ theorem exists_eq_conj_of_fillMap (hDGC : RelIsomDGC.Exists K)
     exact h1
   -- the extension `F'` of `F` to `Spec Γ(U')`
   have hhyp := isHyperbolic_baseChange Ω (fillCurve C h hyp)
-  have hext := exists_resAlg_coverRing Ω C hc h hc' hhyp F.hom hN
-  have hext' := exists_resAlg_coverRing Ω C hc h hc' hhyp F.inv hN'
+  have hrefl : Spec.map (CommRingCat.ofHom ((RingEquiv.refl K : K ≃+* K) : K →+* K)) =
+      𝟙 (Spec (.of K)) := by
+    change Spec.map (CommRingCat.ofHom (RingHom.id K)) = _
+    rw [CommRingCat.ofHom_id, Spec.map_id]
+  have hF₁ : F.hom ≫ sKU C = sKU C ≫ Spec.map (CommRingCat.ofHom
+      ((RingEquiv.refl K : K ≃+* K) : K →+* K)) := by
+    rw [hrefl, Category.comp_id]
+    exact hF
+  have hF₂ : F.inv ≫ sKU C = sKU C ≫ Spec.map (CommRingCat.ofHom
+      ((RingEquiv.refl K : K ≃+* K) : K →+* K)) := by
+    rw [hrefl, Category.comp_id, ← cancel_epi F.hom, F.hom_inv_id_assoc, hF]
+  have hext := exists_resAlg_coverRing Ω C hc h hc' hhyp F.hom (RingEquiv.refl K) hF₁ hN
+  have hext' := exists_resAlg_coverRing Ω C hc h hc' hhyp F.inv (RingEquiv.refl K) hF₂ hN'
   set F' := extIso C h hext hext'
   -- `F'` induces an inner automorphism of `Π_{U'}`
   have Hfill : IsConjInduced (Spec.map (CommRingCat.ofHom (resAlg K h).toRingHom)) fill :=

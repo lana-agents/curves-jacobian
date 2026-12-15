@@ -80,19 +80,21 @@ lemma isConjInduced_isoPiAut₂ : IsConjInduced e.hom (isoPiAut₂ x e) :=
 
 end IsoPi
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- **Descent of the candidate's open `U_Y ⊆ Y'` to `X`.** For a finite étale Galois
 `q : Spec Γ(U') ⟶ Spec Γ(X)` over `Spec K` such that every automorphism of `Π_{U'}` induced by
 a deck transformation of `q` lifts along `fillPiHom : Π_{U_Y} ↠ Π_{U'}` (`hlift`), assuming the
 rel-isom-DGC over `M`, there are a nonempty open `U_X ⊆ U_X⁰` and a finite étale
 `FU : Spec Γ(U_Y) ⟶ Spec Γ(U_X)` with `Spec Γ(U_Y) = Spec Γ(U') ×_{Spec Γ(U_X⁰)} Spec Γ(U_X)`. -/
-theorem exists_descent_of_lift {M : Type u} [Field M] [NumberField M] [Algebra K M]
-    [Algebra M Ω] [IsScalarTower K M Ω] [FiniteDimensional K M] [Algebra.IsAlgebraic M Ω]
+theorem exists_descent_of_lift {M : Type u} [Field M] [CharZero M] [Algebra K M]
+    [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [FiniteDimensional K M]
+    [Algebra.IsAlgebraic M Ω]
     (CX : HypCurve K) (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
     (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens}
     (h : C.U ≤ U') (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)

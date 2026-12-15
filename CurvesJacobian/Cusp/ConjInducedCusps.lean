@@ -106,6 +106,31 @@ theorem exists_arithCusps_map_le_of_conjInduced [NumberField K]
     (coverConst_of_isAlgebraic Ω C hc C' hc' F) φ H hJ
 
 variable [Algebra K K'] [IsScalarTower K K' Ω] in
+/-- **(K1 a)** for `F` lying over a tower `K ⊆ K' ⊆ Ω`. -/
+theorem exists_arithCusps_map_le_of_conjInduced_tower
+    (hF : F ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))) =
+      Spec.map (CommRingCat.ofHom (algebraMap K' Γ(C'.Xbar, C'.U))) ≫
+        Spec.map (CommRingCat.ofHom (algebraMap K K')))
+    (φ : π₁ᵉᵗ(basePoint Ω C' hc' ≫ baseChangeSpec K' Ω Γ(C'.Xbar, C'.U)) →*
+      π₁ᵉᵗ(basePoint Ω C hc ≫ baseChangeSpec K Ω Γ(C.Xbar, C.U))) (H : IsConjInduced F φ)
+    {J} (hJ : J ∈ arithCusps Ω C' hc') :
+    ∃ I ∈ arithCusps Ω C hc, J.map φ ≤ I ∧ (J.map φ).relIndex I ≠ 0 :=
+  exists_arithCusps_map_le_of_conjInduced' Ω C hc C' hc' F
+    (coverConst_of_tower Ω C hc C' hc' F hF) φ H hJ
+
+/-- **(K1 a)** for `F` lying over an isomorphism `β : K ≃+* K'` (a semilinear map). -/
+theorem exists_arithCusps_map_le_of_conjInduced_semilinear (β : K ≃+* K')
+    (hF : F ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))) =
+      Spec.map (CommRingCat.ofHom (algebraMap K' Γ(C'.Xbar, C'.U))) ≫
+        Spec.map (CommRingCat.ofHom (β : K →+* K')))
+    (φ : π₁ᵉᵗ(basePoint Ω C' hc' ≫ baseChangeSpec K' Ω Γ(C'.Xbar, C'.U)) →*
+      π₁ᵉᵗ(basePoint Ω C hc ≫ baseChangeSpec K Ω Γ(C.Xbar, C.U))) (H : IsConjInduced F φ)
+    {J} (hJ : J ∈ arithCusps Ω C' hc') :
+    ∃ I ∈ arithCusps Ω C hc, J.map φ ≤ I ∧ (J.map φ).relIndex I ≠ 0 :=
+  exists_arithCusps_map_le_of_conjInduced' Ω C hc C' hc' F
+    (coverConst_of_semilinear Ω C hc C' hc' F β hF) φ H hJ
+
+variable [Algebra K K'] [IsScalarTower K K' Ω] in
 /-- **(K1 b) Preimages of cuspidal inertia groups of `Π_U` under a map induced by `F` (lying
 over `Spec K' ⟶ Spec K`) are cuspidal inertia groups of `Π_{U'}`.** -/
 theorem comap_mem_arithCusps_of_conjInduced [Module.Finite K K']
@@ -250,7 +275,7 @@ end Proj
 
 section Fill
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)

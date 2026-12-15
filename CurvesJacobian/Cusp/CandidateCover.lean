@@ -40,14 +40,14 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty}
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 /-- `Spec α` over `Spec K` for a `K`-isomorphism `α : M₂ ≃ₐ[K] M₁`. -/
 lemma specRingEquiv₂_comp_specAlgebraMap {M₁ M₂ : Type u} [Field M₁] [Field M₂] [Algebra K M₁]
     [Algebra K M₂] (α : M₂ ≃ₐ[K] M₁) :
@@ -63,8 +63,8 @@ curve over a number field `M₁ ⊇ K` and `f : Π_{C₁} → Π_X` a continuous
 lying over `res : G_{M₁} → G_K` up to conjugation, whose image is the image of `π₁ᵉᵗ` of a
 connected finite étale `p : V ⟶ X` at a point `ζ`. Then `f` is induced, up to a change of base
 point, by a finite étale `q : Spec Γ(C₁.U) ⟶ Spec Γ(X)` (DGC across fields, `hDGC`). -/
-theorem exists_isConjInduced_cover_of_range {M₁ : Type u} [Field M₁] [NumberField M₁]
-    [Algebra K M₁] [Algebra M₁ Ω] [IsScalarTower K M₁ Ω] [FiniteDimensional K M₁]
+theorem exists_isConjInduced_cover_of_range {M₁ : Type u} [Field M₁] [CharZero M₁]
+    [Algebra K M₁] [Algebra M₁ Ω] [IsSlimGk M₁ Ω] [IsScalarTower K M₁ Ω] [FiniteDimensional K M₁]
     [Algebra.IsAlgebraic M₁ Ω] (C₁ : HypCurve M₁) (hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty)
     (hDGC : RelIsomDGC.Exists M₁)
     (f : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M₁ Ω Γ(C₁.Xbar, C₁.U)) →ₜ*
@@ -85,7 +85,7 @@ theorem exists_isConjInduced_cover_of_range {M₁ : Type u} [Field M₁] [Number
   haveI := isScalarTower_coverAlgebra Ω CX hcX p ζ hζ
   haveI := isAlgebraic_coverAlgebra Ω CX hcX p ζ hζ
   haveI : FiniteDimensional K (coverField CX hcX p) :=
-    Module.Finite.of_restrictScalars_finite ℚ K (coverField CX hcX p)
+    inferInstance
   have hmem : ∀ v, f v ∈ (coverSubgroup p ζ hζ : Subgroup _) := fun v ↦ by
     rw [← range_fundamentalGroupMap_eq_coverSubgroup, hrange]
     exact ⟨v, rfl⟩
@@ -153,8 +153,8 @@ theorem exists_isConjInduced_cover_of_range {M₁ : Type u} [Field M₁] [Number
         rw [hFα, Category.assoc, specRingEquiv₂_comp_specAlgebraMap]
 
 /-- `exists_isConjInduced_cover_of_range` for a composite `emb ∘ ε` with `ε` an isomorphism. -/
-theorem exists_isConjInduced_cover_of_range' {M₁ : Type u} [Field M₁] [NumberField M₁]
-    [Algebra K M₁] [Algebra M₁ Ω] [IsScalarTower K M₁ Ω] [FiniteDimensional K M₁]
+theorem exists_isConjInduced_cover_of_range' {M₁ : Type u} [Field M₁] [CharZero M₁]
+    [Algebra K M₁] [Algebra M₁ Ω] [IsSlimGk M₁ Ω] [IsScalarTower K M₁ Ω] [FiniteDimensional K M₁]
     [Algebra.IsAlgebraic M₁ Ω] (C₁ : HypCurve M₁) (hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty)
     (hDGC : RelIsomDGC.Exists M₁) {P : Type*} [Group P] [TopologicalSpace P]
     (ε : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M₁ Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ* P)
@@ -193,7 +193,7 @@ chain whose object `Π_V` has an infinite cusp image, and `m ≤ r`, the candida
 one curve over a number field and a finite étale `q : Spec Γ(U') ⟶ Spec Γ(X)`. -/
 theorem _root_.Belyi.Anabelian.PiChain.IsBelyiType.exists_cover_fill (hc : c.IsBelyiType l r)
     (t : c.TerminalIso (PiChain.trivial _))
-    (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hDGC : RelIsomDGCFin K)
     (hV : (c.objN (l + r + 3) (by have := hc.len_eq; omega)).HasInfCusp) (m : ℕ) (hm : m ≤ r) :
     ∃ D : GeomModel Ω CX hcX (c.objN (l + 3 + (r - m)) (by have := hc.len_eq; omega)),
       Function.Surjective D.ι ∧

@@ -261,9 +261,9 @@ end Res
 
 section DGC
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M : Type u} [Field M] [NumberField M] [Algebra K M]
-  [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M : Type u} [Field M] [CharZero M] [Algebra K M]
+  [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
@@ -272,6 +272,7 @@ variable {C₁ C₂ : HypCurve M} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
 
 omit [Algebra.IsAlgebraic M Ω] in
 include hc₁ in
+omit [IsSlimGk K Ω] [IsSlimGk M Ω] in
 /-- Auxiliary: the automorphism of `G_M` under an isomorphism over conjugation by `τ⁻¹`. -/
 lemma exists_theta_of_res_conj [FiniteDimensional K M]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*
@@ -291,6 +292,7 @@ lemma exists_theta_of_res_conj [FiniteDimensional K M]
   refine ⟨Θ, hΘ, fun σ ↦ resGal_injective (K := K) (Ω := Ω) M ?_⟩
   rw [hφ, hΘ]
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC over conjugation by a Galois element, existence**: for hyperbolic curves
 `C₁, C₂` over a number field `M ⊇ K` with cusps, `τ ∈ Gal(Ω/K)` restricting to `α ∈ Aut_K(M)`,
 every continuous isomorphism `φ : Π_{U₁} ≃ₜ* Π_{U₂}` with `res ∘ pr₂ ∘ φ = conj(τ⁻¹) ∘ res ∘ pr₁`
@@ -308,6 +310,7 @@ theorem exists_isConjInduced_of_relIsomDGC_gal [FiniteDimensional K M] (hDGC : R
   exact exists_isConjInduced_of_relIsomDGC_twist Ω α.toRingEquiv hDGC φ Θ
     (isConjInduced_of_res_conj hα Θ hΘ) hφ'
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC over conjugation by a Galois element, uniqueness.** -/
 theorem eq_of_isConjInduced_of_relIsomDGC_gal [FiniteDimensional K M]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*

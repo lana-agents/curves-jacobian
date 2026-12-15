@@ -535,7 +535,7 @@ theorem ellipticCusp_spec_oncePuncturedN
       (Φ : (arithmeticExt Ω (hypCurveX E) (compl_XE_nonempty E)).Iso E'),
       ∀ x ∈ ellipticCusp (arithmeticExt Ω (hypCurveX E) (compl_XE_nonempty E)),
         x.transport Φ ∈ ellipticCusp E') :=
-  ⟨fun _ _ hc t htf ↦ hc.isGeomCandidate₂ t hDGC htf,
+  ⟨fun _ _ hc t htf ↦ hc.isGeomCandidate₂ t (RelIsomDGCFin.of_numberField hDGC) htf,
     exists_ellipticCandidate_oncePuncturedN Ω E N hEN, fun Φ _ hx ↦ ellipticCusp_transport Φ hx⟩
 
 end Candidate

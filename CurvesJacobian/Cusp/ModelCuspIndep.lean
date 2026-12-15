@@ -118,7 +118,7 @@ end Groups
 
 section Models
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty}
 
@@ -236,8 +236,9 @@ theorem GeomModel.exists_sub_cuspCompat₂ (D : GeomModel Ω CX hcX A) (O : Subg
       (coverCurve_cusp D.Y D.hY f) f ζ hζ (coverIso D.Y D.hY f) (coverIso_spec D.Y D.hY f) hJ
   have hmap : ∀ J' ∈ arithCusps Ω (coverCurve D.Y D.hY f) (coverCurve_cusp D.Y D.hY f),
       ∃ J ∈ arithCusps Ω D.Y D.hY, J'.map ψ ≤ J ∧ (J'.map ψ).relIndex J ≠ 0 :=
-    fun J' hJ' ↦ exists_arithCusps_map_le_of_conjInduced Ω D.Y D.hY (coverCurve D.Y D.hY f)
-      (coverCurve_cusp D.Y D.hY f) ((coverIso D.Y D.hY f).hom ≫ f) ψ HC hJ'
+    fun J' hJ' ↦ exists_arithCusps_map_le_of_conjInduced_tower Ω D.Y D.hY (coverCurve D.Y D.hY f)
+      (coverCurve_cusp D.Y D.hY f) ((coverIso D.Y D.hY f).hom ≫ f)
+      (by rw [Category.assoc]; exact coverIso_spec D.Y D.hY f) ψ HC hJ'
   -- cusp compatibility of the new model
   have hcusp : ∀ I ∈ (arithmeticExt Ω CX hcX).cusps,
       ((A.image I).comap (D.ι.comp (j.comp
@@ -265,9 +266,9 @@ theorem GeomModel.exists_sub_cuspCompat₂ (D : GeomModel Ω CX hcX A) (O : Subg
 isomorphism `θ : Π_{Y₂} ≅ Π_{Y₁}` with `ι₁ ∘ θ = ι₂` is induced by an isomorphism of schemes
 `Spec Γ(U₂) ≅ Spec Γ(U₁)` (`exists_isConjInduced_of_relIsomDGC_field`), which maps cuspidal
 inertia groups into cuspidal inertia groups with finite index
-(`exists_arithCusps_map_le_of_conjInduced`). -/
+(`exists_arithCusps_map_le_of_conjInduced_semilinear`). -/
 theorem cuspCompat_of_range_eq₂
-    (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hDGC : RelIsomDGCFin K)
     {D₁ D₂ : GeomModel Ω CX hcX A} (h : Set.range D₁.ι = Set.range D₂.ι) :
     CuspCompat₂ D₁ D₂ := by
   obtain ⟨θ, hθ⟩ := exists_equiv_of_range_eq₂ D₁.ι D₂.ι D₁.inj D₂.inj h
@@ -285,11 +286,11 @@ theorem cuspCompat_of_range_eq₂
           D₁.g₀⁻¹ * (D₁.g₀ * resGal K Ω D₁.M (projGk Ω D₁.Y D₁.hY (θ σ)) * D₁.g₀⁻¹) * D₁.g₀ := by
             group
         _ = _ := by rw [e3]; group
-  obtain ⟨-, F, -, HF⟩ := exists_isConjInduced_of_relIsomDGC_field (hDGC D₂.M) θ _ hφ
+  obtain ⟨α, F, hF, HF⟩ := exists_isConjInduced_of_relIsomDGC_field (hDGC D₂.M) θ _ hφ
   haveI : IsFiniteEtale F.hom := MorphismProperty.of_isIso @IsFiniteEtale F.hom
   intro J₂ hJ₂
-  obtain ⟨I, hI, hle, hfin⟩ := exists_arithCusps_map_le_of_conjInduced Ω D₁.Y D₁.hY D₂.Y D₂.hY
-    F.hom (θ : D₂.Pi →* D₁.Pi) HF hJ₂
+  obtain ⟨I, hI, hle, hfin⟩ := exists_arithCusps_map_le_of_conjInduced_semilinear Ω D₁.Y D₁.hY
+    D₂.Y D₂.hY F.hom α.toRingEquiv hF (θ : D₂.Pi →* D₁.Pi) HF hJ₂
   refine ⟨I, hI, ?_⟩
   have e : J₂.map (D₂.ι : D₂.Pi →* A.grp) =
       (J₂.map (θ : D₂.Pi →* D₁.Pi)).map (D₁.ι : D₁.Pi →* A.grp) := by
@@ -303,7 +304,7 @@ variable (Ω CX hcX) in
 `PiChain.IsBelyiType.hasInfCusp_V₃`): any two geometric models of a chain object of `Π_X ↠ G_K`
 have the same cuspidal inertia groups up to commensurability, assuming the rel-isom-DGC over
 number fields. Both models are compared with sub-models with image `ι₁(Π_{Y₁}) ∩ ι₂(Π_{Y₂})`. -/
-theorem modelCuspIndep₂ (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k) :
+theorem modelCuspIndep₂ (hDGC : RelIsomDGCFin K) :
     ModelCuspIndep₂ Ω CX hcX := by
   intro A D₁ D₂
   let O : Subgroup A.grp := (D₁.ι : D₁.Pi →* A.grp).range ⊓ (D₂.ι : D₂.Pi →* A.grp).range
@@ -327,7 +328,7 @@ end Models
 
 section Belyi
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty}
 
@@ -340,7 +341,7 @@ variable {c : PiChain (arithmeticExt Ω CX hcX)} {l r : ℕ}
 `exists_cover_fill`), assuming only the rel-isom-DGC over number fields. -/
 theorem _root_.Belyi.Anabelian.PiChain.IsBelyiType.hasInfCusp_V (hc : c.IsBelyiType l r)
     (t : c.TerminalIso (PiChain.trivial _))
-    (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k) :
+    (hDGC : RelIsomDGCFin K) :
     (c.objN (l + r + 3) (by have := hc.len_eq; omega)).HasInfCusp :=
   hc.hasInfCusp_V₃ t hDGC (modelCuspIndep₂ Ω CX hcX hDGC)
 
@@ -353,7 +354,7 @@ isomorphism to the trivial chain and `m ≤ r`, the candidate `Π_U ↠ Π_V ↪
 `PiChain.IsBelyiType.hasInfCusp_V`). -/
 theorem _root_.Belyi.Anabelian.PiChain.IsBelyiType.exists_cover_fill' (hc : c.IsBelyiType l r)
     (t : c.TerminalIso (PiChain.trivial _))
-    (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k) (m : ℕ) (hm : m ≤ r) :
+    (hDGC : RelIsomDGCFin K) (m : ℕ) (hm : m ≤ r) :
     ∃ D : GeomModel Ω CX hcX (c.objN (l + 3 + (r - m)) (by have := hc.len_eq; omega)),
       Function.Surjective D.ι ∧
       ∃ (U' : D.Y.Xbar.Opens) (h : D.Y.U ≤ U') (hc' : (U' : Set D.Y.Xbar)ᶜ.Nonempty)

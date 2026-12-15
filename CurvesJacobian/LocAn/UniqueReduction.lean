@@ -29,12 +29,13 @@ open CurvesJacobian.Cusp
 
 namespace CurvesJacobian.LocAn
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω]
 
 variable {Ω} {C₁ C₂ : HypCurve K} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
   {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}
 
+omit [IsSlimGk K Ω] in
 /-- **Uniqueness from inner rigidity**: if `U₁` is inner rigid, two `K`-isomorphisms
 `Spec Γ(U₁) ≅ Spec Γ(U₂)` inducing the same `φ : Π_{U₁} ≃ Π_{U₂}` up to a change of base point
 are equal. -/
@@ -75,7 +76,7 @@ namespace CurvesJacobian.Cusp
 
 open CurvesJacobian.LocAn
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
   {C₁ C₂ : HypCurve K} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
   {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}

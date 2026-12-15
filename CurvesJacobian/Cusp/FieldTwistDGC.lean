@@ -100,7 +100,7 @@ end Twist
 
 section TwistSpec
 
-variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [NumberField M₂]
+variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [CharZero M₂]
   (α : M₂ ≃+* M₁) (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 include hc in
@@ -133,8 +133,9 @@ end TwistSpec
 
 section TwistDGC
 
-variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [NumberField M₁] [NumberField M₂]
-  (Ω : Type u) [Field Ω] [Algebra M₁ Ω] [Algebra M₂ Ω] [IsAlgClosed Ω]
+variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [CharZero M₁] [CharZero M₂]
+  (Ω : Type u) [Field Ω] [Algebra M₁ Ω] [IsSlimGk M₁ Ω] [Algebra M₂ Ω] [IsSlimGk M₂ Ω]
+    [IsAlgClosed Ω]
   [Algebra.IsAlgebraic M₁ Ω] (α : M₂ ≃+* M₁)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -165,11 +166,13 @@ def twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (autContinuousMulEquivOfIso (twistFib₂ Ω α C hc))
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₁ Ω] [IsSlimGk M₂ Ω] in
 lemma isConjInduced_twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     IsConjInduced (twistSpecIso₂ α C hc).hom (twistPiEquiv₂ Ω α C hc) :=
   ⟨twistFib₂ Ω α C hc, fun _ ↦ rfl⟩
 
 omit [Algebra.IsAlgebraic M₁ Ω] [Algebra M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 lemma basePoint_twist₂_comp (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     ((basePoint Ω (C.twist₂ α) (twist₂_cusp α C hc) ≫
         baseChangeSpec M₁ Ω Γ((C.twist₂ α).Xbar, (C.twist₂ α).U)) ≫
@@ -189,12 +192,16 @@ def twistTheta₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (fundamentalGroupMap (specRingEquiv₂ α) (rfl : sM₁ ≫ specRingEquiv₂ α = _)).toMonoidHom
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 lemma twistTheta₂_bijective (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     Function.Bijective (twistTheta₂ Ω α C hc) :=
   (autContinuousMulEquivOfIso (twistFibM₂ Ω α C hc)).bijective.comp
     (fundamentalGroupMap_bijective_of_isIso (specRingEquiv₂ α) rfl)
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 /-- **`twistPiEquiv₂` lies over `Θ₀ = twistTheta₂`.** -/
 lemma projGk_twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (σ : π₁ᵉᵗ(basePoint Ω (C.twist₂ α) (twist₂_cusp α C hc) ≫
@@ -461,9 +468,10 @@ end Res
 
 section DGC
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M₁ M₂ : Type u} [Field M₁] [Field M₂]
-  [NumberField M₁] [NumberField M₂] [Algebra K M₁] [Algebra K M₂] [Algebra M₁ Ω] [Algebra M₂ Ω]
+  [CharZero M₁] [CharZero M₂] [Algebra K M₁] [Algebra K M₂] [Algebra M₁ Ω] [IsSlimGk M₁ Ω]
+    [Algebra M₂ Ω] [IsSlimGk M₂ Ω]
   [IsScalarTower K M₁ Ω] [IsScalarTower K M₂ Ω] [Algebra.IsAlgebraic M₁ Ω]
   [Algebra.IsAlgebraic M₂ Ω]
 
@@ -474,6 +482,7 @@ variable {C₁ : HypCurve M₁} {C₂ : HypCurve M₂} {hc₁ : (C₁.U : Set C�
 
 omit [Algebra.IsAlgebraic K Ω] [Algebra.IsAlgebraic M₁ Ω] [Algebra.IsAlgebraic M₂ Ω] in
 include hc₁ in
+omit [IsSlimGk K Ω] [IsSlimGk M₁ Ω] [IsSlimGk M₂ Ω] in
 /-- Auxiliary: the map `G_{M₁} → G_{M₂}` under an isomorphism over conjugation by `c`. -/
 lemma exists_theta_of_res_conj₂ [FiniteDimensional K M₂]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M₁ Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*
@@ -492,6 +501,7 @@ lemma exists_theta_of_res_conj₂ [FiniteDimensional K M₂]
   refine ⟨Θ, hΘ, fun σ ↦ resGal_injective (K := K) (Ω := Ω) M₂ ?_⟩
   rw [hφ, hΘ]
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC across two fields, Galois form**: for number fields `K ⊆ M₁, M₂ ⊆ Ω`
 (finite over `K`), hyperbolic curves `C₁` over `M₁` and `C₂` over `M₂` with cusps, and
 `c ∈ G_K`, every continuous isomorphism `φ : Π_{U₁} ≃ₜ* Π_{U₂}` with

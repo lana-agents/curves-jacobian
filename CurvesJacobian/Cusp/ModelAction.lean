@@ -26,7 +26,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp.GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A) (hDGC : RelIsomDGC.Exists D.M)
@@ -74,7 +74,7 @@ lemma isConjInduced_semilinearAutOf (g : D.Nrm) :
     IsConjInduced (D.semilinearAutOf hDGC g).hom (D.conjPi g) :=
   (D.exists_semilinearAut_resAut hDGC g).choose_spec.2
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 lemma specRingEquiv_trans {L : Type u} [Field L] (α β : L ≃+* L) :
     specRingEquiv (α.trans β) = specRingEquiv β ≫ specRingEquiv α := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]

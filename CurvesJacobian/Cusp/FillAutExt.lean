@@ -61,7 +61,7 @@ lemma zhat_eta_ne_one :
   rw [h2, toAdd_one] at h3
   exact absurd h3 (by decide)
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)
@@ -70,7 +70,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 
 /-! ### Centred places of an affine open -/
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] in
 /-- **Centred places of an affine open `V`**: `W` is centred on `V_Ω` iff `W ⊇ Ω` and
 `W ⊇ Γ(V)`. -/
 lemma isCentredOn_baseChangeOpen_iff {V : C.Xbar.Opens} (hV : IsAffineOpen V)
@@ -103,6 +103,7 @@ lemma isCentredOn_baseChangeOpen_iff {V : C.Xbar.Opens} (hV : IsAffineOpen V)
 
 omit [Algebra.IsAlgebraic K Ω] in
 include h hc' in
+omit [IsSlimGk K Ω] in
 /-- `ι(Γ(U')) = secEmb (Γ(U'))` through `K(X̄)`. -/
 lemma ffEmb_germ_of_le [Nonempty (baseChangeOpen K Ω U')] (a : Γ(C.Xbar, U')) :
     haveI := IsCurveOver.isIntegral K C.Xbar
@@ -115,6 +116,7 @@ lemma ffEmb_germ_of_le [Nonempty (baseChangeOpen K Ω U')] (a : Γ(C.Xbar, U')) 
   rw [← germ_resAlg C h a, ffEmb_germ, secEmb_resAlg Ω C hc h hc']
 
 include h hc' in
+omit [IsSlimGk K Ω] in
 /-- **An element of `Γ(U)` lying in every place centred on `U'_Ω` is a section over `U'`.** -/
 theorem exists_resAlg_eq_of_forall_mem [Nonempty (baseChangeOpen K Ω U')]
     (b : Γ(C.Xbar, C.U))
@@ -181,6 +183,7 @@ theorem exists_resAlg_eq_of_forall_mem [Nonempty (baseChangeOpen K Ω U')]
 /-! ### Inertia groups and the filling kernel -/
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Inertia groups of places over `U' ∖ U` lie in the filling kernel.** -/
 lemma geomCuspInertia_map_le_ker [Nonempty (baseChangeOpen K Ω U')]
     {W : ValuationSubring (FFClosure (geomCurve Ω C))}
@@ -193,7 +196,7 @@ lemma geomCuspInertia_map_le_ker [Nonempty (baseChangeOpen K Ω U')]
   refine Subgroup.map_mono fun g hg ↦ Subgroup.le_topologicalClosure _
     (Subgroup.subset_normalClosure (Set.mem_iUnion₂.2 ⟨W, ⟨hWV, hWU⟩, hg⟩))
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] in
 include h hc' in
 /-- **The cuspidal inertia groups of `U'_Ω` are nontrivial** (also for a single cusp: via
 `π₁ᵉᵗ(U'_Ω) ≃ₜ* Π̂_{g,r}` and the injectivity of `ℤ̂ → Π̂_{g,r}`, `r ≥ 2` or `g ≥ 1`). -/
@@ -229,6 +232,7 @@ theorem cuspInertia_fill_ne_bot [Nonempty (baseChangeOpen K Ω U')]
   exact zhat_eta_ne_one
     ((Pi1.SurfaceGroup.cuspInertia_injective hr j) (hmem.trans (map_one _).symm))
 
+omit [IsSlimGk K Ω] in
 /-- `geomToPiFill` is injective. -/
 lemma geomToPiFill_injective [Nonempty (baseChangeOpen K Ω U')] :
     Function.Injective (geomToPiFill Ω C hc h hc') := fun a b hab ↦ by
@@ -240,11 +244,13 @@ lemma geomToPiFill_injective [Nonempty (baseChangeOpen K Ω U')] :
     ((fundamentalGroupEquivOfIso _ _).symm.injective this)
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 lemma geomToPiFill_one [Nonempty (baseChangeOpen K Ω U')] :
     geomToPiFill Ω C hc h hc' 1 = 1 := by
   simp only [geomToPiFill, map_one]
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **No finite-index subgroup of a conjugate of the inertia group of a cusp of `U'` lies in
 the filling kernel.** -/
 theorem false_of_le_ker [Nonempty (baseChangeOpen K Ω U')]
@@ -288,7 +294,10 @@ kernel `ker(Π_U ↠ Π_{U'})`, then `F^* : Γ(U) → Γ(U)` maps `Γ(U') ⊆ Γ
 theorem exists_resAlg_coverRing [Nonempty (baseChangeOpen K Ω U')]
     (hhyp : Pi1.SurfaceGroup.IsHyperbolic (curveGenus Ω (geomCurve Ω C)).toNat
       (Nat.card ((baseChangeOpen K Ω U' : Set (geomCurve Ω C))ᶜ : Set (geomCurve Ω C))))
-    (F : Spec Γ(C.Xbar, C.U) ⟶ Spec Γ(C.Xbar, C.U)) [IsFiniteEtale F]
+    (F : Spec Γ(C.Xbar, C.U) ⟶ Spec Γ(C.Xbar, C.U)) [IsFiniteEtale F] (β : K ≃+* K)
+    (hF : F ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))) =
+      Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))) ≫
+        Spec.map (CommRingCat.ofHom (β : K →+* K)))
     (hN : ∀ n ∈ (fillMap Ω C hc h).toMonoidHom.ker,
       coverPiHom Ω C hc C hc F n ∈ (fillMap Ω C hc h).toMonoidHom.ker)
     (a : Γ(C.Xbar, U')) : ∃ a' : Γ(C.Xbar, U'), coverRing C C F (resAlg K h a) = resAlg K h a' := by
@@ -314,7 +323,7 @@ theorem exists_resAlg_coverRing [Nonempty (baseChangeOpen K Ω U')]
     have hWU' : ¬ IsCentredOn (geomData Ω C) (geomCurve Ω C)
         (curveEquivL Ω (transcendental_geomCoord Ω C)) (geomOpen Ω C) W := fun h' ↦
       hWU ((isCentredOn_geomOpen_iff Ω C hc W).1 h').2
-    have hW'cusp := (isCuspPlace_comap_coverσ Ω C hc C hc F W).1 hWcusp
+    have hW'cusp := (isCuspPlace_comap_coverσ_semilinear Ω C hc C hc F β hF W).1 hWcusp
     by_contra hcon
     have hW'V : ¬ IsCentredOn (geomData Ω C) (geomCurve Ω C)
         (curveEquivL Ω (transcendental_geomCoord Ω C)) (baseChangeOpen K Ω U')

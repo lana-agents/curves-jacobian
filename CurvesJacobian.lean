@@ -27,6 +27,7 @@ import CurvesJacobian.Cusp.BelyiChainCusp
 import CurvesJacobian.Cusp.BelyiChainHV
 import CurvesJacobian.Cusp.BelyiCover
 import CurvesJacobian.Cusp.BelyiCuspSpec
+import CurvesJacobian.Cusp.BelyiCuspSpecPadic
 import CurvesJacobian.Cusp.BelyiDataExists
 import CurvesJacobian.Cusp.BelyiGaloisCover
 import CurvesJacobian.Cusp.BigLoops
@@ -76,6 +77,7 @@ import CurvesJacobian.Cusp.CuspTerminal
 import CurvesJacobian.Cusp.CuspTerminalFew
 import CurvesJacobian.Cusp.CuspTransport
 import CurvesJacobian.Cusp.DGCArith
+import CurvesJacobian.Cusp.DGCFin
 import CurvesJacobian.Cusp.DecompositionInertia
 import CurvesJacobian.Cusp.DecuspNormalizer
 import CurvesJacobian.Cusp.DifferentialGenus

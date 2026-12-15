@@ -117,12 +117,13 @@ end Main
 
 section Geom
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia generators of order `m` in a finite quotient of `π₁ᵉᵗ(U_Ω)`**, for `C` a
 hyperbolic curve over a number field `K` with a cusp and `W` a place of `K(X̄_Ω)^alg` over a
 cusp: `π₁ᵉᵗ(U_Ω)` has an open normal subgroup `V` and an element `y` of `cuspInertia U_Ω W` with

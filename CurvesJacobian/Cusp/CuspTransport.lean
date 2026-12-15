@@ -42,11 +42,12 @@ namespace CurvesJacobian.Cusp
 
 section Curves
 
-variable {M : Type u} [Field M] [NumberField M] (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable {M : Type u} [Field M] [CharZero M] (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] [CharZero Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk M Ω] in
 /-- **A cuspidal inertia group of finite index in a cuspidal inertia group equals it.** -/
 theorem eq_of_le_of_mem_arithCusps (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     {J J'} (hJ : J ∈ arithCusps Ω C hc) (hJ' : J' ∈ arithCusps Ω C hc) (hle : J ≤ J')
@@ -72,6 +73,7 @@ variable {C₁ C₂ : HypCurve M} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
   {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}
 
 omit [Algebra.IsAlgebraic M Ω] [CharZero Ω] in
+omit [IsSlimGk M Ω] in
 /-- `IsConjInduced` maps of an isomorphism and its inverse compose to an inner automorphism. -/
 lemma exists_conj_of_isConjInduced_inv (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U))
     {φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) →
@@ -100,14 +102,17 @@ lemma isConjInduced_isoPiHom (F : Spec Γ(C₁.Xbar, C₁.U) ⟶ Spec Γ(C₂.Xb
 /-- **An isomorphism of schemes `Spec Γ(U₁) ≅ Spec Γ(U₂)` maps cuspidal inertia groups to
 cuspidal inertia groups** (through `π₁ᵉᵗ(F)` and the change of base point `coverFib`). -/
 theorem map_isoPiHom_mem_arithCusps (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U))
+    (β : M ≃+* M) (hF : F.hom ≫ sKU C₂ = sKU C₁ ≫ specRingEquiv β)
     {J} (hJ : J ∈ arithCusps Ω C₁ hc₁) :
     J.map (isoPiHom Ω (hc₁ := hc₁) (hc₂ := hc₂) F.hom).toMonoidHom ∈ arithCusps Ω C₂ hc₂ := by
   haveI : IsFiniteEtale F.hom := {}
   haveI : IsFiniteEtale F.inv := {}
   set c := isoPiHom Ω (hc₁ := hc₁) (hc₂ := hc₂) F.hom
   set d := isoPiHom Ω (hc₁ := hc₂) (hc₂ := hc₁) F.inv
-  obtain ⟨I, hI, hJI, hfin⟩ := exists_arithCusps_map_coverPiHom Ω C₂ hc₂ C₁ hc₁ F.hom hJ
-  obtain ⟨J', hJ', hIJ', hfin'⟩ := exists_arithCusps_map_coverPiHom Ω C₁ hc₁ C₂ hc₂ F.inv hI
+  obtain ⟨I, hI, hJI, hfin⟩ :=
+    exists_arithCusps_map_coverPiHom_semilinear Ω C₂ hc₂ C₁ hc₁ F.hom β hF hJ
+  obtain ⟨J', hJ', hIJ', hfin'⟩ := exists_arithCusps_map_coverPiHom_semilinear Ω C₁ hc₁ C₂ hc₂
+    F.inv β.symm (inv_sKU_semilinear F β hF) hI
   obtain ⟨s, hs⟩ := exists_conj_of_isConjInduced_inv Ω F (isConjInduced_isoPiHom Ω F.hom)
     (isConjInduced_isoPiHom Ω F.inv)
   have hdinj : Function.Injective d := coverPiHom_injective Ω C₁ hc₁ C₂ hc₂ F.inv
@@ -132,6 +137,7 @@ theorem map_mem_arithCusps_of_isConjInduced
     (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U))
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) →*
       π₁ᵉᵗ(basePoint Ω C₂ hc₂ ≫ baseChangeSpec M Ω Γ(C₂.Xbar, C₂.U)))
+    (β : M ≃+* M) (hF : F.hom ≫ sKU C₂ = sKU C₁ ≫ specRingEquiv β)
     (hφ : IsConjInduced F.hom φ) {J} (hJ : J ∈ arithCusps Ω C₁ hc₁) :
     J.map φ ∈ arithCusps Ω C₂ hc₂ := by
   obtain ⟨t, ht⟩ := (isConjInduced_iff_exists_conj F.hom (coverFib Ω C₂ hc₂ C₁ hc₁ F.hom) φ).1 hφ
@@ -140,18 +146,19 @@ theorem map_mem_arithCusps_of_isConjInduced
     rw [Subgroup.map_map]
     exact congrArg (fun f ↦ Subgroup.map f J) (MonoidHom.ext fun σ ↦ ht σ)
   rw [e]
-  exact map_conj_mem_arithCusps Ω C₂ hc₂ (map_isoPiHom_mem_arithCusps Ω F hJ) t
+  exact map_conj_mem_arithCusps Ω C₂ hc₂ (map_isoPiHom_mem_arithCusps Ω F β hF hJ) t
 
 /-- **The cuspidal inertia groups correspond** under an `IsConjInduced` isomorphism. -/
 theorem map_mem_arithCusps_iff_of_isConjInduced
     (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U))
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) ≃*
       π₁ᵉᵗ(basePoint Ω C₂ hc₂ ≫ baseChangeSpec M Ω Γ(C₂.Xbar, C₂.U)))
+    (β : M ≃+* M) (hF : F.hom ≫ sKU C₂ = sKU C₁ ≫ specRingEquiv β)
     (hφ : IsConjInduced F.hom φ) {J} :
     J.map φ.toMonoidHom ∈ arithCusps Ω C₂ hc₂ ↔ J ∈ arithCusps Ω C₁ hc₁ := by
-  refine ⟨fun h ↦ ?_, map_mem_arithCusps_of_isConjInduced Ω F φ.toMonoidHom hφ⟩
-  have := map_mem_arithCusps_of_isConjInduced Ω F.symm φ.symm.toMonoidHom
-    (IsConjInduced.symm_of_iso F φ hφ) h
+  refine ⟨fun h ↦ ?_, map_mem_arithCusps_of_isConjInduced Ω F φ.toMonoidHom β hF hφ⟩
+  have := map_mem_arithCusps_of_isConjInduced Ω F.symm φ.symm.toMonoidHom β.symm
+    (inv_sKU_semilinear F β hF) (IsConjInduced.symm_of_iso F φ hφ) h
   have e : φ.symm.toMonoidHom.comp φ.toMonoidHom = MonoidHom.id _ := by
     ext σ
     simp
@@ -161,7 +168,7 @@ end Curves
 
 section Twist
 
-variable {M : Type u} [Field M] [NumberField M] (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable {M : Type u} [Field M] [CharZero M] (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] [CharZero Ω] (α : M ≃+* M)
 
 /-- **Base change along `Spec α` matches the cusps**: `Π_{U^α} ≃ Π_U` maps the cuspidal inertia
@@ -170,13 +177,14 @@ theorem map_twistPiEquiv_mem_arithCusps_iff (C : HypCurve M) (hc : (C.U : Set C.
     {J} : J.map (twistPiEquiv Ω α C hc).toMulEquiv.toMonoidHom ∈ arithCusps Ω C hc ↔
       J ∈ arithCusps Ω (C.twist α) (twist_cusp α C hc) :=
   map_mem_arithCusps_iff_of_isConjInduced Ω (twistSpecIso α C hc)
-    (twistPiEquiv Ω α C hc).toMulEquiv (isConjInduced_twistPiEquiv Ω α C hc)
+    (twistPiEquiv Ω α C hc).toMulEquiv α (twistSpecIso_hom_sKU α C hc)
+    (isConjInduced_twistPiEquiv Ω α C hc)
 
 end Twist
 
 namespace GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A)
@@ -187,8 +195,8 @@ semilinear automorphism `F_g` of `Spec Γ(U_Y)`, `GeomModel.exists_semilinearAut
 theorem map_conjPi_mem_arithCusps_iff (hDGC : RelIsomDGC.Exists D.M) (g : D.Nrm) {J} :
     J.map (D.conjPi g).toMulEquiv.toMonoidHom ∈ arithCusps Ω D.Y D.hY ↔
       J ∈ arithCusps Ω D.Y D.hY := by
-  obtain ⟨-, -, F, -, HF⟩ := D.exists_semilinearAut hDGC g
-  exact map_mem_arithCusps_iff_of_isConjInduced Ω F (D.conjPi g).toMulEquiv HF
+  obtain ⟨α, -, F, hF, HF⟩ := D.exists_semilinearAut hDGC g
+  exact map_mem_arithCusps_iff_of_isConjInduced Ω F (D.conjPi g).toMulEquiv α.toRingEquiv hF HF
 
 end GeomModel
 

@@ -34,7 +34,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)
@@ -42,6 +42,7 @@ variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebr
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- `fillPoint` is an `Ω`-rational point of `Spec (Ω ⊗[K] Γ(U'))`. -/
 lemma fillPoint_spec_ratl :
     fillPoint Ω C hc h ≫ Spec.map (CommRingCat.ofHom (algebraMap Ω (Ω ⊗[K] Γ(C.Xbar, U')))) =
@@ -57,6 +58,7 @@ lemma fillPoint_spec_ratl :
   exact basePoint_spec₁ Ω C hc
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **`Δ_{U'} = ker(Π_{U'} → G_K)` is the image of the geometric fundamental group**
 `π₁ᵉᵗ(Spec (Ω ⊗[K] Γ(U')), fillPoint)` (homotopy exact sequence). -/
 theorem ker_projGkFill_eq_range :
@@ -76,6 +78,7 @@ theorem ker_projGkFill_eq_range :
   rfl
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of the filled curve `(X̄, U')` from a non-commutative `Δ_{U'}`**: if
 `ker(projGkFill : Π_{U'} → G_K)` is not commutative then `2 < 2 g(X̄) + Σ_{c ∉ U'} [κ(c) : K]`
 (the hypothesis `hyp` of `fillCurve`). -/
@@ -98,6 +101,7 @@ theorem two_lt_of_not_commute_ker_projGkFill
   exact congrArg _ H'
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of `(X̄, U')` from a non-commutative subgroup of `Δ_{U'}`.** -/
 theorem two_lt_of_not_commute_subgroup_projGkFill
     {H : Subgroup π₁ᵉᵗ(fillPoint Ω C hc h ≫ baseChangeSpec K Ω Γ(C.Xbar, U'))}
@@ -108,6 +112,7 @@ theorem two_lt_of_not_commute_subgroup_projGkFill
   exact two_lt_of_not_commute_ker_projGkFill Ω C hc h hc' ⟨a, hH ha, b, hH hb, hab⟩
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of `(X̄, U')` from `Δ_U`**: if two elements of `Δ_U = ker(Π_U → G_K)` have
 non-commuting images under `fillMap : Π_U → Π_{U'}`, then `(X̄, U')` is hyperbolic. -/
 theorem two_lt_of_not_commute_fillMap

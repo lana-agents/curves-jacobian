@@ -54,12 +54,12 @@ end Transport
 
 section Generic
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-variable {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω]
+variable {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
   [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
   {CX : HypCurve K} {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty}
   {C : HypCurve M} {hc : (C.U : Set C.Xbar)ᶜ.Nonempty} {U' : C.Xbar.Opens}
@@ -69,7 +69,8 @@ variable {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω]
   {PU PV : Type*} [Group PU] [Group PV] [TopologicalSpace PU] [TopologicalSpace PV]
   [IsTopologicalGroup PU] [T2Space PU]
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [NumberField M]
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+    [CharZero M] [IsSlimGk M Ω]
   [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω] [IsTopologicalGroup PU] [T2Space PU] in
 /-- A deck transformation `σ'` of `q` and an automorphism `A` it induces give
 `emb ∘ ε ∘ A = conj(g) ∘ emb ∘ ε`. -/
@@ -80,7 +81,7 @@ lemma exists_conj_of_deck {X' Y' : Scheme.{u}} {q : Y' ⟶ X'} {y : Spec (.of Ω
   ((hA.comp hq).congr_hom hσ').exists_conj_eq hq
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Algebra K M] [IsScalarTower K M Ω]
-  [Algebra.IsAlgebraic M Ω] [IsTopologicalGroup PU] in
+  [Algebra.IsAlgebraic M Ω] [IsTopologicalGroup PU] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 /-- **Lifting deck transformations** (the hypothesis `hlift` of `exists_descent_of_lift`) from
 the lifting property of a geometric candidate `Π_U ↠ Π_V ↪ Π_X`. -/
 theorem hlift_of_lifts
@@ -117,7 +118,8 @@ theorem hlift_of_lifts
   change ε (A (ε.symm (ε _))) = _
   rw [ContinuousMulEquiv.symm_apply_apply]
 
-omit [NumberField K] [Algebra K M] [IsScalarTower K M Ω] [IsTopologicalGroup PU] [T2Space PU] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra K M] [IsScalarTower K M Ω] [IsTopologicalGroup PU]
+    [T2Space PU] in
 include hyp in
 /-- **Uniqueness hypothesis of the extension lemma from a geometric model**: if
 `H = N.comap f ⊆ E` is identified with `Π_C` (`J`) so that `f ∘ J` is

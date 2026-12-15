@@ -287,15 +287,13 @@ theorem exists_belyi_open_le_finSub_ge_up (X₀ : Scheme.{u}) [X₀.Over (Spec (
 
 end BelyiUp
 
-variable {K : Type u} [Field K] [NumberField K] {M : Type u} [Field M] [NumberField M]
-  [Algebra K M]
+variable {K : Type u} [Field K] {M : Type u} [Field M] [Algebra K M]
 
 /-- **Input of [AbsTopII] Example 3.6 (ii)** (Definition 3.5, *strictly Belyi type*, normalised)
 for an affine hyperbolic curve `CX` over `K`: over a number field `M ⊇ K`, a hyperbolic curve
 `CV = (V̄, V)` with a cusp, a finite étale `FV : V ⟶ X` over `Spec M ⟶ Spec K` and a finite étale
 `FQ : V ⟶ Q` over `M` onto an open `Q ⊆ ℙ¹_M ∖ {0, 1, ∞}`. -/
-structure StrictlyBelyiInput (CX : HypCurve K) (M : Type u) [Field M] [NumberField M]
-    [Algebra K M] where
+structure StrictlyBelyiInput (CX : HypCurve K) (M : Type u) [Field M] [Algebra K M] where
   /-- The curve `(V̄, V)`. -/
   CV : HypCurve M
   hcV : (CV.U : Set CV.Xbar)ᶜ.Nonempty
@@ -319,7 +317,7 @@ attribute [instance] StrictlyBelyiInput.finFV StrictlyBelyiInput.finFQ
 
 section FinSub
 
-variable (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra M Ω] [NumberField M]
 
 instance numberField_finSub' (M' : FinSub M Ω) : NumberField M'.1 :=
   haveI := M'.2
@@ -370,13 +368,14 @@ end Hyp
 
 /-! ### The construction -/
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω] [IsScalarTower K M Ω] [IsAlgClosed Ω]
-  [Algebra.IsAlgebraic M Ω] {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
+variable [CharZero K] [CharZero M] (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω]
+  [IsScalarTower K M Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] {CX : HypCurve K}
+  (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
   (S : StrictlyBelyiInput CX M)
 
 namespace StrictlyBelyiInput
 
-omit [NumberField K] in
+omit [CharZero K] in
 lemma isAffineOpen_V : IsAffineOpen S.CV.U := isAffineOpen_U S.CV S.hcV
 
 /-- `U₀ = V ×_X U_X` as an open of `V̄`. -/
@@ -435,7 +434,8 @@ data `D` over `M'` and `j ≤ r` such that the `j`-th open of the run of filling
 `V ×_X U_X`; moreover `M'` is stable under `Gal(Ω/K)` (the normal closure of the Belyi field,
 `normalFinSub`), and `D.FV : V_{M'} ⟶ X` is `V_{M'} ⟶ V ⟶ X` for a cartesian square
 `V_{M'} = V ×_M M'`. -/
-theorem exists_belyiData_normal (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U)
+theorem exists_belyiData_normal [NumberField K] [NumberField M] (UX : CX.Xbar.Opens)
+    (hUX : UX ≤ CX.U)
     (hUXne : (UX : Set CX.Xbar).Nonempty) :
     ∃ (M' : FinSub M Ω) (D : BelyiData (M := M'.1) CX) (j : ℕ) (hj : j ≤ D.r)
       (hVa : IsAffineOpen (D.UW (Fin.last D.r))),
@@ -627,7 +627,8 @@ theorem exists_belyiData_normal (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U)
         (by rw [specMap_algebraMap_self, Category.comp_id])
       β := Spec.map (f.appLE (UQ (Fin.last l)) W hβle)
       hβ := by
-        rw [specMap_appLE_algebraMap f M'.1 _ W hβle, specMap_algebraMap_self, Category.comp_id] }
+        rw [specMap_appLE_algebraMap f M'.1 _ W hβle, specMap_algebraMap_self, Category.comp_id]
+      finDim := inferInstance }
   have hVa : IsAffineOpen (D.UW (Fin.last D.r)) := by
     change IsAffineOpen (UW (Fin.last r))
     rw [hWlast]
@@ -671,7 +672,8 @@ hyperbolic curve `CX` over a number field `K` of strictly Belyi type (`S`) and a
 `U_X ⊆ X`, there are a finite extension `M'` of `M` in `Ω`, Belyi data `D` over `M'` and `j ≤ r`
 such that the `j`-th open of the run of fillings `W ⊆ … ⊆ V` is `V ×_X U_X`, i.e. the preimage of
 `U_X` under `V ≅ Spec Γ(V) ⟶ Spec Γ(X) ≅ X` (`FV`). -/
-theorem exists_belyiData (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U)
+theorem exists_belyiData [NumberField K] [NumberField M] (UX : CX.Xbar.Opens)
+    (hUX : UX ≤ CX.U)
     (hUXne : (UX : Set CX.Xbar).Nonempty) :
     ∃ (M' : FinSub M Ω) (D : BelyiData (M := M'.1) CX) (j : ℕ) (hj : j ≤ D.r)
       (hVa : IsAffineOpen (D.UW (Fin.last D.r))),
@@ -692,6 +694,8 @@ instance isAlgebraic_finSub (M' : FinSub M Ω) : Algebra.IsAlgebraic M'.1 Ω :=
 instance isScalarTower_finSub (M' : FinSub M Ω) : IsScalarTower K M'.1 Ω :=
   IsScalarTower.of_algebraMap_eq fun x ↦ (IsScalarTower.algebraMap_apply K M Ω x).trans
     (by rw [IsScalarTower.algebraMap_apply K M M'.1 x]; rfl)
+
+variable [NumberField K] [NumberField M]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 

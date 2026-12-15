@@ -63,7 +63,7 @@ theorem preimage_descOpens₂ [ConnectedSpace X] [IsGalois (coverObj q)]
 
 end General
 
-variable {K M : Type u} [Field K] [NumberField K] [Field M] [NumberField M]
+variable {K M : Type u} [Field K] [CharZero K] [Field M] [CharZero M]
   {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
   {CV : HypCurve M} (hcV : (CV.U : Set CV.Xbar)ᶜ.Nonempty)
   (q : Spec Γ(CV.Xbar, CV.U) ⟶ Spec Γ(CX.Xbar, CX.U)) [IsFiniteEtale q]

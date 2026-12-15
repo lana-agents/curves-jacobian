@@ -36,13 +36,14 @@ set_option linter.unusedSectionVars false
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] {M : Type u} [Field M] [NumberField M]
+variable {K : Type u} [Field K] [CharZero K] {M : Type u} [Field M] [CharZero M]
   [Algebra K M]
 
 namespace BelyiData
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-  [CharZero Ω] [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω] [IsAlgClosed Ω]
+  [Algebra.IsAlgebraic K Ω]
+  [CharZero Ω] [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
   {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (D : BelyiData (M := M) CX)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic

@@ -35,7 +35,7 @@ set_option backward.isDefEq.respectTransparency false
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (CX : HypCurve K)
   (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
 
@@ -52,6 +52,7 @@ def subCurve (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U) (hne : (UX : Set CX.Xbar).
     haveI := IsCurveOver.isIntegral K CX.Xbar
     exact hyp_of_le hUX (finite_compl_of_isCurveOver (k := K) CX.Xbar UX hne) CX.hyperbolic
 
+omit [IsSlimGk K Ω] in
 /-- **[AbsTopII] Corollary 3.7 (c)**: for a nonempty open `U_X ⊆ X` and any change of base point
 `α₀` from the base point of `X` to the image of the base point of `U_X`, there is `t ∈ Π_X` such
 that for every place `W` over a cusp of `U_X`, the image under `Π_{U_X} ↠ Π_X` of the cuspidal

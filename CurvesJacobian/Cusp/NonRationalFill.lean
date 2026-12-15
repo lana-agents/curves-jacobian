@@ -71,6 +71,19 @@ lemma isAlgebraic_apply_of_eq_on {K₀ Ω B : Type*} [Field K₀] [Field Ω] [Co
   rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp, ← Polynomial.hom_eval₂,
     ← Polynomial.aeval_def, hpc, map_zero]
 
+/-- A ring homomorphism mapping `K₀ ⊆ Ω` into `Ω ⊆ B` (along some `φ : K₀ →+* Ω`) maps `Ω` to
+elements algebraic over `Ω` (`Ω / K₀` is algebraic). -/
+lemma isAlgebraic_apply_of_semilinear {K₀ Ω B : Type*} [Field K₀] [Field Ω] [CommRing B]
+    [Algebra K₀ Ω] [Algebra Ω B] [Algebra.IsAlgebraic K₀ Ω] (f : Ω →+* B) (φ : K₀ →+* Ω)
+    (hf : ∀ a : K₀, f (algebraMap K₀ Ω a) = algebraMap Ω B (φ a)) (c : Ω) :
+    IsAlgebraic Ω (f c) := by
+  obtain ⟨p, hp0, hpc⟩ := Algebra.IsAlgebraic.isAlgebraic (R := K₀) c
+  refine ⟨p.map φ, (Polynomial.map_ne_zero_iff φ.injective).2 hp0, ?_⟩
+  have hcomp : (algebraMap Ω B).comp φ = f.comp (algebraMap K₀ Ω) :=
+    RingHom.ext fun a ↦ (hf a).symm
+  rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp, ← Polynomial.hom_eval₂,
+    ← Polynomial.aeval_def, hpc, map_zero]
+
 section Arith
 
 variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω]

@@ -33,7 +33,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
@@ -41,6 +41,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 
 set_option backward.isDefEq.respectTransparency false in
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 /-- `Π_U → Π_{U'}` is bijective if `U' = U`. -/
 lemma fillMap_bijective_of_eq {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) :
     Function.Bijective (fillMap Ω C hc h) := by
@@ -66,6 +67,7 @@ def fillEquivOfEq {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) :
     (fun a b ↦ map_mul (fillMap Ω C hc h) a b)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma fillEquivOfEq_apply {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) (γ) :
     fillEquivOfEq Ω C hc h he γ = fillMap Ω C hc h γ :=
   rfl
