@@ -379,7 +379,8 @@ theorem exists_bcFV (hgen : ∀ (S : CommRingCat.{u}) (v w : CommRingCat.of M' �
   -- `P = V ×_X X_K ⟶ T`
   have hτ : (pullback.snd FV aX ≫ sXK) ≫ specAlgebraMap K₀ K =
       (pullback.fst FV aX ≫ sV) ≫ specAlgebraMap K₀ M₀ := by
-    rw [Category.assoc, Category.assoc, ← SX.w, ← Category.assoc, ← pullback.condition, Category.assoc, hFV]
+    rw [Category.assoc, Category.assoc, ← SX.w, ← Category.assoc, ← pullback.condition,
+      Category.assoc, hFV]
     rfl
   let τ : pullback FV aX ⟶ pullback (specAlgebraMap K₀ K) (specAlgebraMap K₀ M₀) :=
     pullback.lift _ _ hτ
@@ -600,12 +601,30 @@ theorem hasGaloisBelyiData_bcExt (CX₀ : HypCurve K₀) (hcX₀ : (CX₀.U : Se
 
 end Main
 
+/-! ### Opens of the base-changed curve -/
+
+section BcOpen
+
+variable {K₀ : Type u} [Field K₀] [CharZero K₀] (K : Type u) [Field K] [Algebra K₀ K]
+  {CX₀ : HypCurve K₀} {UX₀ : CX₀.Xbar.Opens}
+
+/-- `U_{X₀} ⊆ X₀` gives `(U_{X₀})_K ⊆ (X₀)_K`. -/
+lemma preimage_bcπ_le_U (hUX₀ : UX₀ ≤ CX₀.U) : bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ ≤ (CX₀.bcExt K).U :=
+  fun _ hx ↦ hUX₀ hx
+
+/-- A nonempty open `U_{X₀}` has nonempty base change `(U_{X₀})_K`. -/
+lemma preimage_bcπ_nonempty (hne : (UX₀ : Set CX₀.Xbar).Nonempty) :
+    ((bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ : (CX₀.bcExt K).Xbar.Opens) : Set (CX₀.bcExt K).Xbar).Nonempty :=
+  nonempty_preimage_bcπ K₀ K CX₀.Xbar hne
+
+end BcOpen
+
 /-! ### Opens defined over a number field -/
 
 section NumberField
 
-variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+  [IsAlgClosed Ω]
 
 /-- **Galois Belyi data of opens defined over a number field** ([AbsTopII] Cor 3.7,
 l.4735–4736): for an affine hyperbolic curve `X₀` over a number field `K₀ ⊆ K` with a Galois Belyi

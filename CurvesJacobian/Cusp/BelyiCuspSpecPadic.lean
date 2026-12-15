@@ -124,12 +124,10 @@ nonempty open `U_{X₀} ⊆ X₀`, some candidate of `belyiCusp (Π_X)` recovers
 theorem belyiCusp_complete_padic_numberField
     (hDGC : LocAn.ForallMLF.{u} p fun L _ _ ↦ RelIsomDGC.Exists L) (UX₀ : CX₀.Xbar.Opens)
     (hUX₀ : UX₀ ≤ CX₀.U) (hne₀ : (UX₀ : Set CX₀.Xbar).Nonempty)
-    (hUX : bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ ≤ (CX₀.bcExt K).U)
-    (hne : ((bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ : (CX₀.bcExt K).Xbar.Opens) :
-      Set (CX₀.bcExt K).Xbar).Nonempty)
     (α₀ : fiber (basePoint Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)) ≅
-      fiber (fillPoint Ω (subCurve (CX₀.bcExt K) _ hUX hne)
-        (compl_nonempty_of_le hUX (HypCurve.bcExt_cusp K CX₀ hcX₀)) hUX)) :
+      fiber (fillPoint Ω (subCurve (CX₀.bcExt K) _ (preimage_bcπ_le_U K hUX₀)
+        (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+        (HypCurve.bcExt_cusp K CX₀ hcX₀)) (preimage_bcπ_le_U K hUX₀))) :
     ∃ x ∈ belyiCusp (arithmeticExt Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)),
       x.emb.toMonoidHom.range.Normal ∧
       (∀ (B : x.PiV ≃ₜ* x.PiV)
@@ -138,10 +136,13 @@ theorem belyiCusp_complete_padic_numberField
           ∃ ψ : x.PiU ≃ₜ* x.PiU, ∀ u, x.surj (ψ u) = B (x.surj u)) ∧
       ∃ (k : (arithmeticExt Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)).Pi)
         (J : x.PiU ≃ₜ* x.emb.toMonoidHom.range.comap (cor38Fill Ω (CX₀.bcExt K)
-          (HypCurve.bcExt_cusp K CX₀ hcX₀) _ hUX hne α₀)),
-        ∀ u, cor38Fill Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) _ hUX hne α₀ (J u) =
+          (HypCurve.bcExt_cusp K CX₀ hcX₀) _ (preimage_bcπ_le_U K hUX₀)
+          (preimage_bcπ_nonempty K hne₀) α₀)),
+        ∀ u, cor38Fill Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) _
+            (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀) α₀ (J u) =
           k * x.emb (x.surj u) * k⁻¹ :=
-  (belyiCusp_spec_padic p Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) hDGC).2.1 _ hUX hne
+  (belyiCusp_spec_padic p Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) hDGC).2.1 _
+    (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀)
     (hasGaloisBelyiData_bcExt_numberField Ω hcX₀ S UX₀ hUX₀ hne₀) α₀
 
 include S in
@@ -159,23 +160,24 @@ theorem cor38_exists_padic_numberField
     (Φ : (arithmeticExt Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)).Iso
       (arithmeticExt Ω₂ CX₂ hcX₂))
     (UX₀ : CX₀.Xbar.Opens) (hUX₀ : UX₀ ≤ CX₀.U) (hne₀ : (UX₀ : Set CX₀.Xbar).Nonempty)
-    (hUX : bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ ≤ (CX₀.bcExt K).U)
-    (hne : ((bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀ : (CX₀.bcExt K).Xbar.Opens) :
-      Set (CX₀.bcExt K).Xbar).Nonempty)
     (α₀ : fiber (basePoint Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀)) ≅
-      fiber (fillPoint Ω (subCurve (CX₀.bcExt K) _ hUX hne)
-        (compl_nonempty_of_le hUX (HypCurve.bcExt_cusp K CX₀ hcX₀)) hUX)) :
+      fiber (fillPoint Ω (subCurve (CX₀.bcExt K) _ (preimage_bcπ_le_U K hUX₀)
+        (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+        (HypCurve.bcExt_cusp K CX₀ hcX₀)) (preimage_bcπ_le_U K hUX₀))) :
     ∃ (UX₂ : CX₂.Xbar.Opens) (hUX₂ : UX₂ ≤ CX₂.U) (hne₂ : (UX₂ : Set CX₂.Xbar).Nonempty),
       ∀ α₂ : fiber (basePoint Ω₂ CX₂ hcX₂) ≅
           fiber (fillPoint Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)
             hUX₂),
-        ∃ φU : (arithmeticExt Ω (subCurve (CX₀.bcExt K) _ hUX hne)
-              (compl_nonempty_of_le hUX (HypCurve.bcExt_cusp K CX₀ hcX₀))).Pi ≃ₜ*
+        ∃ φU : (arithmeticExt Ω (subCurve (CX₀.bcExt K) _ (preimage_bcπ_le_U K hUX₀)
+              (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+              (HypCurve.bcExt_cusp K CX₀ hcX₀))).Pi ≃ₜ*
             (arithmeticExt Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)).Pi,
           ∀ e, cor38Fill Ω₂ CX₂ hcX₂ UX₂ hUX₂ hne₂ α₂ (φU e) =
-            Φ.pi (cor38Fill Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) _ hUX hne α₀ e) :=
+            Φ.pi (cor38Fill Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) _
+              (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀) α₀ e) :=
   (belyiCusp_spec_padic p Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) hDGC).2.2.2.1 Ω₂ CX₂
-    hcX₂ Φ _ hUX hne (hasGaloisBelyiData_bcExt_numberField Ω hcX₀ S UX₀ hUX₀ hne₀) α₀
+    hcX₂ Φ _ (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀)
+    (hasGaloisBelyiData_bcExt_numberField Ω hcX₀ S UX₀ hUX₀ hne₀) α₀
 
 end NumberField
 
