@@ -308,7 +308,7 @@ def enlarge : GeomModel Ω CX hcX A where
   M := D.enlM₀ hDGC hrel
   algΩ := D.enlAlgebraM₀ hDGC hrel
   tower := D.isScalarTower_enlAlgebraM₀ hDGC hrel
-  finDim := Module.Finite.of_restrictScalars_finite ℚ K (D.enlM₀ hDGC hrel)
+  finDim := inferInstance
   Y := D.enlZ hDGC hrel hPP' htf
   hY := D.enlFillCurve_cusp hDGC hrel hPP' (D.enlHDelta hDGC hrel hPP') htf
   ι := D.enlIotaZ hDGC hrel hPP' htf

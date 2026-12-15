@@ -148,6 +148,7 @@ theorem map_geomCuspInertia_le_ker_fillMap_of_mem {U' : C.Xbar.Opens} (h : C.U �
   geomCuspInertia_map_le_ker Ω C hc h hc'
     ((isCentredOn_baseChangeOpen_iff_mem Ω C hc U' h hc' hW hy).2 hyU') hWU
 
+omit [IsSlimGk K Ω] in
 /-- **A cuspidal inertia group lying over a point of `U'` lies in the filling kernel.** -/
 theorem le_ker_fillMap_of_mem {U' : C.Xbar.Opens} (h : C.U ≤ U')
     (hc' : (U' : Set C.Xbar)ᶜ.Nonempty) [Nonempty (baseChangeOpen K Ω U')]
@@ -161,6 +162,7 @@ theorem le_ker_fillMap_of_mem {U' : C.Xbar.Opens} (h : C.U ≤ U')
   map_conj_le_of_le_normal g
     (map_geomCuspInertia_le_ker_fillMap_of_mem Ω C hc h hc' hW hWU hy hyU')
 
+omit [IsSlimGk K Ω] in
 /-- **The filling kernel lies in `N`** if `N` is closed and normal and contains the inertia
 groups of all places centred in `U' ∖ U`. -/
 theorem ker_fillMap_le_of_forall {U' : C.Xbar.Opens} (h : C.U ≤ U')

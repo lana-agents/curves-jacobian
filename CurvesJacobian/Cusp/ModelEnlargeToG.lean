@@ -294,7 +294,7 @@ theorem mem_ker_projGk_enlZ0_iff :
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI : FiniteDimensional K (D.enlM₀ hDGC hrel) :=
-    Module.Finite.of_restrictScalars_finite ℚ K (D.enlM₀ hDGC hrel)
+    inferInstance
   intro γ
   obtain ⟨g, hg⟩ := D.exists_toGk_enlPhi_enlZ0 hDGC hrel hPP'
   rw [MonoidHom.mem_ker]

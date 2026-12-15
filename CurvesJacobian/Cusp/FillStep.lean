@@ -289,6 +289,7 @@ theorem fillTransport_geomToPi
   change β'' (τ * _ * τ⁻¹) = β'' τ * β'' _ * (β'' τ)⁻¹
   rw [map_mul, map_mul, map_inv]
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia groups of `Π_{U'}` come from `Π_U`**: after the change of base point of
 `fillTransport_geomToPi`, every cuspidal inertia group of the curve `(X̄, U')` is the image under
 `fillMap : Π_U ↠ Π_{U'}` of a cuspidal inertia group of `Π_U`. -/

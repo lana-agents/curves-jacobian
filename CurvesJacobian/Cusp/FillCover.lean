@@ -472,7 +472,7 @@ theorem exists_fill_cover_of_isFiniteEtale (Y : HypCurve M) (hY : (Y.U : Set Y.X
   haveI := isScalarTower_coverAlgebra Ω Y hY p ζ hζ
   haveI := isAlgebraic_coverAlgebra Ω Y hY p ζ hζ
   haveI : FiniteDimensional M (coverField Y hY p) :=
-    Module.Finite.of_restrictScalars_finite ℚ M (coverField Y hY p)
+    inferInstance
   have htoG := toG_coverCurvePiEquiv Ω Y hY p ζ hζ
   generalize coverConj Ω Y hY p ζ hζ (coverCurve Y hY p) (coverCurve_cusp Y hY p)
     (coverIso Y hY p) (coverIso_spec Y hY p) = cc at htoG

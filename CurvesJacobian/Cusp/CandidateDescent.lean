@@ -86,6 +86,7 @@ variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- **Descent of the candidate's open `U_Y ⊆ Y'` to `X`.** For a finite étale Galois
 `q : Spec Γ(U') ⟶ Spec Γ(X)` over `Spec K` such that every automorphism of `Π_{U'}` induced by
 a deck transformation of `q` lifts along `fillPiHom : Π_{U_Y} ↠ Π_{U'}` (`hlift`), assuming the

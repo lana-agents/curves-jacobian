@@ -101,6 +101,7 @@ theorem two_lt_of_not_commute_ker_projGkFill
   exact congrArg _ H'
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of `(X̄, U')` from a non-commutative subgroup of `Δ_{U'}`.** -/
 theorem two_lt_of_not_commute_subgroup_projGkFill
     {H : Subgroup π₁ᵉᵗ(fillPoint Ω C hc h ≫ baseChangeSpec K Ω Γ(C.Xbar, U'))}
@@ -111,6 +112,7 @@ theorem two_lt_of_not_commute_subgroup_projGkFill
   exact two_lt_of_not_commute_ker_projGkFill Ω C hc h hc' ⟨a, hH ha, b, hH hb, hab⟩
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of `(X̄, U')` from `Δ_U`**: if two elements of `Δ_U = ker(Π_U → G_K)` have
 non-commuting images under `fillMap : Π_U → Π_{U'}`, then `(X̄, U')` is hyperbolic. -/
 theorem two_lt_of_not_commute_fillMap

@@ -85,10 +85,10 @@ end Res
 variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
   {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
-    [IsScalarTower K M Ω]
+    [IsScalarTower K M Ω] [FiniteDimensional K M]
   [Algebra.IsAlgebraic M Ω]
   {M' : Type u} [Field M'] [CharZero M'] [Algebra M M'] [Algebra M' Ω] [IsSlimGk M' Ω]
-    [IsScalarTower M M' Ω]
+    [IsScalarTower M M' Ω] [FiniteDimensional M M']
   [Algebra K M'] [IsScalarTower K M M'] [IsScalarTower K M' Ω] [Algebra.IsAlgebraic M' Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic

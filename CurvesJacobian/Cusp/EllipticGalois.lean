@@ -511,6 +511,7 @@ def galoisBelyiInputE : GaloisBelyiInput (hypCurveX E) K where
   isGalois := isGalois_coverXMorK he
 
 variable (E) in
+omit [NumberField K] in
 /-- **`X = E ∖ {O}` has a Galois Belyi input over `K`** when `E[2]` is `K`-rational. -/
 theorem nonempty_galoisBelyiInput (h : E.Ψ₂Sq.Splits) :
     Nonempty (GaloisBelyiInput (hypCurveX E) K) := by

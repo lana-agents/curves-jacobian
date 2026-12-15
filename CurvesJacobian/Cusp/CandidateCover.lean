@@ -85,7 +85,7 @@ theorem exists_isConjInduced_cover_of_range {M₁ : Type u} [Field M₁] [CharZe
   haveI := isScalarTower_coverAlgebra Ω CX hcX p ζ hζ
   haveI := isAlgebraic_coverAlgebra Ω CX hcX p ζ hζ
   haveI : FiniteDimensional K (coverField CX hcX p) :=
-    Module.Finite.of_restrictScalars_finite ℚ K (coverField CX hcX p)
+    inferInstance
   have hmem : ∀ v, f v ∈ (coverSubgroup p ζ hζ : Subgroup _) := fun v ↦ by
     rw [← range_fundamentalGroupMap_eq_coverSubgroup, hrange]
     exact ⟨v, rfl⟩

@@ -250,6 +250,7 @@ lemma geomToPiFill_one [Nonempty (baseChangeOpen K Ω U')] :
   simp only [geomToPiFill, map_one]
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **No finite-index subgroup of a conjugate of the inertia group of a cusp of `U'` lies in
 the filling kernel.** -/
 theorem false_of_le_ker [Nonempty (baseChangeOpen K Ω U')]

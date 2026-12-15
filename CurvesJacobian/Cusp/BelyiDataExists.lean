@@ -375,6 +375,7 @@ variable [CharZero K] [CharZero M] (Ω : Type u) [Field Ω] [Algebra K Ω] [Alge
 
 namespace StrictlyBelyiInput
 
+omit [CharZero K] in
 lemma isAffineOpen_V : IsAffineOpen S.CV.U := isAffineOpen_U S.CV S.hcV
 
 /-- `U₀ = V ×_X U_X` as an open of `V̄`. -/
