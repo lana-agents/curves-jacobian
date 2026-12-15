@@ -292,6 +292,7 @@ theorem nonempty_geomTop_equiv₂ :
         ⊤) ≫ (asIso (⊤ : (geomCurve Ω C).Opens).ι).hom)
   exact ⟨(fundamentalGroupEquivOfIso (asIso (⊤ : (geomCurve Ω C).Opens).ι) _).trans e⟩
 
+omit [IsSlimGk M Ω] in
 /-- **`geomToPi⁻¹(⟨⟨all cusps⟩⟩) = ker(π₁ᵉᵗ(U_Ω) ↠ π₁ᵉᵗ(X̄_Ω))`.** -/
 theorem comap_allCuspsClosure₂ :
     (allCuspsClosure₂ Ω C hc).comap (geomToPi Ω C hc) = (geomFillTop₂ Ω C).toMonoidHom.ker := by
@@ -349,6 +350,7 @@ variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- **`Δ_X ≃ₜ* F̂(α)`** for an affine hyperbolic curve `X` (with a cusp). -/
 theorem exists_kerProjGk_equiv_freeHat₂ :
     ∃ α : Type u, Nonempty ((projGk Ω CX hcX).toMonoidHom.ker ≃ₜ* FreeHat α) := by
@@ -376,7 +378,7 @@ def kappaGeom₂ : π₁ᵉᵗ(specPoint (geomData Ω C).L (FFClosure (geomCurve
     (projGk Ω CX hcX).toMonoidHom.ker fun γ ↦ hΔ (geomToPi Ω C hc γ) (geomToPi_mem_ker Ω C hc γ)
   continuous_toFun := continuous_induced_rng.2 (κ.continuous.comp (continuous_geomToPi Ω C hc))
 
-omit [Algebra.IsAlgebraic K Ω] in
+omit [Algebra.IsAlgebraic K Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 lemma coe_kappaGeom₂ (γ) : (kappaGeom₂ C hc κ hΔ γ : π₁ᵉᵗ(basePoint Ω CX hcX ≫
     baseChangeSpec K Ω Γ(CX.Xbar, CX.U))) = κ (geomToPi Ω C hc γ) := rfl
 
@@ -402,7 +404,7 @@ lemma range_kappaGeom₂ : Set.range (kappaGeom₂ C hc κ hΔ) =
     obtain ⟨γ, rfl⟩ := hσ
     exact ⟨γ, Subtype.ext ((coe_kappaGeom₂ C hc κ hΔ γ).trans hσx)⟩
 
-omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [IsSlimGk K Ω] in
 lemma isClosed_kerProjGk₂ : IsClosed (SetLike.coe (projGk Ω CX hcX).toMonoidHom.ker) := by
   have e : SetLike.coe (projGk Ω CX hcX).toMonoidHom.ker = (projGk Ω CX hcX) ⁻¹' {1} := rfl
   rw [e]
@@ -799,6 +801,7 @@ variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia groups of an affine hyperbolic curve are infinite** (also with a single
 cusp: they are nontrivial by `cuspInertia_fill_ne_bot`, and `Δ` is torsion-free). -/
 theorem not_commensurable_bot_of_mem_arithCusps₂ {I} (hI : I ∈ arithCusps Ω CX hcX) :
@@ -827,6 +830,7 @@ theorem not_commensurable_bot_of_mem_arithCusps₂ {I} (hI : I ∈ arithCusps Ω
       (f := ((projGk Ω CX hcX).toMonoidHom.ker).subtype)).1 hfo)
   exact congrArg Subtype.val h1
 
+omit [IsSlimGk K Ω] in
 /-- **A curve with a cusp has a cuspidal inertia group** (as `exists_mem_arithCusps`). -/
 theorem exists_mem_arithCusps₂ : ∃ I, I ∈ arithCusps Ω CX hcX := by
   obtain ⟨y, hy⟩ := compl_nonempty_baseChangeOpen (k := K) (Ω := Ω) hcX

@@ -63,6 +63,7 @@ variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- **A curve with a cusp has a cuspidal inertia group.** -/
 theorem exists_mem_arithCusps : ∃ I, I ∈ arithCusps Ω C hc := by
   obtain ⟨y, hy⟩ := compl_nonempty_baseChangeOpen (k := K) (Ω := Ω) hc
@@ -73,6 +74,7 @@ theorem exists_mem_arithCusps : ∃ I, I ∈ arithCusps Ω C hc := by
     (compl_finite_baseChangeOpen K Ω C.nonempty) trivial hy
   exact ⟨_, mem_arithCusps Ω C hc hW₀V.1 hW₀U⟩
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia groups are infinite** if `U_Ω` has at least two cusps (they are nontrivial,
 `arithCusps_ne_bot`, and `Δ_U` is torsion-free). -/
 theorem not_commensurable_bot_of_mem_arithCusps

@@ -81,7 +81,7 @@ lemma exists_conj_of_deck {X' Y' : Scheme.{u}} {q : Y' ⟶ X'} {y : Spec (.of Ω
   ((hA.comp hq).congr_hom hσ').exists_conj_eq hq
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Algebra K M] [IsScalarTower K M Ω]
-  [Algebra.IsAlgebraic M Ω] [IsTopologicalGroup PU] in
+  [Algebra.IsAlgebraic M Ω] [IsTopologicalGroup PU] [IsSlimGk K Ω] [IsSlimGk M Ω] in
 /-- **Lifting deck transformations** (the hypothesis `hlift` of `exists_descent_of_lift`) from
 the lifting property of a geometric candidate `Π_U ↠ Π_V ↪ Π_X`. -/
 theorem hlift_of_lifts

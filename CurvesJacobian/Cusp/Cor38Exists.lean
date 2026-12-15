@@ -232,7 +232,6 @@ theorem exists_belyiCandidate_galois [NumberField K] [NumberField M]
     (isGalois_coverObj_comp_of_normal Ω CX hcX S.CV S.hcV S.FV S.hFV S.isGalois
       (fun σ x ↦ ⟨⟨σ (x : Ω), hst σ (x : Ω) x.2⟩, rfl⟩) D.CV D.hcV aV hsq)
 
-variable (Ω) in
 /-- **`U_X` admits Galois Belyi data** ([AbsTopII] Example 3.6 (ii), Cor 3.7 (a), (b)): Belyi data
 `D` over a finite extension `K ⊆ M' ⊆ Ω`, `m ≤ r` with `U = UW_{r-m} = V ×_X U_X`, and
 `D.FV : V ⟶ X` Galois. Over a number field `K` this holds for every nonempty open `U_X` of a

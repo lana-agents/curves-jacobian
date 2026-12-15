@@ -337,7 +337,7 @@ theorem exists_fill_of_coverHom (Y : HypCurve M) (hY : (Y.U : Set Y.Xbar)ᶜ.Non
     (hO : IsOpen (O : Set π₁ᵉᵗ(basePoint Ω (fillCurve Y h hyp) hc' ≫
       baseChangeSpec M Ω Γ(Y.Xbar, U')))) {M₁ : Type u} [Field M₁] [CharZero M₁] [Algebra M M₁]
     [Algebra M₁ Ω] [IsSlimGk M₁ Ω] [IsScalarTower M M₁ Ω] [Algebra.IsAlgebraic M₁ Ω]
-    (Z : HypCurve M₁) (hZ : (Z.U : Set Z.Xbar)ᶜ.Nonempty)
+    [FiniteDimensional M M₁] (Z : HypCurve M₁) (hZ : (Z.U : Set Z.Xbar)ᶜ.Nonempty)
     (κ : π₁ᵉᵗ(basePoint Ω Z hZ ≫ baseChangeSpec M₁ Ω Γ(Z.Xbar, Z.U)) →ₜ*
       π₁ᵉᵗ(basePoint Ω Y hY ≫ baseChangeSpec M Ω Γ(Y.Xbar, Y.U)))
     (hκ : Function.Injective κ)

@@ -93,7 +93,7 @@ variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-omit [CharZero K] [IsSlimGk K Ω] [Algebra K M'] [IsScalarTower K M M'] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra K M'] [IsScalarTower K M M'] [CharZero M'] in
 /-- A base change of `Spec M' ⟶ Spec M` is finite étale. -/
 lemma isFiniteEtale_of_isPullback_sKU {C : HypCurve M} {C' : HypCurve M'}
     {aV : Spec Γ(C'.Xbar, C'.U) ⟶ Spec Γ(C.Xbar, C.U)}
@@ -112,7 +112,7 @@ lemma range_fundamentalGroupMap_comp₂ [IsSepClosed Ω] {Y X W : Scheme.{u}} (f
   rw [fundamentalGroupMap_comp f g rfl rfl]
   exact MonoidHom.range_comp _ _
 
-omit [CharZero Ω] [Algebra.IsAlgebraic M Ω] in
+omit [CharZero Ω] [Algebra.IsAlgebraic M Ω] [IsSlimGk K Ω] [IsSlimGk M Ω] [IsSlimGk M' Ω] in
 /-- **The image of `π₁ᵉᵗ(V') → π₁ᵉᵗ(X)` is normal** (at any geometric point of `V'` over
 `Spec Ω ⟶ Spec M'`), for `V' = V ×_M M'`, `V → X` Galois and `M'/K` normal. -/
 theorem normal_range_fundamentalGroupMap_comp_of_normal (CX : HypCurve K)
