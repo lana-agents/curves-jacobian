@@ -87,6 +87,7 @@ lemma exists_stalkVS_eq_comap_ffEmb {W : ValuationSubring (FFClosure (geomCurve 
   exact this
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- **Centred places and centres**: for an open `V ⊇ U` with a cusp, a place `W ⊇ Ω` centred at
 `y` (`ι⁻¹(W) = 𝒪_{X̄,y}`) is centred on `V_Ω` iff `y ∈ V`. -/
 lemma isCentredOn_baseChangeOpen_iff_mem (V : C.Xbar.Opens) (hV : C.U ≤ V)

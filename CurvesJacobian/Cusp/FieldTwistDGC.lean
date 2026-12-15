@@ -166,11 +166,13 @@ def twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (autContinuousMulEquivOfIso (twistFib₂ Ω α C hc))
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₁ Ω] [IsSlimGk M₂ Ω] in
 lemma isConjInduced_twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     IsConjInduced (twistSpecIso₂ α C hc).hom (twistPiEquiv₂ Ω α C hc) :=
   ⟨twistFib₂ Ω α C hc, fun _ ↦ rfl⟩
 
 omit [Algebra.IsAlgebraic M₁ Ω] [Algebra M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 lemma basePoint_twist₂_comp (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     ((basePoint Ω (C.twist₂ α) (twist₂_cusp α C hc) ≫
         baseChangeSpec M₁ Ω Γ((C.twist₂ α).Xbar, (C.twist₂ α).U)) ≫
@@ -190,12 +192,14 @@ def twistTheta₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (fundamentalGroupMap (specRingEquiv₂ α) (rfl : sM₁ ≫ specRingEquiv₂ α = _)).toMonoidHom
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₂ Ω] in
 lemma twistTheta₂_bijective (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     Function.Bijective (twistTheta₂ Ω α C hc) :=
   (autContinuousMulEquivOfIso (twistFibM₂ Ω α C hc)).bijective.comp
     (fundamentalGroupMap_bijective_of_isIso (specRingEquiv₂ α) rfl)
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
+omit [IsSlimGk M₂ Ω] in
 /-- **`twistPiEquiv₂` lies over `Θ₀ = twistTheta₂`.** -/
 lemma projGk_twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (σ : π₁ᵉᵗ(basePoint Ω (C.twist₂ α) (twist₂_cusp α C hc) ≫
@@ -476,6 +480,7 @@ variable {C₁ : HypCurve M₁} {C₂ : HypCurve M₂} {hc₁ : (C₁.U : Set C�
 
 omit [Algebra.IsAlgebraic K Ω] [Algebra.IsAlgebraic M₁ Ω] [Algebra.IsAlgebraic M₂ Ω] in
 include hc₁ in
+omit [IsSlimGk K Ω] [IsSlimGk M₁ Ω] [IsSlimGk M₂ Ω] in
 /-- Auxiliary: the map `G_{M₁} → G_{M₂}` under an isomorphism over conjugation by `c`. -/
 lemma exists_theta_of_res_conj₂ [FiniteDimensional K M₂]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M₁ Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*

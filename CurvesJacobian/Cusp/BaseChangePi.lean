@@ -68,7 +68,7 @@ lemma bcSpec_sKU :
 
 variable (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω] [IsAlgClosed Ω]
   [Algebra.IsAlgebraic M Ω]
-  [CharZero Ω] [Algebra M' Ω] [IsScalarTower M M' Ω] [Algebra.IsAlgebraic M' Ω]
+  [CharZero Ω] [Algebra M' Ω] [IsSlimGk M' Ω] [IsScalarTower M M' Ω] [Algebra.IsAlgebraic M' Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 

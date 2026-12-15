@@ -67,6 +67,7 @@ def fillEquivOfEq {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) :
     (fun a b ↦ map_mul (fillMap Ω C hc h) a b)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma fillEquivOfEq_apply {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) (γ) :
     fillEquivOfEq Ω C hc h he γ = fillMap Ω C hc h γ :=
   rfl

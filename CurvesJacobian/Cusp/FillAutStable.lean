@@ -53,6 +53,7 @@ set_option backward.isDefEq.respectTransparency false
 local notation "sM" => Spec.map (CommRingCat.ofHom (algebraMap M Ω))
 
 omit [Algebra.IsAlgebraic M Ω] [CharZero Ω] in
+omit [IsSlimGk M Ω] in
 /-- **(L1) Galois projection of a semilinear induced map**: if `F : Spec Γ(U₁) ⟶ Spec Γ(U₂)`
 lies over `Spec β` and `φ : Π_{U₁} → Π_{U₂}` is induced by `F`, then `φ` lies over a map
 `Θ : G_M → G_M` induced by `Spec β`. -/

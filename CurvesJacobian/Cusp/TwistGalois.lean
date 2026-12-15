@@ -272,6 +272,7 @@ variable {C₁ C₂ : HypCurve M} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
 
 omit [Algebra.IsAlgebraic M Ω] in
 include hc₁ in
+omit [IsSlimGk K Ω] [IsSlimGk M Ω] in
 /-- Auxiliary: the automorphism of `G_M` under an isomorphism over conjugation by `τ⁻¹`. -/
 lemma exists_theta_of_res_conj [FiniteDimensional K M]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*

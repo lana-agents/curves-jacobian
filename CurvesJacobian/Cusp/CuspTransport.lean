@@ -47,6 +47,7 @@ variable {M : Type u} [Field M] [CharZero M] (Ω : Type u) [Field Ω] [Algebra M
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk M Ω] in
 /-- **A cuspidal inertia group of finite index in a cuspidal inertia group equals it.** -/
 theorem eq_of_le_of_mem_arithCusps (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     {J J'} (hJ : J ∈ arithCusps Ω C hc) (hJ' : J' ∈ arithCusps Ω C hc) (hle : J ≤ J')
@@ -72,6 +73,7 @@ variable {C₁ C₂ : HypCurve M} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.Nonempty}
   {hc₂ : (C₂.U : Set C₂.Xbar)ᶜ.Nonempty}
 
 omit [Algebra.IsAlgebraic M Ω] [CharZero Ω] in
+omit [IsSlimGk M Ω] in
 /-- `IsConjInduced` maps of an isomorphism and its inverse compose to an inner automorphism. -/
 lemma exists_conj_of_isConjInduced_inv (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U))
     {φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) →

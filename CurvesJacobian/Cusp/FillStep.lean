@@ -169,6 +169,7 @@ def geomToPiFill (g : π₁ᵉᵗ(specPoint (geomData Ω C).L (FFClosure (geomCu
       (fillPoint Ω C hc h)).symm (autContinuousMulEquivOfIso (fillPointIso Ω C hc h hc') g))
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 lemma geomToPiFill_mul (a b) : geomToPiFill Ω C hc h hc' (a * b) =
     geomToPiFill Ω C hc h hc' a * geomToPiFill Ω C hc h hc' b := by
   simp only [geomToPiFill, map_mul]
@@ -194,6 +195,7 @@ lemma fillMap_fundamentalGroupMap_baseChangeSpec (δ) :
   exact congrArg (fun φ : _ →ₜ* _ ↦ φ δ) (c1.symm.trans (c3.trans c2))
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fundamentalGroupMap_homOfLE_specTensorIso (δ) :
     fundamentalGroupMap ((geomCurve Ω C).homOfLE (baseChangeOpen_mono K Ω h))
       (basePoint_iso_homOfLE Ω C hc h hc')
@@ -240,6 +242,7 @@ theorem fillMap_geomToPi (g) :
 variable (hyp : haveI := IsCurveOver.isIntegral K C.Xbar
     2 < 2 * Anabelian.curveGenus K C.Xbar + cuspDegree K C.Xbar U')
 
+omit [IsSlimGk K Ω] in
 /-- **Base point change and `geomToPi`**: for an isomorphism of fibre functors `α₀` of
 `Spec (Ω ⊗ Γ(U'))` from the base point of the curve `(X̄, U')` to `fillPoint`, the induced
 isomorphism `Π_{U'}(basePoint) ≃ Π_{U'}(fillPoint)` maps `geomToPi` of `(X̄, U')` to a conjugate
@@ -377,6 +380,7 @@ def fillStepMap : π₁ᵉᵗ(fillPoint Ω C hc h₁ ≫ baseChangeSpec K Ω Γ(
     (fillPoint_step Ω C hc h₁ h₂)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_fillMap (γ) :
     fillStepMap Ω C hc h₁ h₂ (fillMap Ω C hc h₁ γ) = fillMap Ω C hc (h₁.trans h₂) γ := by
   change ((fillStepMap Ω C hc h₁ h₂).comp (fillMap Ω C hc h₁)) γ = _
@@ -425,6 +429,7 @@ lemma ker_projGkFill_eq_map : (projGkFill Ω C hc h₁).toMonoidHom.ker =
     (basePoint_spec₂ Ω (fillCurve C h₁ hyp₁) hc₁) (fillPoint_spec₂ Ω C hc h₁) _
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_fillTransport (γ) :
     fillStepMap Ω C hc h₁ h₂ (fillTransport Ω C hc h₁ hc₁ hyp₁ γ) =
       autContinuousMulEquivOfIso (fiberIsoMap (Spec.map (CommRingCat.ofHom

@@ -177,11 +177,13 @@ def twistPiEquiv (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (autContinuousMulEquivOfIso (twistFib Ω α C hc))
 
 omit [Algebra.IsAlgebraic M Ω] in
+omit [IsSlimGk M Ω] in
 lemma isConjInduced_twistPiEquiv (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     IsConjInduced (twistSpecIso α C hc).hom (twistPiEquiv Ω α C hc) :=
   ⟨twistFib Ω α C hc, fun _ ↦ rfl⟩
 
 omit [Algebra.IsAlgebraic M Ω] in
+omit [IsSlimGk M Ω] in
 lemma basePoint_twist_comp (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     ((basePoint Ω (C.twist α) (twist_cusp α C hc) ≫
         baseChangeSpec M Ω Γ((C.twist α).Xbar, (C.twist α).U)) ≫ (twistSpecIso α C hc).hom) ≫

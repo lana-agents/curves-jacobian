@@ -116,6 +116,7 @@ lemma ffEmb_germ_of_le [Nonempty (baseChangeOpen K Ω U')] (a : Γ(C.Xbar, U')) 
   rw [← germ_resAlg C h a, ffEmb_germ, secEmb_resAlg Ω C hc h hc']
 
 include h hc' in
+omit [IsSlimGk K Ω] in
 /-- **An element of `Γ(U)` lying in every place centred on `U'_Ω` is a section over `U'`.** -/
 theorem exists_resAlg_eq_of_forall_mem [Nonempty (baseChangeOpen K Ω U')]
     (b : Γ(C.Xbar, C.U))
@@ -231,6 +232,7 @@ theorem cuspInertia_fill_ne_bot [Nonempty (baseChangeOpen K Ω U')]
   exact zhat_eta_ne_one
     ((Pi1.SurfaceGroup.cuspInertia_injective hr j) (hmem.trans (map_one _).symm))
 
+omit [IsSlimGk K Ω] in
 /-- `geomToPiFill` is injective. -/
 lemma geomToPiFill_injective [Nonempty (baseChangeOpen K Ω U')] :
     Function.Injective (geomToPiFill Ω C hc h hc') := fun a b hab ↦ by
@@ -242,6 +244,7 @@ lemma geomToPiFill_injective [Nonempty (baseChangeOpen K Ω U')] :
     ((fundamentalGroupEquivOfIso _ _).symm.injective this)
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 lemma geomToPiFill_one [Nonempty (baseChangeOpen K Ω U')] :
     geomToPiFill Ω C hc h hc' 1 = 1 := by
   simp only [geomToPiFill, map_one]

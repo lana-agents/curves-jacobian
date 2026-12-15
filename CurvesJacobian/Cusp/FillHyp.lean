@@ -58,6 +58,7 @@ lemma fillPoint_spec_ratl :
   exact basePoint_spec₁ Ω C hc
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **`Δ_{U'} = ker(Π_{U'} → G_K)` is the image of the geometric fundamental group**
 `π₁ᵉᵗ(Spec (Ω ⊗[K] Γ(U')), fillPoint)` (homotopy exact sequence). -/
 theorem ker_projGkFill_eq_range :
