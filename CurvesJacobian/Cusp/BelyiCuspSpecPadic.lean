@@ -116,6 +116,7 @@ variable {K₀ M : Type u} [Field K₀] [NumberField K₀] [Field M] [NumberFiel
   [Algebra K₀ K] {CX₀ : HypCurve K₀} (hcX₀ : (CX₀.U : Set CX₀.Xbar)ᶜ.Nonempty)
   (S : GaloisBelyiInput CX₀ M)
 
+include S in
 /-- **[AbsTopII] Cor 3.7 (b) over `K/ℚ_p` for opens defined over a number field**: for
 `X = (X₀)_K` with `X₀` over a number field `K₀ ⊆ K` admitting a Galois Belyi input `S`, and a
 nonempty open `U_{X₀} ⊆ X₀`, some candidate of `belyiCusp (Π_X)` recovers
@@ -143,6 +144,7 @@ theorem belyiCusp_complete_padic_numberField
   (belyiCusp_spec_padic p Ω (CX₀.bcExt K) (HypCurve.bcExt_cusp K CX₀ hcX₀) hDGC).2.1 _ hUX hne
     (hasGaloisBelyiData_bcExt_numberField Ω hcX₀ S UX₀ hUX₀ hne₀) α₀
 
+include S in
 /-- **[AbsTopII] Cor 3.8 (existence) over `K/ℚ_p` for opens defined over a number field**: for
 `X = (X₀)_K` as in `belyiCusp_complete_padic_numberField`, a nonempty open `U_{X₀} ⊆ X₀` and an
 isomorphism `Φ : Π_X ≅ Π_{X₂}` with `X₂` an affine hyperbolic curve over a finite extension of

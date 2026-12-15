@@ -379,9 +379,7 @@ theorem exists_bcFV (hgen : ∀ (S : CommRingCat.{u}) (v w : CommRingCat.of M' �
   -- `P = V ×_X X_K ⟶ T`
   have hτ : (pullback.snd FV aX ≫ sXK) ≫ specAlgebraMap K₀ K =
       (pullback.fst FV aX ≫ sV) ≫ specAlgebraMap K₀ M₀ := by
-    rw [Category.assoc, Category.assoc]
-    change pullback.snd FV aX ≫ sXK ≫ specAlgebraMap K₀ K = _
-    rw [← SX.w, ← Category.assoc, ← pullback.condition, Category.assoc, hFV]
+    rw [Category.assoc, Category.assoc, ← SX.w, ← Category.assoc, ← pullback.condition, Category.assoc, hFV]
     rfl
   let τ : pullback FV aX ⟶ pullback (specAlgebraMap K₀ K) (specAlgebraMap K₀ M₀) :=
     pullback.lift _ _ hτ
@@ -439,10 +437,8 @@ end CrossField
 section Main
 
 variable {K₀ : Type u} [Field K₀] [CharZero K₀] (Ω₀ : Type u) [Field Ω₀] [Algebra K₀ Ω₀]
-  [IsSlimGk K₀ Ω₀] [IsAlgClosed Ω₀] [Algebra.IsAlgebraic K₀ Ω₀] [CharZero Ω₀]
-  {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Algebra K₀ K] [Algebra K₀ Ω]
-  [IsScalarTower K₀ K Ω] [Algebra Ω₀ Ω] [IsScalarTower K₀ Ω₀ Ω]
+  {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra K₀ K]
+  [Algebra K₀ Ω] [IsScalarTower K₀ K Ω] [Algebra Ω₀ Ω] [IsScalarTower K₀ Ω₀ Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
