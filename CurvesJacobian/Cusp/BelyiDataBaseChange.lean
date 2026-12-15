@@ -7,6 +7,7 @@ import CurvesJacobian.Cusp.Cor38Exists
 import CurvesJacobian.Cusp.BelyiDataExists
 import CurvesJacobian.Cusp.RationalFibre
 import CurvesJacobian.Cusp.GaloisSubcover
+import CurvesJacobian.Cusp.GaloisFibreTransitive
 import CurvesJacobian.LocAn.HypCurveBcExt
 
 /-!
@@ -194,6 +195,7 @@ variable (K) in
 def compFieldHom : M₀ →+* compField K ι :=
   ι.toRingHom.codRestrict (compField K ι) (mem_compField ι)
 
+omit [Algebra K₀ K] [IsScalarTower K₀ K Ω] in
 variable (K) in
 @[simp] lemma coe_compFieldHom (m : M₀) : (compFieldHom K ι m : Ω) = ι m := rfl
 
@@ -307,7 +309,7 @@ end SameField
 section CrossField
 
 variable {K₀ K M₀ M' : Type u} [Field K₀] [Field K] [Field M₀] [Field M'] [CharZero K₀]
-  [Algebra K₀ K] [Algebra K₀ M₀] [Algebra M₀ M'] [Algebra K M'] [Algebra K₀ M']
+  [CharZero K] [Algebra K₀ K] [Algebra K₀ M₀] [Algebra M₀ M'] [Algebra K M'] [Algebra K₀ M']
   [IsScalarTower K₀ M₀ M'] [IsScalarTower K₀ K M'] [FiniteDimensional K M']
   [FiniteDimensional K₀ M₀]
 
@@ -350,14 +352,14 @@ theorem exists_bcFV (hgen : ∀ (S : CommRingCat.{u}) (v w : CommRingCat.of M' �
     (algebraMap K Γ(bcX K₀ K CX₀.Xbar, bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U)))
   set sX := Spec.map (CommRingCat.ofHom (algebraMap K₀ Γ(CX₀.Xbar, CX₀.U)))
   have tK : specAlgebraMap K M' ≫ specAlgebraMap K₀ K = specAlgebraMap K₀ M' :=
-    specAlgebraMap_comp_specAlgebraMap
+    specAlgebraMap_comp_specAlgebraMap _ _ _
   have tM : specAlgebraMap M₀ M' ≫ specAlgebraMap K₀ M₀ = specAlgebraMap K₀ M' :=
-    specAlgebraMap_comp_specAlgebraMap
+    specAlgebraMap_comp_specAlgebraMap _ _ _
   -- `FV' : V' ⟶ X_K`
   have hw : (aV ≫ FV) ≫ sX = (sV' ≫ specAlgebraMap K M') ≫ specAlgebraMap K₀ K := by
     rw [Category.assoc, hFV, ← Category.assoc, SV.w, Category.assoc, Category.assoc]
     change sV' ≫ specAlgebraMap M₀ M' ≫ specAlgebraMap K₀ M₀ = _
-    rw [tM, Category.assoc, tK]
+    rw [tM, tK]
   set FV' := SX.lift (aV ≫ FV) (sV' ≫ specAlgebraMap K M') hw with hFV'
   have hFVa : FV' ≫ aX = aV ≫ FV := SX.lift_fst _ _ hw
   have hFVs : FV' ≫ sXK = sV' ≫ specAlgebraMap K M' := SX.lift_snd _ _ hw
@@ -426,10 +428,7 @@ theorem exists_bcFV (hgen : ∀ (S : CommRingCat.{u}) (v w : CommRingCat.of M' �
   haveI := hgal
   haveI := hconn
   obtain ⟨v⟩ := hconn.toNonempty
-  exact isGalois_coverObj_of_mono_pullback c hcs
-    (Spec.map (CommRingCat.ofHom (algebraMap _ (AlgebraicClosure
-      ((Spec Γ(bcX M₀ M' Xv, bcπ M₀ M' Xv ⁻¹ᵁ Uv)).residueField v)))) ≫
-      (Spec Γ(bcX M₀ M' Xv, bcπ M₀ M' Xv ⁻¹ᵁ Uv)).fromSpecResidueField v)
+  exact isGalois_coverObj_of_mono_pullback c hcs (geomPtResidue₂ v)
 
 end CrossField
 
@@ -543,10 +542,10 @@ theorem hasGaloisBelyiData_bcExt (CX₀ : HypCurve K₀) (hcX₀ : (CX₀.U : Se
       hFV := hFVs
       FQ := FQ'
       finFQ := hFQfin
-      hFQ := by rw [hFQ', specMap_algebraMap_self, Category.comp_id]
+      hFQ := by rw [specMap_algebraMap_self, Category.comp_id]; exact hFQ'
       β := β'
       finβ := hβfin
-      hβ := by rw [hβ', specMap_algebraMap_self, Category.comp_id]
+      hβ := by rw [specMap_algebraMap_self, Category.comp_id]; exact hβ'
       finDim := inferInstance }
   have hVa : IsAffineOpen (D.UW (Fin.last D.r)) :=
     isAffineOpen_of_isPullback (bcπ M₀ M D₀.CW.Xbar) (isPullback_bcπ M₀ M D₀.CW.Xbar) rfl hVa₀
@@ -558,13 +557,23 @@ theorem hasGaloisBelyiData_bcExt (CX₀ : HypCurve K₀) (hcX₀ : (CX₀.U : Se
   have e1 : ∀ t, hVa₀.fromSpec
       (Spec.map ((bcπ M₀ M D₀.CW.Xbar).appLE _ (bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW (Fin.last D₀.r))
         le_rfl) t) = bcπ M₀ M D₀.CW.Xbar (hVa.fromSpec t) := fun t ↦ by
-    rw [← Scheme.Hom.comp_apply, IsAffineOpen.SpecMap_appLE_fromSpec, Scheme.Hom.comp_apply]
+    rw [← Scheme.Hom.comp_apply, IsAffineOpen.SpecMap_appLE_fromSpec _ hVa₀ hVa,
+      Scheme.Hom.comp_apply]
   have e2 : ∀ s, hX.fromSpec
       (Spec.map ((bcπ K₀ K CX₀.Xbar).appLE CX₀.U (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U) le_rfl) s) =
         bcπ K₀ K CX₀.Xbar (hXK.fromSpec s) := fun s ↦ by
-    rw [← Scheme.Hom.comp_apply, IsAffineOpen.SpecMap_appLE_fromSpec, Scheme.Hom.comp_apply]
+    rw [← Scheme.Hom.comp_apply, IsAffineOpen.SpecMap_appLE_fromSpec _ hX hXK,
+      Scheme.Hom.comp_apply]
   change bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW ⟨D₀.r - m, by omega⟩ =
     hVa.fromSpec ''ᵁ (FV' ⁻¹ᵁ (hXK.fromSpec ⁻¹ᵁ (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ UX₀)))
+  have k : ∀ t, D₀.FV (Spec.map ((bcπ M₀ M D₀.CW.Xbar).appLE _
+      (bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW (Fin.last D₀.r)) le_rfl) t) =
+      Spec.map ((bcπ K₀ K CX₀.Xbar).appLE CX₀.U (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U) le_rfl) (FV' t) :=
+    fun t ↦ by
+      have k := Scheme.Hom.comp_apply FV'
+        (Spec.map ((bcπ K₀ K CX₀.Xbar).appLE CX₀.U (bcπ K₀ K CX₀.Xbar ⁻¹ᵁ CX₀.U) le_rfl)) t
+      rw [hFVa, Scheme.Hom.comp_apply] at k
+      exact k
   rw [hU₀]
   ext x
   constructor
@@ -580,13 +589,13 @@ theorem hasGaloisBelyiData_bcExt (CX₀ : HypCurve K₀) (hcX₀ : (CX₀.U : Se
         (bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW (Fin.last D₀.r)) le_rfl) t = s :=
       hVa₀.fromSpec.isOpenEmbedding.injective ((e1 t).trans hsx.symm)
     change bcπ K₀ K CX₀.Xbar (hXK.fromSpec (FV' t)) ∈ UX₀
-    rw [← e2, ← Scheme.Hom.comp_apply, hFVa, Scheme.Hom.comp_apply, h2]
+    rw [← e2, ← k, h2]
     exact hs
   · rintro ⟨t, ht, rfl⟩
     refine ⟨_, ?_, e1 t⟩
     change hX.fromSpec (D₀.FV (Spec.map ((bcπ M₀ M D₀.CW.Xbar).appLE _
       (bcπ M₀ M D₀.CW.Xbar ⁻¹ᵁ D₀.UW (Fin.last D₀.r)) le_rfl) t)) ∈ UX₀
-    rw [← Scheme.Hom.comp_apply, ← hFVa, Scheme.Hom.comp_apply, e2]
+    rw [k, e2]
     exact ht
 
 end Main
@@ -619,7 +628,7 @@ theorem hasGaloisBelyiData_bcExt_numberField {K₀ M : Type u} [Field K₀] [Num
   letI : Algebra M Ω₀ := (IsAlgClosed.lift (R := K₀) (S := M) (M := Ω₀)).toRingHom.toAlgebra
   haveI : IsScalarTower K₀ M Ω₀ := IsScalarTower.of_algebraMap_eq fun x ↦
     ((IsAlgClosed.lift (R := K₀) (S := M) (M := Ω₀)).commutes x).symm
-  haveI : Algebra.IsAlgebraic M Ω₀ := Algebra.IsAlgebraic.tower_top K₀
+  haveI : Algebra.IsAlgebraic M Ω₀ := Algebra.IsAlgebraic.tower_top (K := K₀) M
   exact hasGaloisBelyiData_bcExt Ω₀ Ω CX₀ hcX₀ UX₀
     (hasGaloisBelyiData Ω₀ hcX₀ S UX₀ hUX₀ hne)
 
