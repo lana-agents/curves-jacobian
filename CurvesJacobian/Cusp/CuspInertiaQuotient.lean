@@ -123,11 +123,11 @@ variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
+omit [IsSlimGk K Ω] in
 /-- **Cuspidal inertia generators of order `m` in a finite quotient of `π₁ᵉᵗ(U_Ω)`**, for `C` a
 hyperbolic curve over a number field `K` with a cusp and `W` a place of `K(X̄_Ω)^alg` over a
 cusp: `π₁ᵉᵗ(U_Ω)` has an open normal subgroup `V` and an element `y` of `cuspInertia U_Ω W` with
 `y ^ n ∈ V` only if `m ∣ n`. (Hyperbolicity `2 < 2g + r` gives `r ≥ 2` or `g ≥ 1`.) -/
-omit [IsSlimGk K Ω] in
 theorem exists_open_normal_geomCuspInertia_pow
     {W : ValuationSubring (FFClosure (geomCurve Ω C))} (hW : IsCuspPlace Ω C hc W)
     {m : ℕ} (hm : 0 < m) :

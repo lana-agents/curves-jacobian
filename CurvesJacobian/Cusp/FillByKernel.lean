@@ -70,9 +70,9 @@ variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- **The centre of a place**: a place `W ⊇ Ω` of `K(X̄_Ω)^alg` restricts on `K(X̄)` to the stalk
 `𝒪_{X̄,y}` of some point `y`. -/
-omit [IsSlimGk K Ω] in
 lemma exists_stalkVS_eq_comap_ffEmb {W : ValuationSubring (FFClosure (geomCurve Ω C))}
     (hW : ∀ c : Ω, algebraMap Ω (FFClosure (geomCurve Ω C)) c ∈ W) :
     ∃ y : C.Xbar, stalkVS K y = W.comap (ffEmb Ω C hc) := by
@@ -118,8 +118,8 @@ lemma not_mem_of_stalkVS_eq_comap_ffEmb {W : ValuationSubring (FFClosure (geomCu
     (hy : stalkVS K y = W.comap (ffEmb Ω C hc)) : y ∉ C.U := fun hyU ↦
   hWU ((isCentredOn_baseChangeOpen_iff_mem Ω C hc C.U le_rfl hc hW hy).2 hyU)
 
-/-- **Places centred at the same point have `Π_U`-conjugate inertia groups.** -/
 omit [IsSlimGk K Ω] in
+/-- **Places centred at the same point have `Π_U`-conjugate inertia groups.** -/
 lemma exists_map_geomCuspInertia_eq_conj {W W' : ValuationSubring (FFClosure (geomCurve Ω C))}
     (hW : ∀ c : Ω, algebraMap Ω (FFClosure (geomCurve Ω C)) c ∈ W)
     (hW' : ∀ c : Ω, algebraMap Ω (FFClosure (geomCurve Ω C)) c ∈ W')
