@@ -34,6 +34,12 @@ strictly Belyi type over a number field, e.g. IUT's `X_v`, `C_v`), every open
 (`CurvesJacobian.Cusp.hasGaloisBelyiData_bcExt_numberField`: base change of the number field
 Belyi data along `M₀ ⊆ K·M₀`), so (b) and (d) hold for these opens with `hDGC` as the only
 global hypothesis.
+
+**IUT's once-punctured elliptic curve** (`belyiCusp_complete_padic_oncePunctured`,
+`cor38_exists_padic_oncePunctured`): for `X = (E ∖ {O})_K` with `E` over a number field
+`K₀ ⊆ K` with `K₀`-rational `E[2]`, the Galois Belyi input is `nonempty_galoisBelyiInput`, so
+(b) and (d) hold for every nonempty open of `X` defined over `K₀`, with `hDGC` as the only
+global hypothesis.
 -/
 
 open CategoryTheory Limits AlgebraicGeometry AlgebraicGeometry.FiniteEtale Belyi Belyi.Anabelian
@@ -192,7 +198,9 @@ variable (K E) in
 /-- `X = (E ∖ {O})_K`, the base change of IUT's once-punctured elliptic curve to `K`. -/
 abbrev hypCurveXK : HypCurve K := (hypCurveX E).bcExt K
 
+omit [CharZero K] in
 variable (K E) in
+/-- `X = (E ∖ {O})_K` has a cusp. -/
 lemma compl_XEK_nonempty : ((hypCurveXK K E).U : Set (hypCurveXK K E).Xbar)ᶜ.Nonempty :=
   HypCurve.bcExt_cusp K _ (compl_XE_nonempty E)
 
