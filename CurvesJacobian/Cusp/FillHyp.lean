@@ -43,6 +43,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 
 omit [Algebra.IsAlgebraic K Ω] in
 /-- `fillPoint` is an `Ω`-rational point of `Spec (Ω ⊗[K] Γ(U'))`. -/
+omit [IsSlimGk K Ω] in
 lemma fillPoint_spec_ratl :
     fillPoint Ω C hc h ≫ Spec.map (CommRingCat.ofHom (algebraMap Ω (Ω ⊗[K] Γ(C.Xbar, U')))) =
       Spec.map (CommRingCat.ofHom (algebraMap Ω Ω)) := by

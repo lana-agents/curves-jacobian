@@ -38,6 +38,7 @@ variable {Ω} {C₁ C₂ : HypCurve K} {hc₁ : (C₁.U : Set C₁.Xbar)ᶜ.None
 /-- **Uniqueness from inner rigidity**: if `U₁` is inner rigid, two `K`-isomorphisms
 `Spec Γ(U₁) ≅ Spec Γ(U₂)` inducing the same `φ : Π_{U₁} ≃ Π_{U₂}` up to a change of base point
 are equal. -/
+omit [IsSlimGk K Ω] in
 theorem eq_of_isConjInduced_of_innerRigid (hR : InnerRigid Ω C₁ hc₁)
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec K Ω Γ(C₁.Xbar, C₁.U)) ≃*
       π₁ᵉᵗ(basePoint Ω C₂ hc₂ ≫ baseChangeSpec K Ω Γ(C₂.Xbar, C₂.U)))

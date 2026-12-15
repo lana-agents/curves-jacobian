@@ -42,6 +42,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 set_option backward.isDefEq.respectTransparency false in
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 /-- `Π_U → Π_{U'}` is bijective if `U' = U`. -/
+omit [IsSlimGk K Ω] in
 lemma fillMap_bijective_of_eq {U' : C.Xbar.Opens} (h : C.U ≤ U') (he : U' = C.U) :
     Function.Bijective (fillMap Ω C hc h) := by
   subst he

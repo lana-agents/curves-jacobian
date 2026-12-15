@@ -626,7 +626,8 @@ theorem exists_belyiData_normal (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U)
         (by rw [specMap_algebraMap_self, Category.comp_id])
       β := Spec.map (f.appLE (UQ (Fin.last l)) W hβle)
       hβ := by
-        rw [specMap_appLE_algebraMap f M'.1 _ W hβle, specMap_algebraMap_self, Category.comp_id] }
+        rw [specMap_appLE_algebraMap f M'.1 _ W hβle, specMap_algebraMap_self, Category.comp_id]
+      finDim := inferInstance }
   have hVa : IsAffineOpen (D.UW (Fin.last D.r)) := by
     change IsAffineOpen (UW (Fin.last r))
     rw [hWlast]

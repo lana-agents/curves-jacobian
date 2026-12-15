@@ -104,6 +104,7 @@ lemma isCentredOn_baseChangeOpen_iff {V : C.Xbar.Opens} (hV : IsAffineOpen V)
 omit [Algebra.IsAlgebraic K Ω] in
 include h hc' in
 /-- `ι(Γ(U')) = secEmb (Γ(U'))` through `K(X̄)`. -/
+omit [IsSlimGk K Ω] in
 lemma ffEmb_germ_of_le [Nonempty (baseChangeOpen K Ω U')] (a : Γ(C.Xbar, U')) :
     haveI := IsCurveOver.isIntegral K C.Xbar
     haveI : Nonempty U' := (C.nonempty.mono h).to_subtype
@@ -182,6 +183,7 @@ theorem exists_resAlg_eq_of_forall_mem [Nonempty (baseChangeOpen K Ω U')]
 
 include hc' in
 /-- **Inertia groups of places over `U' ∖ U` lie in the filling kernel.** -/
+omit [IsSlimGk K Ω] in
 lemma geomCuspInertia_map_le_ker [Nonempty (baseChangeOpen K Ω U')]
     {W : ValuationSubring (FFClosure (geomCurve Ω C))}
     (hWV : IsCentredOn (geomData Ω C) (geomCurve Ω C)

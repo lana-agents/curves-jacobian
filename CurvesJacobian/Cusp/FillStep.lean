@@ -139,6 +139,7 @@ abbrev geomFill := fundamentalGroupMap
 
 omit [Nonempty (baseChangeOpen K Ω U')] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 include hc' in
+omit [IsSlimGk K Ω] in
 lemma basePoint_iso_homOfLE :
     (basePoint Ω C hc ≫ (specTensorIsoBaseChangeOpen K Ω (isAffineOpen_U C hc)).hom) ≫
       (geomCurve Ω C).homOfLE (baseChangeOpen_mono K Ω h) = fillPoint Ω C hc h ≫
@@ -173,6 +174,7 @@ lemma geomToPiFill_mul (a b) : geomToPiFill Ω C hc h hc' (a * b) =
   simp only [geomToPiFill, map_mul]
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillMap_fundamentalGroupMap_baseChangeSpec (δ) :
     fillMap Ω C hc h (fundamentalGroupMap (baseChangeSpec K Ω Γ(C.Xbar, C.U))
       (rfl : basePoint Ω C hc ≫ _ = _) δ) =
@@ -361,6 +363,7 @@ variable {U₁ U₂ : C.Xbar.Opens} (h₁ : C.U ≤ U₁) (h₂ : U₁ ≤ U₂)
     2 < 2 * Anabelian.curveGenus K C.Xbar + cuspDegree K C.Xbar U₂)
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
+omit [IsSlimGk K Ω] in
 lemma fillPoint_step :
     (fillPoint Ω C hc h₁ ≫ baseChangeSpec K Ω Γ(C.Xbar, U₁)) ≫
         Spec.map (CommRingCat.ofHom (resAlg K h₂).toRingHom) =
@@ -414,6 +417,7 @@ def fillTransport : π₁ᵉᵗ(basePoint Ω (fillCurve C h₁ hyp₁) hc₁ ≫
     (fillAlpha Ω C hc h₁ hc₁ hyp₁))
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [IsSlimGk K Ω] in
 lemma ker_projGkFill_eq_map : (projGkFill Ω C hc h₁).toMonoidHom.ker =
     (projGk Ω (fillCurve C h₁ hyp₁) hc₁).toMonoidHom.ker.map
       (fillTransport Ω C hc h₁ hc₁ hyp₁).toMulEquiv.toMonoidHom :=

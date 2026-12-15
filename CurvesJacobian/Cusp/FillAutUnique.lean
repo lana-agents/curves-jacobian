@@ -270,7 +270,7 @@ lemma eq_one_of_forall_commute_fill
   have h1 : projGkFill Ω C hc h z ∈ Subgroup.center _ := Subgroup.mem_center_iff.2 fun g ↦ by
     obtain ⟨w, rfl⟩ := hsurj g
     rw [← map_mul, ← map_mul, hz]
-  rw [(isSlim_Gk (K := K) Ω).center_eq_bot, Subgroup.mem_bot] at h1
+  rw [(IsSlimGk.isSlim (K := K) (Ω := Ω)).center_eq_bot, Subgroup.mem_bot] at h1
   have h2 : (⟨z, h1⟩ : (projGkFill Ω C hc h).toMonoidHom.ker) ∈ Subgroup.center _ :=
     Subgroup.mem_center_iff.2 fun w ↦ Subtype.ext (hz w).symm
   rw [(isSlim_ker_projGkFill Ω C hc h hc' hyp).center_eq_bot, Subgroup.mem_bot] at h2

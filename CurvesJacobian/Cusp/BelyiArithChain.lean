@@ -162,6 +162,8 @@ structure BelyiData (CX : HypCurve K) where
   hβ : β ≫ Spec.map (CommRingCat.ofHom (algebraMap M Γ(CQ.Xbar, UQ (Fin.last l)))) =
     Spec.map (CommRingCat.ofHom (algebraMap M Γ(CW.Xbar, CW.U))) ≫
       Spec.map (CommRingCat.ofHom (algebraMap M M))
+  /-- `M` is a finite extension of `K` (automatic over number fields). -/
+  finDim : FiniteDimensional K M
 
 attribute [instance] BelyiData.finFV BelyiData.finFQ BelyiData.finβ
 
@@ -265,10 +267,12 @@ lemma ιQ_apply (y : GM) :
   congrArg (D.ιV Ω hcX) (autContinuousMulEquivOfIso_self _ _)
 
 lemma ιQ_injective : Function.Injective (D.ιQ Ω hcX) :=
+  haveI := D.finDim
   (coverι_injective Ω CX hcX D.CV D.hcV D.FV D.hFV).comp
     (autContinuousMulEquivOfIso ((D.gQ Ω)⁻¹ : GM)).injective
 
 lemma isOpen_range_ιQ : IsOpen (Set.range (D.ιQ Ω hcX)) := by
+  haveI := D.finDim
   change IsOpen (Set.range (D.ιV Ω hcX ∘ autContinuousMulEquivOfIso ((D.gQ Ω)⁻¹ : GM)))
   rw [(autContinuousMulEquivOfIso _).surjective.range_comp]
   exact isOpen_range_coverι Ω CX hcX D.CV D.hcV D.FV D.hFV
