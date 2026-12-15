@@ -410,6 +410,7 @@ lemma isClosed_kerProjGk₂ : IsClosed (SetLike.coe (projGk Ω CX hcX).toMonoidH
   rw [e]
   exact isClosed_singleton.preimage (projGk Ω CX hcX).continuous
 
+omit [IsSlimGk M Ω] in
 include hΔ in
 /-- **Filling in all cusps of a curve over a number field never gives an open subgroup of
 `Δ_X`** (`Δ_X` of the affine curve `X` is free, while `Δ` of a proper curve of genus `g ≥ 1` is
