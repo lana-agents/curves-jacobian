@@ -127,7 +127,7 @@ end CurvesJacobian.Cusp
 
 namespace CurvesJacobian.Cusp.GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A) (hDGC : RelIsomDGC.Exists D.M) {P' : Subgroup D.Nrm}
@@ -368,9 +368,9 @@ theorem exists_arithCusps_enlIotaV {J}
       J.map (D.enlIotaV hDGC hrel).toMonoidHom ≤ C ∧
         C ⊓ D.enlN hDGC hrel ≤ J.map (D.enlIotaV hDGC hrel).toMonoidHom := by
   set f := (D.enlPhiL hDGC hrel).toMonoidHom
-  obtain ⟨I, hI, hJI, hfin⟩ := exists_arithCusps_map_le_of_conjInduced Ω (D.enlL hDGC hrel)
-    (D.enlL_cusp hDGC hrel) (D.enlV hDGC hrel) (D.enlV_cusp hDGC hrel) _ f
-    (D.isConjInduced_enlPhiL hDGC hrel) hJ
+  obtain ⟨I, hI, hJI, hfin⟩ := exists_arithCusps_map_le_of_conjInduced_tower Ω (D.enlL hDGC hrel)
+    (D.enlL_cusp hDGC hrel) (D.enlV hDGC hrel) (D.enlV_cusp hDGC hrel) _
+    (D.enlPhiL_over hDGC hrel) f (D.isConjInduced_enlPhiL hDGC hrel) hJ
   have hJ' := comap_mem_arithCusps_of_conjInduced Ω (D.enlL hDGC hrel) (D.enlL_cusp hDGC hrel)
     (D.enlV hDGC hrel) (D.enlV_cusp hDGC hrel) _ (D.enlPhiL_over hDGC hrel) f
     (D.isConjInduced_enlPhiL hDGC hrel) hI

@@ -34,7 +34,7 @@ namespace CurvesJacobian.Cusp
 
 section BaseChangePi
 
-variable {M : Type u} [Field M] [NumberField M] (M' : Type u) [Field M'] [NumberField M']
+variable {M : Type u} [Field M] [CharZero M] (M' : Type u) [Field M'] [CharZero M']
   [Algebra M M'] [FiniteDimensional M M'] (C : HypCurve M)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
@@ -42,7 +42,7 @@ variable {M : Type u} [Field M] [NumberField M] (M' : Type u) [Field M'] [Number
 abbrev bcSpec : Spec Γ((C.bc M').Xbar, (C.bc M').U) ⟶ Spec Γ(C.Xbar, C.U) :=
   Spec.map ((bcπ M M' C.Xbar).appLE C.U (C.bc M').U le_rfl)
 
-omit [NumberField M'] in
+omit [CharZero M'] in
 include hc in
 /-- **The square `Spec Γ(U_{M'}) ⟶ Spec Γ(U)` over `Spec M' ⟶ Spec M` is cartesian.** -/
 lemma isPullback_bcSpec :
@@ -51,14 +51,14 @@ lemma isPullback_bcSpec :
   isPullback_specΓ (M := M) (M' := M') (bcπ M M' C.Xbar) (isPullback_bcπ M M' C.Xbar) rfl
     (isAffineOpen_U C hc)
 
-omit [NumberField M'] in
+omit [CharZero M'] in
 include hc in
 lemma isFiniteEtale_bcSpec : IsFiniteEtale (bcSpec M' C) := by
   haveI : IsFiniteEtale (specAlgebraMap M M') := isFiniteEtale_specAlgebraMap (M := M) (M' := M')
   exact MorphismProperty.of_isPullback (P := @IsFiniteEtale) (isPullback_bcSpec M' C hc).flip
     inferInstance
 
-omit [NumberField M'] in
+omit [CharZero M'] in
 include hc in
 lemma bcSpec_sKU :
     bcSpec M' C ≫ Spec.map (CommRingCat.ofHom (algebraMap M Γ(C.Xbar, C.U))) =
@@ -66,12 +66,14 @@ lemma bcSpec_sKU :
         Spec.map (CommRingCat.ofHom (algebraMap M M')) :=
   (isPullback_bcSpec M' C hc).w
 
-variable (Ω : Type u) [Field Ω] [Algebra M Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω] [IsAlgClosed Ω]
+  [Algebra.IsAlgebraic M Ω]
   [CharZero Ω] [Algebra M' Ω] [IsScalarTower M M' Ω] [Algebra.IsAlgebraic M' Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-omit [NumberField M] [NumberField M'] [FiniteDimensional M M'] [IsAlgClosed Ω] [CharZero Ω] in
+omit [CharZero M] [IsSlimGk M Ω] [CharZero M'] [FiniteDimensional M M'] [IsAlgClosed Ω]
+    [CharZero Ω] in
 /-- Ranges of `π₁ᵉᵗ(p)` at equal base points agree. -/
 lemma range_fundamentalGroupMap_congr_pt {V X : Scheme.{u}} (p : V ⟶ X)
     {v v' : Spec (.of Ω) ⟶ V} {η : Spec (.of Ω) ⟶ X} (e : v = v') (h : v ≫ p = η)
@@ -162,7 +164,7 @@ theorem index_range_bcPiHom :
   rw [e2, Subgroup.index_map_of_bijective (autContinuousMulEquivOfIso _).bijective]
   exact index_range_fundamentalGroupMap (specAlgebraMap M M') (specMap_algebraMap_tower M M' Ω)
 
-omit [NumberField M] [NumberField M'] [FiniteDimensional M M'] [IsAlgClosed Ω]
+omit [CharZero M] [IsSlimGk M Ω] [CharZero M'] [FiniteDimensional M M'] [IsAlgClosed Ω]
   [Algebra.IsAlgebraic M Ω] [CharZero Ω] [IsScalarTower M M' Ω] [Algebra.IsAlgebraic M' Ω] in
 /-- Geometric points of `Spec M'` over `Spec Ω ⟶ Spec M` are `M`-embeddings `M' → Ω`. -/
 def overHomEquivAlgHom [IsFiniteEtale (specAlgebraMap M M')] :
@@ -193,7 +195,7 @@ def overHomEquivAlgHom [IsFiniteEtale (specAlgebraMap M M')] :
     rw [Spec.preimage_map]
     rfl
 
-omit [NumberField M'] [Algebra.IsAlgebraic M Ω] [CharZero Ω] [Algebra M' Ω]
+omit [CharZero M'] [IsSlimGk M Ω] [Algebra.IsAlgebraic M Ω] [CharZero Ω] [Algebra M' Ω]
   [IsScalarTower M M' Ω] [Algebra.IsAlgebraic M' Ω] in
 /-- **`[G_M : G_{M'}] = [M' : M]`**: the geometric fibre of `Spec M' ⟶ Spec M` has `[M' : M]`
 points. -/

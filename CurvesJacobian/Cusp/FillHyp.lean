@@ -34,7 +34,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)

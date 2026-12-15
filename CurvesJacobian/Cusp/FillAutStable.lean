@@ -42,7 +42,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {M : Type u} [Field M] [NumberField M] (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable {M : Type u} [Field M] [CharZero M] (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] [CharZero Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -99,7 +99,7 @@ variable (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Ope
   (hyp : haveI := IsCurveOver.isIntegral M C.Xbar
     2 < 2 * Anabelian.curveGenus M C.Xbar + cuspDegree M C.Xbar U')
 
-omit [NumberField M] in
+omit [CharZero M] [IsSlimGk M Ω] in
 /-- **(L5) `extIso` of an automorphism over `Spec β` lies over `Spec β`** (semilinear analogue
 of `extIso_over`). -/
 lemma extIso_over_semilinear {F : Spec Γ(C.Xbar, C.U) ≅ Spec Γ(C.Xbar, C.U)}
@@ -124,7 +124,7 @@ lemma extIso_over_semilinear {F : Spec Γ(C.Xbar, C.U) ≅ Spec Γ(C.Xbar, C.U)}
     resAlg M h (algebraMap M Γ(C.Xbar, U') (β c))
   rw [resAlg_extRing, AlgHom.commutes, hf, AlgHom.commutes]
 
-omit [NumberField M] [Algebra.IsAlgebraic M Ω] [CharZero Ω] [IsAlgClosed Ω] in
+omit [CharZero M] [IsSlimGk M Ω] [Algebra.IsAlgebraic M Ω] [CharZero Ω] [IsAlgClosed Ω] in
 lemma autContinuousMulEquivOfIso_refl_apply₂ (τ : π₁ᵉᵗ(sM)) :
     autContinuousMulEquivOfIso (Iso.refl (fiber sM)) τ = τ := by
   change (Iso.refl _).conjAut τ = τ
@@ -213,8 +213,9 @@ theorem exists_iso_specRes_comp_eq (hDGC : RelIsomDGC.Exists M) (β : M ≃+* M)
     rw [ht, map_mul, map_mul, map_inv, conj_eq_one_iff] at h1
     exact h1
   have hhyp := isHyperbolic_baseChange Ω (fillCurve C h hyp)
-  have hext := exists_resAlg_coverRing Ω C hc h hc' hhyp F.hom hN
-  have hext' := exists_resAlg_coverRing Ω C hc h hc' hhyp F.inv hN'
+  have hext := exists_resAlg_coverRing Ω C hc h hc' hhyp F.hom β hF hN
+  have hext' := exists_resAlg_coverRing Ω C hc h hc' hhyp F.inv β.symm
+    (inv_sKU_semilinear F β hF) hN'
   -- (L5) the extension `F'` lies over `Spec β`
   have hF' := extIso_over_semilinear C h hext hext' β hF
   -- (L6) `F'` induces `A`

@@ -139,7 +139,7 @@ end GroupTheory
 
 section Fill
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (CX : HypCurve K)
   (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U)
   (hne : (UX : Set CX.Xbar).Nonempty)
@@ -191,9 +191,10 @@ lemma isGalois_coverObj_congr₂ {X Y : Scheme.{u}} [IsIntegral X] {f g : Y ⟶ 
 
 section Glue
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+  {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
   [Algebra.IsAlgebraic M Ω] {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -204,7 +205,8 @@ set_option maxHeartbeats 1000000 in
 input with Galois `V → X` and a nonempty open `U_X ⊆ X`, Belyi data `D` over a finite extension
 `M'` (normal over `K`), `m ≤ r` with `U = UW_{r-m} = V ×_X U_X`, the identification of the
 candidate with `π₁ᵉᵗ(U) ↠ π₁ᵉᵗ(V) → Π_X`, and `D.FV : V_{M'} ⟶ X` Galois. -/
-theorem exists_belyiCandidate_galois (S : GaloisBelyiInput CX M) (UX : CX.Xbar.Opens)
+theorem exists_belyiCandidate_galois [NumberField K] [NumberField M]
+    (S : GaloisBelyiInput CX M) (UX : CX.Xbar.Opens)
     (hUX : UX ≤ CX.U) (hUXne : (UX : Set CX.Xbar).Nonempty) :
     ∃ (M' : IntermediateField.FinSub M Ω) (D : BelyiData (M := M'.1) CX) (m : ℕ) (hm : m ≤ D.r)
       (hVa : IsAffineOpen (D.UW (Fin.last D.r))),
@@ -230,15 +232,41 @@ theorem exists_belyiCandidate_galois (S : GaloisBelyiInput CX M) (UX : CX.Xbar.O
     (isGalois_coverObj_comp_of_normal Ω CX hcX S.CV S.hcV S.FV S.hFV S.isGalois
       (fun σ x ↦ ⟨⟨σ (x : Ω), hst σ (x : Ω) x.2⟩, rfl⟩) D.CV D.hcV aV hsq)
 
+variable (Ω) in
+/-- **`U_X` admits Galois Belyi data** ([AbsTopII] Example 3.6 (ii), Cor 3.7 (a), (b)): Belyi data
+`D` over a finite extension `K ⊆ M' ⊆ Ω`, `m ≤ r` with `U = UW_{r-m} = V ×_X U_X`, and
+`D.FV : V ⟶ X` Galois. Over a number field `K` this holds for every nonempty open `U_X` of a
+curve of strictly Belyi type with a Galois cover `V → X` (`hasGaloisBelyiData`). Over a finite
+extension of `ℚ_p` it is expected for the opens `U_X` defined over a number field
+([AbsTopII] Cor 3.7, l.4735–4736; TODO(MR9): by base change of the number field Belyi data). -/
+def HasGaloisBelyiData (CX : HypCurve K) (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
+    (UX : CX.Xbar.Opens) : Prop :=
+  ∃ (M' : Type u) (_ : Field M') (_ : CharZero M') (_ : Algebra K M') (_ : Algebra M' Ω)
+    (_ : IsScalarTower K M' Ω) (_ : FiniteDimensional K M') (D : BelyiData (M := M') CX) (m : ℕ)
+    (hm : m ≤ D.r) (hVa : IsAffineOpen (D.UW (Fin.last D.r))),
+    D.UW ⟨D.r - m, by omega⟩ =
+        hVa.fromSpec ''ᵁ (D.FV ⁻¹ᵁ ((isAffineOpen_U CX hcX).fromSpec ⁻¹ᵁ UX)) ∧
+      (haveI := isIntegral_specSections CX hcX; IsGalois (coverObj D.FV))
+
+/-- **Galois Belyi data over number fields**: every nonempty open `U_X` of a curve of strictly
+Belyi type with a Galois cover `V → X` admits Galois Belyi data. -/
+theorem hasGaloisBelyiData [NumberField K] [NumberField M] (S : GaloisBelyiInput CX M)
+    (UX : CX.Xbar.Opens) (hUX : UX ≤ CX.U) (hUXne : (UX : Set CX.Xbar).Nonempty) :
+    HasGaloisBelyiData Ω CX hcX UX := by
+  obtain ⟨M', D, m, hm, hVa, hU, hgal, -⟩ := exists_belyiCandidate_galois Ω hcX S UX hUX hUXne
+  exact ⟨M'.1, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance,
+    inferInstance, D, m, hm, hVa, hU, hgal⟩
+
 end Glue
 
 /-! ### The `X₁` side -/
 
 section Side1
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+  {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
   [Algebra.IsAlgebraic M Ω]
   (CX : HypCurve K) (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (UX : CX.Xbar.Opens)
   (hUX : UX ≤ CX.U) (hne : (UX : Set CX.Xbar).Nonempty)
@@ -256,7 +284,7 @@ model `Π_C ≅ x.PiU`, `Π_{C'} ≅ x.PiV` of `x.surj` as a filling `C ⊆ C'`:
 normal, automorphisms of `x.PiV` normalised by `Π_X` lift to `x.PiU`, `x.PiU` is identified with
 `H = (im x.emb).comap (Π_{U_X} ↠ Π_X)` up to conjugation, and every continuous automorphism of
 `H` over `Π_X` is inner from `ker(Π_{U_X} ↠ Π_X)`. -/
-theorem cor38_side1 (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
+theorem cor38_side1 (hDGC : RelIsomDGCFin K)
     (hgal : haveI := isIntegral_specSections CX hcX; IsGalois (coverObj D.FV))
     (x : CuspCandidate (arithmeticExt Ω CX hcX))
     (eU : x.PiU ≃ₜ* π₁ᵉᵗ(fillPoint Ω D.CW D.hcW (D.hleW i) ≫
@@ -265,7 +293,8 @@ theorem cor38_side1 (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomD
       baseChangeSpec M Ω Γ(D.CW.Xbar, D.UW (Fin.last D.r))))
     (hs : ∀ u, eV (x.surj u) = D.stepHom Ω i (Fin.last D.r) (Fin.le_last _) (eU u))
     (he : ∀ y, x.emb y = D.φ₄ Ω hcX (eV y))
-    {M₁ : Type u} [Field M₁] [NumberField M₁] [Algebra M₁ Ω] [Algebra.IsAlgebraic M₁ Ω]
+    {M₁ : Type u} [Field M₁] [CharZero M₁] [Algebra K M₁] [FiniteDimensional K M₁] [Algebra M₁ Ω]
+    [IsSlimGk M₁ Ω] [Algebra.IsAlgebraic M₁ Ω]
     (C : HypCurve M₁) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (ι : π₁ᵉᵗ(basePoint Ω C hc ≫ baseChangeSpec M₁ Ω Γ(C.Xbar, C.U)) →ₜ* x.PiU)
     (hι : Function.Bijective ι) {U' : C.Xbar.Opens} (h : C.U ≤ U')
@@ -311,9 +340,10 @@ end Side1
 
 section Side1Exists
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+  {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
   [Algebra.IsAlgebraic M Ω]
   (CX : HypCurve K) (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (UX : CX.Xbar.Opens)
   (hUX : UX ≤ CX.U) (hne : (UX : Set CX.Xbar).Nonempty)
@@ -322,11 +352,56 @@ variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebr
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-/-- **The `X₁` side of [AbsTopII] Cor 3.8, existence**: a Belyi-type chain of `Π_X` with a
-terminal isomorphism and an infinite cusp image at `Π_V`, and `m ≤ r`, whose candidate
-`Π_U ↠ Π_V ↪ Π_X` has normal `Π_V`, the lifting property, `Π_U ≅ H = (Π_V).comap(Π_{U_X} ↠ Π_X)`
-up to conjugation, and automorphisms of `H` over `Π_X` inner from the kernel. -/
-theorem exists_belyiChain_cor38₂
+/-- **The `X₁` side of [AbsTopII] Cor 3.8, existence**, for an open `U_X` admitting Galois Belyi
+data (`HasGaloisBelyiData`): a Belyi-type chain of `Π_X` with a terminal isomorphism and an infinite
+cusp image at `Π_V`, and `m ≤ r`, whose candidate `Π_U ↠ Π_V ↪ Π_X` has normal `Π_V`, the lifting
+property, `Π_U ≅ H = (Π_V).comap(Π_{U_X} ↠ Π_X)` up to conjugation, and automorphisms of `H` over
+`Π_X` inner from the kernel. -/
+theorem exists_belyiChain_cor38_of_data (hDGC : RelIsomDGCFin K)
+    (hB : HasGaloisBelyiData Ω CX hcX UX) :
+    ∃ (c : PiChain (arithmeticExt Ω CX hcX)) (l r : ℕ) (hc : c.IsBelyiType l r)
+      (t : c.TerminalIso (PiChain.trivial _))
+      (_ : (c.objN (l + r + 3) (by have := hc.len_eq; omega)).HasInfCusp) (m : ℕ) (hm : m ≤ r),
+      (PiChain.belyiCandidate hc t m hm).emb.toMonoidHom.range.Normal ∧
+      (∀ (B : (PiChain.belyiCandidate hc t m hm).PiV ≃ₜ* (PiChain.belyiCandidate hc t m hm).PiV)
+        (g : (arithmeticExt Ω CX hcX).Pi),
+        (∀ v, (PiChain.belyiCandidate hc t m hm).emb (B v) =
+          g * (PiChain.belyiCandidate hc t m hm).emb v * g⁻¹) →
+          ∃ ψ : (PiChain.belyiCandidate hc t m hm).PiU ≃ₜ* (PiChain.belyiCandidate hc t m hm).PiU,
+            ∀ u, (PiChain.belyiCandidate hc t m hm).surj (ψ u) =
+              B ((PiChain.belyiCandidate hc t m hm).surj u)) ∧
+      ∃ (k : (arithmeticExt Ω CX hcX).Pi)
+        (J : (PiChain.belyiCandidate hc t m hm).PiU ≃ₜ*
+          (PiChain.belyiCandidate hc t m hm).emb.toMonoidHom.range.comap
+            (cor38Fill Ω CX hcX UX hUX hne α₀)),
+        (∀ u, cor38Fill Ω CX hcX UX hUX hne α₀ (J u) =
+          k * (PiChain.belyiCandidate hc t m hm).emb
+            ((PiChain.belyiCandidate hc t m hm).surj u) * k⁻¹) ∧
+        ∀ β : (PiChain.belyiCandidate hc t m hm).emb.toMonoidHom.range.comap
+              (cor38Fill Ω CX hcX UX hUX hne α₀) ≃ₜ*
+            (PiChain.belyiCandidate hc t m hm).emb.toMonoidHom.range.comap
+              (cor38Fill Ω CX hcX UX hUX hne α₀),
+          (∀ z, cor38Fill Ω CX hcX UX hUX hne α₀ (β z) = cor38Fill Ω CX hcX UX hUX hne α₀ z) →
+          ∃ n : (arithmeticExt Ω (subCurve CX UX hUX hne) (compl_nonempty_of_le hUX hcX)).Pi,
+            cor38Fill Ω CX hcX UX hUX hne α₀ n = 1 ∧
+              ∀ z, (β z : (arithmeticExt Ω (subCurve CX UX hUX hne)
+                (compl_nonempty_of_le hUX hcX)).Pi) = n * z * n⁻¹ := by
+  obtain ⟨M', _, _, _, _, _, _, D, m, hm, hVa, hU, hgal⟩ := hB
+  haveI : Algebra.IsAlgebraic M' Ω := Algebra.IsAlgebraic.tower_top (K := K) M'
+  haveI : IsSlimGk M' Ω := isSlimGk_of_finite K M' Ω
+  obtain ⟨eU, eV, hs, he⟩ := D.belyiCandidate_spec Ω hcX m hm
+  obtain ⟨D₁, hD₁, U', h, hc', hyp, ε, hε, -⟩ := (D.isBelyiType Ω hcX).exists_cover_fill
+    (D.terminalIso Ω hcX) hDGC (D.hasInfCusp_V Ω hcX) m hm
+  exact ⟨(D.path Ω hcX).toPiChain, D.l, D.r, D.isBelyiType Ω hcX, D.terminalIso Ω hcX,
+    D.hasInfCusp_V Ω hcX, m, hm,
+    cor38_side1 Ω CX hcX UX hUX hne α₀ D ⟨D.r - m, by omega⟩ hVa hU hDGC hgal
+      (PiChain.belyiCandidate (D.isBelyiType Ω hcX) (D.terminalIso Ω hcX) m hm) eU eV hs he
+      D₁.Y D₁.hY D₁.ι ⟨D₁.inj, hD₁⟩ h hc' hyp ε hε⟩
+
+/-- **The `X₁` side of [AbsTopII] Cor 3.8, existence** over number fields: every nonempty open
+`U_X` of a curve of strictly Belyi type with a Galois cover `V → X` (`S`) admits Galois Belyi
+data (`hasGaloisBelyiData`), so `exists_belyiChain_cor38_of_data` applies. -/
+theorem exists_belyiChain_cor38₂ [NumberField K] [NumberField M]
     (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
     (S : GaloisBelyiInput CX M) :
     ∃ (c : PiChain (arithmeticExt Ω CX hcX)) (l r : ℕ) (hc : c.IsBelyiType l r)
@@ -355,16 +430,9 @@ theorem exists_belyiChain_cor38₂
           ∃ n : (arithmeticExt Ω (subCurve CX UX hUX hne) (compl_nonempty_of_le hUX hcX)).Pi,
             cor38Fill Ω CX hcX UX hUX hne α₀ n = 1 ∧
               ∀ z, (β z : (arithmeticExt Ω (subCurve CX UX hUX hne)
-                (compl_nonempty_of_le hUX hcX)).Pi) = n * z * n⁻¹ := by
-  obtain ⟨M', D, m, hm, hVa, hU, hgal, eU, eV, hs, he⟩ :=
-    exists_belyiCandidate_galois Ω hcX S UX hUX hne
-  obtain ⟨D₁, hD₁, U', h, hc', hyp, ε, hε, -⟩ := (D.isBelyiType Ω hcX).exists_cover_fill
-    (D.terminalIso Ω hcX) hDGC (D.hasInfCusp_V Ω hcX) m hm
-  exact ⟨(D.path Ω hcX).toPiChain, D.l, D.r, D.isBelyiType Ω hcX, D.terminalIso Ω hcX,
-    D.hasInfCusp_V Ω hcX, m, hm,
-    cor38_side1 Ω CX hcX UX hUX hne α₀ D ⟨D.r - m, by omega⟩ hVa hU hDGC hgal
-      (PiChain.belyiCandidate (D.isBelyiType Ω hcX) (D.terminalIso Ω hcX) m hm) eU eV hs he
-      D₁.Y D₁.hY D₁.ι ⟨D₁.inj, hD₁⟩ h hc' hyp ε hε⟩
+                (compl_nonempty_of_le hUX hcX)).Pi) = n * z * n⁻¹ :=
+  exists_belyiChain_cor38_of_data Ω CX hcX UX hUX hne α₀ (RelIsomDGCFin.of_numberField hDGC)
+    (hasGaloisBelyiData Ω hcX S UX hUX hne)
 
 end Side1Exists
 
@@ -372,7 +440,7 @@ end Side1Exists
 
 section Side2
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (CX : HypCurve K)
   (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
 
@@ -384,12 +452,13 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 nonempty open `U_X ⊆ X` (the descent of `C ⊆ C'`) such that `Π_U` is identified with
 `H = (im x.emb).comap (Π_{U_X} ↠ Π_X)` up to conjugation, and every continuous automorphism of
 `H` over `Π_X` is inner from `ker(Π_{U_X} ↠ Π_X)`. -/
-theorem cor38_side2 (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
+theorem cor38_side2 (hDGC : RelIsomDGCFin K)
     (x : CuspCandidate (arithmeticExt Ω CX hcX)) (hN : x.emb.toMonoidHom.range.Normal)
     (hL : ∀ (B : x.PiV ≃ₜ* x.PiV) (g : (arithmeticExt Ω CX hcX).Pi),
       (∀ v, x.emb (B v) = g * x.emb v * g⁻¹) →
         ∃ ψ : x.PiU ≃ₜ* x.PiU, ∀ u, x.surj (ψ u) = B (x.surj u))
-    {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+    {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
     [FiniteDimensional K M] [Algebra.IsAlgebraic M Ω]
     (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (ι : π₁ᵉᵗ(basePoint Ω C hc ≫ baseChangeSpec M Ω Γ(C.Xbar, C.U)) →ₜ* x.PiU)
@@ -485,9 +554,10 @@ end Side2
 
 section Combine
 
-variable {K₁ K₂ : Type u} [Field K₁] [NumberField K₁] [Field K₂] [NumberField K₂]
-  (Ω₁ Ω₂ : Type u) [Field Ω₁] [Algebra K₁ Ω₁] [IsAlgClosed Ω₁] [Algebra.IsAlgebraic K₁ Ω₁]
-  [CharZero Ω₁] [Field Ω₂] [Algebra K₂ Ω₂] [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂]
+variable {K₁ K₂ : Type u} [Field K₁] [CharZero K₁] [Field K₂] [CharZero K₂]
+  (Ω₁ Ω₂ : Type u) [Field Ω₁] [Algebra K₁ Ω₁] [IsSlimGk K₁ Ω₁] [IsAlgClosed Ω₁]
+  [Algebra.IsAlgebraic K₁ Ω₁] [CharZero Ω₁] [Field Ω₂] [Algebra K₂ Ω₂] [IsSlimGk K₂ Ω₂]
+  [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂]
   [CharZero Ω₂] (CX₁ : HypCurve K₁) (hcX₁ : (CX₁.U : Set CX₁.Xbar)ᶜ.Nonempty)
   (CX₂ : HypCurve K₂) (hcX₂ : (CX₂.U : Set CX₂.Xbar)ᶜ.Nonempty)
   (Φ : (arithmeticExt Ω₁ CX₁ hcX₁).Iso (arithmeticExt Ω₂ CX₂ hcX₂))
@@ -559,8 +629,54 @@ end Combine
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
 /-- **[AbsTopII] Corollary 3.8, existence** (`Topics in Absolute Anabelian Geometry II.txt`
-l.4794–4842): let `X₁`, `X₂` be affine hyperbolic curves over number fields, `X₁` of strictly
-Belyi type with a Galois cover `V → X₁` (`S`), and `φ : Π₁ ≅ Π₂` an isomorphism of the
+l.4794–4842), for affine hyperbolic curves `X₁`, `X₂` over fields `K₁`, `K₂` of characteristic
+zero with slim absolute Galois groups (number fields, finite extensions of `ℚ_p`): let
+`φ : Π₁ ≅ Π₂` be an isomorphism of the cuspidal extensions `Πᵢ ↠ G_{Kᵢ}` and `U_{X₁} ⊆ X₁` a
+nonempty open admitting Galois Belyi data (`hB`). Assuming the rel-isom-DGC over the finite
+extensions of `K₁` and `K₂` (`hDGC₁`, `hDGC₂`), there is a nonempty open `U_{X₂} ⊆ X₂` such that
+(for any choice `α₂` of the base point change defining `Π_{U_{X₂}} ↠ Π₂`) some isomorphism
+`φ_U : Π_{U_{X₁}} ≅ Π_{U_{X₂}}` is compatible with `φ` relative to `Π_{U_{Xᵢ}} ↠ Πᵢ`. -/
+theorem cor38_exists_of_data {K₁ K₂ : Type u} [Field K₁] [CharZero K₁] [Field K₂] [CharZero K₂]
+    (Ω₁ Ω₂ : Type u) [Field Ω₁] [Algebra K₁ Ω₁] [IsSlimGk K₁ Ω₁] [IsAlgClosed Ω₁]
+    [Algebra.IsAlgebraic K₁ Ω₁] [CharZero Ω₁] [Field Ω₂] [Algebra K₂ Ω₂] [IsSlimGk K₂ Ω₂]
+    [IsAlgClosed Ω₂] [Algebra.IsAlgebraic K₂ Ω₂] [CharZero Ω₂]
+    (hDGC₁ : RelIsomDGCFin K₁) (hDGC₂ : RelIsomDGCFin K₂)
+    (CX₁ : HypCurve K₁) (hcX₁ : (CX₁.U : Set CX₁.Xbar)ᶜ.Nonempty)
+    (CX₂ : HypCurve K₂) (hcX₂ : (CX₂.U : Set CX₂.Xbar)ᶜ.Nonempty)
+    (Φ : (arithmeticExt Ω₁ CX₁ hcX₁).Iso (arithmeticExt Ω₂ CX₂ hcX₂))
+    (UX₁ : CX₁.Xbar.Opens) (hUX₁ : UX₁ ≤ CX₁.U) (hne₁ : (UX₁ : Set CX₁.Xbar).Nonempty)
+    (hB : HasGaloisBelyiData Ω₁ CX₁ hcX₁ UX₁)
+    (α₁ : fiber (basePoint Ω₁ CX₁ hcX₁) ≅
+      fiber (fillPoint Ω₁ (subCurve CX₁ UX₁ hUX₁ hne₁) (compl_nonempty_of_le hUX₁ hcX₁) hUX₁)) :
+    ∃ (UX₂ : CX₂.Xbar.Opens) (hUX₂ : UX₂ ≤ CX₂.U) (hne₂ : (UX₂ : Set CX₂.Xbar).Nonempty),
+      ∀ α₂ : fiber (basePoint Ω₂ CX₂ hcX₂) ≅
+          fiber (fillPoint Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)
+            hUX₂),
+        ∃ φU : (arithmeticExt Ω₁ (subCurve CX₁ UX₁ hUX₁ hne₁)
+              (compl_nonempty_of_le hUX₁ hcX₁)).Pi ≃ₜ*
+            (arithmeticExt Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)).Pi,
+          ∀ e, cor38Fill Ω₂ CX₂ hcX₂ UX₂ hUX₂ hne₂ α₂ (φU e) =
+            Φ.pi (cor38Fill Ω₁ CX₁ hcX₁ UX₁ hUX₁ hne₁ α₁ e) := by
+  obtain ⟨c, l, r, hc, t, hV, m, hm, hN₁, hL₁, H₁⟩ :=
+    exists_belyiChain_cor38_of_data Ω₁ CX₁ hcX₁ UX₁ hUX₁ hne₁ α₁ hDGC₁ hB
+  have hx := PiChain.belyiCandidate_transport Φ hc t m hm
+  obtain ⟨D₂, hD₂, U', h, hc', hyp, ε, hε, q, hqfe, hq, hqK⟩ :=
+    (hc.transport (Φ := Φ)).exists_cover_fill (t.transportTrivial (Φ := Φ)) hDGC₂
+      (ChainObj.hasInfCusp_transport Φ hV) m hm
+  have H₂ := cor38_side2 Ω₂ CX₂ hcX₂ hDGC₂
+    (PiChain.belyiCandidate (hc.transport (Φ := Φ)) (t.transportTrivial (Φ := Φ)) m hm)
+    (by rw [hx]; exact CuspCandidate.normal_range_emb_transport Φ _ hN₁)
+    (by rw [hx]; exact fun B g hB ↦ lifts_of_mulEquiv _ _ Φ.pi.toMulEquiv hL₁ B g hB)
+    D₂.Y D₂.hY D₂.ι ⟨D₂.inj, hD₂⟩ h hc' hyp ε hε q hq hqK
+  rw [hx] at H₂
+  obtain ⟨UX₂, hUX₂, hne₂, H₂⟩ := H₂
+  exact ⟨UX₂, hUX₂, hne₂, fun α₂ ↦ cor38_combine₂ Ω₁ Ω₂ CX₁ hcX₁ CX₂ hcX₂ Φ UX₁ hUX₁ hne₁ α₁
+    UX₂ hUX₂ hne₂ α₂ _ hN₁ H₁ (H₂ α₂)⟩
+
+
+/-- **[AbsTopII] Corollary 3.8, existence** over number fields (`Topics in Absolute Anabelian
+Geometry II.txt` l.4794–4842): let `X₁`, `X₂` be affine hyperbolic curves over number fields, `X₁`
+of strictly Belyi type with a Galois cover `V → X₁` (`S`), and `φ : Π₁ ≅ Π₂` an isomorphism of the
 cuspidal extensions `Πᵢ ↠ G_{Kᵢ}`. Assuming the rel-isom-DGC over all number fields (`hDGC`),
 for every nonempty open `U_{X₁} ⊆ X₁` there is a nonempty open `U_{X₂} ⊆ X₂` such that (for any
 choice `α₂` of the base point change defining `Π_{U_{X₂}} ↠ Π₂`) some isomorphism
@@ -585,21 +701,9 @@ theorem cor38_exists (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsom
               (compl_nonempty_of_le hUX₁ hcX₁)).Pi ≃ₜ*
             (arithmeticExt Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)).Pi,
           ∀ e, cor38Fill Ω₂ CX₂ hcX₂ UX₂ hUX₂ hne₂ α₂ (φU e) =
-            Φ.pi (cor38Fill Ω₁ CX₁ hcX₁ UX₁ hUX₁ hne₁ α₁ e) := by
-  obtain ⟨c, l, r, hc, t, hV, m, hm, hN₁, hL₁, H₁⟩ :=
-    exists_belyiChain_cor38₂ Ω₁ CX₁ hcX₁ UX₁ hUX₁ hne₁ α₁ hDGC S
-  have hx := PiChain.belyiCandidate_transport Φ hc t m hm
-  obtain ⟨D₂, hD₂, U', h, hc', hyp, ε, hε, q, hqfe, hq, hqK⟩ :=
-    (hc.transport (Φ := Φ)).exists_cover_fill (t.transportTrivial (Φ := Φ)) hDGC
-      (ChainObj.hasInfCusp_transport Φ hV) m hm
-  have H₂ := cor38_side2 Ω₂ CX₂ hcX₂ hDGC
-    (PiChain.belyiCandidate (hc.transport (Φ := Φ)) (t.transportTrivial (Φ := Φ)) m hm)
-    (by rw [hx]; exact CuspCandidate.normal_range_emb_transport Φ _ hN₁)
-    (by rw [hx]; exact fun B g hB ↦ lifts_of_mulEquiv _ _ Φ.pi.toMulEquiv hL₁ B g hB)
-    D₂.Y D₂.hY D₂.ι ⟨D₂.inj, hD₂⟩ h hc' hyp ε hε q hq hqK
-  rw [hx] at H₂
-  obtain ⟨UX₂, hUX₂, hne₂, H₂⟩ := H₂
-  exact ⟨UX₂, hUX₂, hne₂, fun α₂ ↦ cor38_combine₂ Ω₁ Ω₂ CX₁ hcX₁ CX₂ hcX₂ Φ UX₁ hUX₁ hne₁ α₁
-    UX₂ hUX₂ hne₂ α₂ _ hN₁ H₁ (H₂ α₂)⟩
+            Φ.pi (cor38Fill Ω₁ CX₁ hcX₁ UX₁ hUX₁ hne₁ α₁ e) :=
+  cor38_exists_of_data Ω₁ Ω₂ (RelIsomDGCFin.of_numberField hDGC)
+    (RelIsomDGCFin.of_numberField hDGC) CX₁ hcX₁ CX₂ hcX₂ Φ UX₁ hUX₁ hne₁
+    (hasGaloisBelyiData Ω₁ hcX₁ S UX₁ hUX₁ hne₁) α₁
 
 end CurvesJacobian.Cusp

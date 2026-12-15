@@ -66,7 +66,7 @@ end AlgebraicGeometry.FiniteEtale
 
 namespace CurvesJacobian.Cusp.GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A) (hDGC : RelIsomDGC.Exists D.M) {P' : Subgroup D.Nrm}
@@ -224,7 +224,7 @@ lemma lineQuotCurveIso_spec_enlZ0 :
         Spec.map (CommRingCat.ofHom (algebraMap K (D.enlM₀ hDGC hrel))) :=
   D.coverIso_spec_enlZ0 hDGC hrel
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] [IsAlgClosed Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] [IsAlgClosed Ω] [CharZero Ω] in
 /-- `Spec K ⟶ Spec K` is the identity. -/
 lemma specMap_algebraMap_self_enl : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 _ := by
   rw [Algebra.algebraMap_self]

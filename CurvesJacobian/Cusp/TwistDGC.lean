@@ -103,7 +103,7 @@ end Twist
 
 section TwistSpec
 
-variable {M : Type u} [Field M] [NumberField M] (α : M ≃+* M) (C : HypCurve M)
+variable {M : Type u} [Field M] [CharZero M] (α : M ≃+* M) (C : HypCurve M)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 include hc in
@@ -132,11 +132,25 @@ lemma twistSpecIso_inv_sKU :
 
 end TwistSpec
 
+/-- The inverse of an isomorphism lying over `Spec β` lies over `Spec β⁻¹`. -/
+lemma inv_sKU_semilinear {M : Type u} [Field M] {C₁ C₂ : HypCurve M}
+    (F : Spec Γ(C₁.Xbar, C₁.U) ≅ Spec Γ(C₂.Xbar, C₂.U)) (β : M ≃+* M)
+    (hF : F.hom ≫ sKU C₂ = sKU C₁ ≫ specRingEquiv β) :
+    F.inv ≫ sKU C₁ = sKU C₂ ≫ specRingEquiv β.symm := by
+  have e : specRingEquiv β ≫ specRingEquiv β.symm = 𝟙 _ := by
+    change Spec.map _ ≫ Spec.map _ = _
+    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
+    convert Spec.map_id (CommRingCat.of M)
+    ext x
+    simp
+  rw [← cancel_epi F.hom, F.hom_inv_id_assoc, ← Category.assoc, hF, Category.assoc, e,
+    Category.comp_id]
+
 /-! ### The twisted rel-isom-DGC -/
 
 section TwistDGC
 
-variable {M : Type u} [Field M] [NumberField M] (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable {M : Type u} [Field M] [CharZero M] (Ω : Type u) [Field Ω] [Algebra M Ω] [IsSlimGk M Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] (α : M ≃+* M)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic

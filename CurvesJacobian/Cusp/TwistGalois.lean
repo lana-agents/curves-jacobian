@@ -261,9 +261,9 @@ end Res
 
 section DGC
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
-  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M : Type u} [Field M] [NumberField M] [Algebra K M]
-  [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
+  [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M : Type u} [Field M] [CharZero M] [Algebra K M]
+  [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 

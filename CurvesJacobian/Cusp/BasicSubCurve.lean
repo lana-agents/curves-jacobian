@@ -29,10 +29,10 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {M : Type u} [Field M] [NumberField M] (C : HypCurve M)
+variable {M : Type u} [Field M] [CharZero M] (C : HypCurve M)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) (r : Γ(C.Xbar, C.U)) (hr : r ≠ 0)
 
-omit [NumberField M] in
+omit [CharZero M] in
 include hr in
 /-- The basic open `D(r)` of a nonzero section `r ∈ Γ(X̄, U)` is nonempty. -/
 lemma basicSubCurve_nonempty : (C.Xbar.basicOpen r : Set C.Xbar).Nonempty := by
@@ -69,7 +69,7 @@ lemma basicSubCurveIso_hom :
     (basicSubCurveIso C hc r).hom =
       Spec.map (CommRingCat.ofHom (basicSectionsAlgEquiv C hc r).toRingEquiv.toRingHom) := rfl
 
-omit [NumberField M] in
+omit [CharZero M] in
 /-- `resAlg` of `D(r) ⊆ U` is the restriction map of the structure presheaf. -/
 lemma resAlg_basicOpen_apply (a : Γ(C.Xbar, C.U)) :
     resAlg M (C.Xbar.basicOpen_le r) a =

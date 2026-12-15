@@ -63,7 +63,7 @@ end Res
 
 namespace GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A B : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A)
@@ -202,7 +202,7 @@ lemma range_comap (φ : B.grp →ₜ* A.grp) (hinj : Function.Injective φ)
 
 /-! ### The cover attached to an open normal subgroup of `Π_Y` -/
 
-lemma range_mk {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω]
+lemma range_mk {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
     [IsScalarTower K M Ω] [FiniteDimensional K M] (Y : HypCurve M)
     (hY : (Y.U : Set Y.Xbar)ᶜ.Nonempty)
     (ι : π₁ᵉᵗ(basePoint Ω Y hY ≫ baseChangeSpec M Ω Γ(Y.Xbar, Y.U)) →ₜ* A.grp)

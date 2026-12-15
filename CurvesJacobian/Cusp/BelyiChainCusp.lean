@@ -57,7 +57,7 @@ namespace CurvesJacobian.Cusp
 
 section Cusps
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
@@ -90,13 +90,14 @@ theorem not_commensurable_bot_of_mem_arithCusps
 
 end Cusps
 
-variable {K : Type u} [Field K] [NumberField K] {M : Type u} [Field M] [NumberField M]
+variable {K : Type u} [Field K] [CharZero K] {M : Type u} [Field M] [CharZero M]
   [Algebra K M]
 
 namespace BelyiData
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-  [CharZero Ω] [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω] [IsAlgClosed Ω]
+  [Algebra.IsAlgebraic K Ω]
+  [CharZero Ω] [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
   {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (D : BelyiData (M := M) CX)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -111,7 +112,8 @@ theorem exists_arithCusps_V_infinite :
     have hc := card_compl_eq_cuspDegree_of_isCurveOver (k := M) Ω D.CQ.U D.CQ.nonempty
     exact lt_of_lt_of_le (by omega : 1 < 3) (D.h3Q.trans hc.symm.le)
   have hIinf := not_commensurable_bot_of_mem_arithCusps Ω D.CQ D.hcQ h2 hI
-  obtain ⟨J, hJ, hJI, hfin⟩ := exists_arithCusps_coverHom_le Ω D.CQ D.hcQ D.CV D.hcV D.FQ hI
+  obtain ⟨J, hJ, hJI, hfin⟩ :=
+    exists_arithCusps_coverHom_le_tower Ω D.CQ D.hcQ D.CV D.hcV D.FQ D.hFQ hI
   refine ⟨J, hJ, fun hJfin ↦ hIinf ?_⟩
   have hcomm : (J.map (coverPiHom Ω D.CQ D.hcQ D.CV D.hcV D.FQ).toMonoidHom).Commensurable I :=
     ⟨hfin, by rw [Subgroup.relIndex_eq_one.2 hJI]; exact one_ne_zero⟩

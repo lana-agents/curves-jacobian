@@ -79,7 +79,7 @@ end GroupTheory
 
 namespace GeomModel
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty} {A : ChainObj (arithmeticExt Ω CX hcX)}
   (D : GeomModel Ω CX hcX A)
@@ -332,7 +332,7 @@ is the image of a geometric model of `A`** (assuming the rel-isom-DGC over all n
 Shrink `D` to a model `D₂` with image `T ⊆ P'` normal in `A` (`GeomModel.exists_model_normal_le`),
 so that `N_A(T) = A`, and enlarge `D₂` to `P'` (`GeomModel.enlarge`). -/
 theorem exists_enlarge (D : GeomModel Ω CX hcX A)
-    (hDGC : ∀ (k : Type u) [Field k] [NumberField k], RelIsomDGC.Exists k)
+    (hDGC : RelIsomDGCFin K)
     (P' : Subgroup A.grp) (hP' : IsOpen (P' : Set A.grp))
     (hnorm : A.Delta ≤ Subgroup.normalizer (P' : Set A.grp))
     (htf : IsTorsionFreeSubgroup (P' ⊓ A.Delta)) :

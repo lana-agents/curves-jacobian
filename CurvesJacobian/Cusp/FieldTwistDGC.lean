@@ -100,7 +100,7 @@ end Twist
 
 section TwistSpec
 
-variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [NumberField M₂]
+variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [CharZero M₂]
   (α : M₂ ≃+* M₁) (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
 
 include hc in
@@ -133,8 +133,9 @@ end TwistSpec
 
 section TwistDGC
 
-variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [NumberField M₁] [NumberField M₂]
-  (Ω : Type u) [Field Ω] [Algebra M₁ Ω] [Algebra M₂ Ω] [IsAlgClosed Ω]
+variable {M₁ M₂ : Type u} [Field M₁] [Field M₂] [CharZero M₁] [CharZero M₂]
+  (Ω : Type u) [Field Ω] [Algebra M₁ Ω] [IsSlimGk M₁ Ω] [Algebra M₂ Ω] [IsSlimGk M₂ Ω]
+    [IsAlgClosed Ω]
   [Algebra.IsAlgebraic M₁ Ω] (α : M₂ ≃+* M₁)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -461,9 +462,10 @@ end Res
 
 section DGC
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] {M₁ M₂ : Type u} [Field M₁] [Field M₂]
-  [NumberField M₁] [NumberField M₂] [Algebra K M₁] [Algebra K M₂] [Algebra M₁ Ω] [Algebra M₂ Ω]
+  [CharZero M₁] [CharZero M₂] [Algebra K M₁] [Algebra K M₂] [Algebra M₁ Ω] [IsSlimGk M₁ Ω]
+    [Algebra M₂ Ω] [IsSlimGk M₂ Ω]
   [IsScalarTower K M₁ Ω] [IsScalarTower K M₂ Ω] [Algebra.IsAlgebraic M₁ Ω]
   [Algebra.IsAlgebraic M₂ Ω]
 

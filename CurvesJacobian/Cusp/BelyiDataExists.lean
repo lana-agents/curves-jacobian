@@ -287,15 +287,13 @@ theorem exists_belyi_open_le_finSub_ge_up (X₀ : Scheme.{u}) [X₀.Over (Spec (
 
 end BelyiUp
 
-variable {K : Type u} [Field K] [NumberField K] {M : Type u} [Field M] [NumberField M]
-  [Algebra K M]
+variable {K : Type u} [Field K] {M : Type u} [Field M] [Algebra K M]
 
 /-- **Input of [AbsTopII] Example 3.6 (ii)** (Definition 3.5, *strictly Belyi type*, normalised)
 for an affine hyperbolic curve `CX` over `K`: over a number field `M ⊇ K`, a hyperbolic curve
 `CV = (V̄, V)` with a cusp, a finite étale `FV : V ⟶ X` over `Spec M ⟶ Spec K` and a finite étale
 `FQ : V ⟶ Q` over `M` onto an open `Q ⊆ ℙ¹_M ∖ {0, 1, ∞}`. -/
-structure StrictlyBelyiInput (CX : HypCurve K) (M : Type u) [Field M] [NumberField M]
-    [Algebra K M] where
+structure StrictlyBelyiInput (CX : HypCurve K) (M : Type u) [Field M] [Algebra K M] where
   /-- The curve `(V̄, V)`. -/
   CV : HypCurve M
   hcV : (CV.U : Set CV.Xbar)ᶜ.Nonempty
@@ -319,7 +317,7 @@ attribute [instance] StrictlyBelyiInput.finFV StrictlyBelyiInput.finFQ
 
 section FinSub
 
-variable (Ω : Type u) [Field Ω] [Algebra M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra M Ω] [NumberField M]
 
 instance numberField_finSub' (M' : FinSub M Ω) : NumberField M'.1 :=
   haveI := M'.2
@@ -370,8 +368,9 @@ end Hyp
 
 /-! ### The construction -/
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω] [IsScalarTower K M Ω] [IsAlgClosed Ω]
-  [Algebra.IsAlgebraic M Ω] {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
+variable [NumberField K] [NumberField M] (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω]
+  [IsScalarTower K M Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] {CX : HypCurve K}
+  (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
   (S : StrictlyBelyiInput CX M)
 
 namespace StrictlyBelyiInput

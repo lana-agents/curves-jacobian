@@ -75,7 +75,7 @@ end Galois
 
 section FillG
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U₁ : C.Xbar.Opens} (h₁ : C.U ≤ U₁)
   (hc₁ : (U₁ : Set C.Xbar)ᶜ.Nonempty)
@@ -99,7 +99,7 @@ lemma projGkFill_fillTransport (y) :
 
 end FillG
 
-variable {K : Type u} [Field K] [NumberField K] {M : Type u} [Field M] [NumberField M]
+variable {K : Type u} [Field K] [CharZero K] {M : Type u} [Field M] [CharZero M]
   [Algebra K M]
 
 /-- **Belyi data** for an affine hyperbolic curve `CX` over `K` ([AbsTopII] Example 3.6): curves
@@ -167,8 +167,9 @@ attribute [instance] BelyiData.finFV BelyiData.finFQ BelyiData.finβ
 
 namespace BelyiData
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω]
-  [CharZero Ω] [Algebra M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
+variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω] [IsAlgClosed Ω]
+  [Algebra.IsAlgebraic K Ω]
+  [CharZero Ω] [Algebra M Ω] [IsSlimGk M Ω] [IsScalarTower K M Ω] [Algebra.IsAlgebraic M Ω]
   {CX : HypCurve K} (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (D : BelyiData (M := M) CX)
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
@@ -361,11 +362,13 @@ lemma isOpen_range_j₂ : IsOpen (Set.range (D.j₂ Ω)) := isOpen_range_coverPi
 theorem cuspMatchQ : (D.A₁ Ω hcX).CuspMatch (E' := arithmeticExt Ω D.CQ D.hcQ) (D.j₂ Ω) := by
   refine ChainObj.cuspMatch_of_commensurable (arithCusps Ω D.CV D.hcV) (fun J hJ ↦ ?_)
     fun I' hI' ↦ ?_
-  · obtain ⟨I, hI, hle, hidx⟩ := exists_arithCusps_map_coverPiHom Ω CX hcX D.CV D.hcV D.FV hJ
+  · obtain ⟨I, hI, hle, hidx⟩ :=
+      exists_arithCusps_map_coverPiHom_tower Ω CX hcX D.CV D.hcV D.FV D.hFV hJ
     refine ⟨I, hI, ?_⟩
     rw [ChainObj.image_coverObj, ChainObj.image_base]
     exact Subgroup.commensurable_comap_of_map_le (D.φ₁_injective Ω hcX) hle hidx
-  · obtain ⟨J, hJ, hle, hidx⟩ := exists_arithCusps_coverHom_le Ω D.CQ D.hcQ D.CV D.hcV D.FQ hI'
+  · obtain ⟨J, hJ, hle, hidx⟩ :=
+      exists_arithCusps_coverHom_le_tower Ω D.CQ D.hcQ D.CV D.hcV D.FQ D.hFQ hI'
     exact ⟨J, hJ, Subgroup.commensurable_of_le hle hidx⟩
 
 /-- `A₃ = Π_P` (the end of the pushed run of fillings of `Q`). -/
@@ -407,15 +410,17 @@ theorem cuspMatchW : (D.A₄ Ω hcX).CuspMatch (E' := arithmeticExt Ω D.CW D.hc
     (ContinuousMonoidHom.id _) := by
   refine ChainObj.cuspMatch_of_commensurable (arithCusps Ω D.CW D.hcW) (fun J hJ ↦ ?_)
     fun I' hI' ↦ ⟨I', hI', ?_⟩
-  · obtain ⟨IP, hIP, hle1, hidx1⟩ := exists_arithCusps_map_coverPiHom Ω D.CP D.hcP D.CW D.hcW D.β hJ
+  · obtain ⟨IP, hIP, hle1, hidx1⟩ :=
+      exists_arithCusps_map_coverPiHom_tower Ω D.CP D.hcP D.CW D.hcW D.β D.hβ hJ
     haveI := nonempty_fillOpen Ω D.CQ (D.hleQ (Fin.last D.l))
     obtain ⟨IQ, hIQ, hIQe⟩ := exists_mem_arithCusps_map_fillMap Ω D.CQ D.hcQ
       (D.hleQ (Fin.last D.l)) (D.hcUQ (Fin.last D.l)) (D.hypQ (Fin.last D.l))
       (fillAlpha Ω D.CQ D.hcQ (D.hleQ (Fin.last D.l)) (D.hcUQ (Fin.last D.l))
         (D.hypQ (Fin.last D.l))) hIP
     obtain ⟨JV, hJV, hle2, hidx2⟩ :=
-      exists_arithCusps_coverHom_le Ω D.CQ D.hcQ D.CV D.hcV D.FQ hIQ
-    obtain ⟨I, hI, hle3, hidx3⟩ := exists_arithCusps_map_coverPiHom Ω CX hcX D.CV D.hcV D.FV hJV
+      exists_arithCusps_coverHom_le_tower Ω D.CQ D.hcQ D.CV D.hcV D.FQ D.hFQ hIQ
+    obtain ⟨I, hI, hle3, hidx3⟩ :=
+      exists_arithCusps_map_coverPiHom_tower Ω CX hcX D.CV D.hcV D.FV D.hFV hJV
     refine ⟨I, hI, ?_⟩
     have h1 : (D.A₁ Ω hcX).image I = I.comap Φ₁ :=
       ChainObj.image_coverObj_base (D.φ₁ Ω hcX) (D.φ₁_injective Ω hcX)

@@ -104,7 +104,7 @@ end Group
 
 /-! ### Cuspidal inertia under filling -/
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] (C : HypCurve K)
   (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) {U' : C.Xbar.Opens} (h : C.U ≤ U')
   (hc' : (U' : Set C.Xbar)ᶜ.Nonempty)
@@ -113,7 +113,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 
 set_option backward.isDefEq.respectTransparency false
 
-omit [NumberField K] [Algebra.IsAlgebraic K Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra.IsAlgebraic K Ω] in
 /-- Places centred on a smaller open are centred on a larger one. -/
 lemma isCentredOn_mono {V V' : (geomCurve Ω C).Opens} [Nonempty V] [Nonempty V'] (hV : V ≤ V')
     {W : ValuationSubring (FFClosure (geomCurve Ω C))}
@@ -338,7 +338,7 @@ theorem exists_mem_arithCusps_map_fillMap
 
 section Step
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
   [Nonempty (baseChangeOpen K Ω U')] in
 lemma specMap_resAlg_comp {U₁ U₂ : C.Xbar.Opens} (h₁ : C.U ≤ U₁) (h₂ : U₁ ≤ U₂) :
     Spec.map (CommRingCat.ofHom (resAlg K h₁).toRingHom) ≫

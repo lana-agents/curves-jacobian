@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: LANA Project
 -/
 import CurvesJacobian.Cusp.TwistGalois
+import CurvesJacobian.Cusp.DGCFin
 
 /-!
 # Geometric models of chain objects and the semilinear action on them (MR8.5, option (A))
@@ -11,7 +12,7 @@ import CurvesJacobian.Cusp.TwistGalois
 For the arithmetic cuspidal extension `E = Π_X ↠ G_K` of an affine hyperbolic curve `X` over a
 number field `K` (`CurvesJacobian.Cusp.arithmeticExt`) and a chain object `A` of `E`
 ([AbsTopI] Def 4.2 (iii)), a **geometric model** (`CurvesJacobian.Cusp.GeomModel A`) is a
-hyperbolic curve `Y` with a cusp over a number field `K ⊆ M ⊆ Ω` together with an open embedding
+hyperbolic curve `Y` with a cusp over a finite extension `K ⊆ M ⊆ Ω` together with an open embedding
 `ι : Π_Y ↪ A` whose image is normalised by `Δ_A` (i.e. normal in the open subgroup
 `N_A(ι(Π_Y)) ⊇ Δ_A`; lead decision for the `•` steps, where the model is normal only in the
 stabiliser of a torsion-free `J ⊴ Δ_A`, [AbsTopI] Lemma 4.1 (v), (vi)), compatible with the
@@ -47,7 +48,7 @@ noncomputable section
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] {Ω : Type u} [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] {Ω : Type u} [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] {CX : HypCurve K}
   {hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty}
 
@@ -62,13 +63,13 @@ def toGk (A : ChainObj (arithmeticExt Ω CX hcX)) : A.grp →* π₁ᵉᵗ(sK) :
 
 variable (Ω CX hcX) in
 /-- **A geometric model of a chain object** `A` of `Π_X ↠ G_K`: a hyperbolic curve `Y` with a cusp
-over a number field `K ⊆ M ⊆ Ω` and an open embedding `ι : Π_Y ↪ A` whose image is normalised by
+over a finite extension `K ⊆ M ⊆ Ω` and an open embedding `ι : Π_Y ↪ A` whose image is normalised by
 `Δ_A`, lying over `res : G_M ↪ G_K` up to conjugation by some `g₀ ∈ G_K`. -/
 structure GeomModel (A : ChainObj (arithmeticExt Ω CX hcX)) where
   /-- The field of definition `K ⊆ M ⊆ Ω` of the model. -/
   M : Type u
   [field : Field M]
-  [numberField : NumberField M]
+  [charZero : CharZero M]
   [algK : Algebra K M]
   [algΩ : Algebra M Ω]
   [tower : IsScalarTower K M Ω]
@@ -94,7 +95,7 @@ structure GeomModel (A : ChainObj (arithmeticExt Ω CX hcX)) where
 
 namespace GeomModel
 
-attribute [instance] field numberField algK algΩ tower finDim
+attribute [instance] field charZero algK algΩ tower finDim
 
 variable {A : ChainObj (arithmeticExt Ω CX hcX)} (D : GeomModel Ω CX hcX A)
 
@@ -102,6 +103,9 @@ variable {A : ChainObj (arithmeticExt Ω CX hcX)} (D : GeomModel Ω CX hcX A)
 abbrev Pi := π₁ᵉᵗ(basePoint Ω D.Y D.hY ≫ baseChangeSpec D.M Ω Γ(D.Y.Xbar, D.Y.U))
 
 instance : Algebra.IsAlgebraic D.M Ω := Algebra.IsAlgebraic.tower_top (K := K) D.M
+
+/-- `G_M` is slim (`M / K` is finite). -/
+instance : IsSlimGk D.M Ω := isSlimGk_of_finite K D.M Ω
 
 /-- A choice of the conjugating element `g₀`. -/
 def g₀ : π₁ᵉᵗ(sK) := D.toG_eq.choose
@@ -244,7 +248,7 @@ theorem eq_of_semilinearAut (g : D.Nrm) {α : D.M ≃ₐ[K] D.M}
     (HF : IsConjInduced F.hom (D.conjPi g)) (HG : IsConjInduced G.hom (D.conjPi g)) : F = G :=
   eq_of_isConjInduced_of_relIsomDGC_gal (D.conjPi g) hα (D.res_projGk_conjPi g) hF hG HF HG
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 lemma specRingEquiv_refl (L : Type u) [Field L] :
     specRingEquiv (RingEquiv.refl L) = 𝟙 (Spec (.of L)) := by
   change Spec.map (CommRingCat.ofHom (RingHom.id L)) = _
@@ -287,7 +291,7 @@ lemma resAut_unique (g : D.Nrm) {α β : D.M ≃ₐ[K] D.M}
     (hβ : ∀ x, algebraMap D.M Ω (β x) = D.tau g (algebraMap D.M Ω x)) : α = β :=
   AlgEquiv.ext fun x ↦ (algebraMap D.M Ω).injective ((hα x).trans (hβ x).symm)
 
-omit [NumberField K] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
+omit [CharZero K] [IsSlimGk K Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω] in
 /-- `res : G_K → G_K` is the identity. -/
 lemma resGal_self (s : π₁ᵉᵗ(sK)) : resGal K Ω K s = s := by
   have e : sKM K K = 𝟙 _ := by

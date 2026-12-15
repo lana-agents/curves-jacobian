@@ -141,9 +141,10 @@ def quotientComapEquiv {E P : Type*} [Group E] [Group P] (f : E →* P)
 
 namespace CurvesJacobian.Cusp
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+  {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
   [Algebra.IsAlgebraic M Ω]
   (CX : HypCurve K) (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty) (UX : CX.Xbar.Opens)
   (hUX : UX ≤ CX.U) (hne : (UX : Set CX.Xbar).Nonempty)
@@ -161,7 +162,7 @@ attribute [local instance] isAlgClosure_of_isAlgebraic
 Cor 3.7 (b)): a `StrictlyBelyiInput` whose `FV : V ⟶ X` is a Galois object of the Galois
 category of finite étale `Spec Γ(X)`-schemes. For IUT's `X = E ∖ {0}` this is
 `[2] : E ∖ E[2] ⟶ E ∖ {0}` over `K(E[2])` (Galois with group `E[2]`). -/
-structure GaloisBelyiInput (M : Type u) [Field M] [NumberField M] [Algebra K M]
+structure GaloisBelyiInput (M : Type u) [Field M] [Algebra K M]
     extends StrictlyBelyiInput CX M where
   isGalois : haveI := isIntegral_specSections CX hcX; IsGalois (coverObj toStrictlyBelyiInput.FV)
 

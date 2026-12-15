@@ -902,7 +902,98 @@ theorem coverConst_of_tower : CoverConst Ω C hc C' hc' F := by
     change (coverσ Ω C hc C' hc' F).symm _ = _
     rw [RingEquiv.symm_apply_eq, coverσ_algebraMap_K Ω C hc C' hc' F hF]
 
+include hF in
+/-- **Places over cusps correspond** for a cover lying over a tower `K ⊆ K' ⊆ Ω`. -/
+theorem isCuspPlace_comap_coverσ_tower (W : ValuationSubring (FFClosure (geomCurve Ω C'))) :
+    IsCuspPlace Ω C' hc' W ↔
+      IsCuspPlace Ω C hc (W.comap (coverσ Ω C hc C' hc' F : _ →+* _)) :=
+  isCuspPlace_comap_coverσ' Ω C hc C' hc' F (coverConst_of_tower Ω C hc C' hc' F hF) W
+
+include hF in
+/-- **(b)** for a cover lying over a tower `K ⊆ K' ⊆ Ω`. -/
+theorem exists_arithCusps_map_coverPiHom_tower [IsSlimGk K Ω] [IsSlimGk K' Ω]
+    {J} (hJ : J ∈ arithCusps Ω C' hc') :
+    ∃ I ∈ arithCusps Ω C hc, J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom ≤ I ∧
+      (J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom).relIndex I ≠ 0 :=
+  exists_arithCusps_map_coverPiHom' Ω C hc C' hc' F (coverConst_of_tower Ω C hc C' hc' F hF) hJ
+
+include hF in
+/-- **(a)** for a cover lying over a tower `K ⊆ K' ⊆ Ω`. -/
+theorem exists_arithCusps_coverHom_le_tower [IsSlimGk K Ω] [IsSlimGk K' Ω]
+    {I} (hI : I ∈ arithCusps Ω C hc) :
+    ∃ J ∈ arithCusps Ω C' hc', J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom ≤ I ∧
+      (J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom).relIndex I ≠ 0 :=
+  exists_arithCusps_coverHom_le' Ω C hc C' hc' F (coverConst_of_tower Ω C hc C' hc' F hF) hI
+
 end Tower
+
+/-! #### Covers lying over an isomorphism of constant fields -/
+
+section Semilinear
+
+variable (φ : K ≃+* K')
+  (hF : F ≫ Spec.map (CommRingCat.ofHom (algebraMap K Γ(C.Xbar, C.U))) =
+    Spec.map (CommRingCat.ofHom (algebraMap K' Γ(C'.Xbar, C'.U))) ≫
+      Spec.map (CommRingCat.ofHom (φ : K →+* K')))
+
+include hF in
+/-- `σ` maps `K ⊆ Ω` to `K' ⊆ Ω` along `φ` for a cover lying over `Spec φ`. -/
+lemma coverσ_algebraMap_semilinear (a : K) :
+    coverσ Ω C hc C' hc' F (algebraMap Ω (FFClosure (geomCurve Ω C)) (algebraMap K Ω a)) =
+      algebraMap Ω (FFClosure (geomCurve Ω C')) (algebraMap K' Ω (φ a)) := by
+  have hring : (coverRing C C' F).comp (algebraMap K Γ(C.Xbar, C.U)) =
+      (algebraMap K' Γ(C'.Xbar, C'.U)).comp (φ : K →+* K') := by
+    have h1 : Spec.map (CommRingCat.ofHom ((coverRing C C' F).comp
+          (algebraMap K Γ(C.Xbar, C.U)))) =
+        Spec.map (CommRingCat.ofHom ((algebraMap K' Γ(C'.Xbar, C'.U)).comp
+          (φ : K →+* K'))) := by
+      rw [CommRingCat.ofHom_comp, CommRingCat.ofHom_comp, Spec.map_comp, Spec.map_comp,
+        specMap_coverRing, hF]
+    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
+  rw [← secEmb_algebraMap Ω C (isAffineOpen_U C hc), coverσ_secEmb,
+    show coverRing C C' F (algebraMap K Γ(C.Xbar, C.U) a) =
+      algebraMap K' Γ(C'.Xbar, C'.U) (φ a) from RingHom.congr_fun hring a,
+    secEmb_algebraMap Ω C' (isAffineOpen_U C' hc')]
+
+include hF in
+/-- **`CoverConst` for a cover lying over an isomorphism `φ : K ≃+* K'`** (e.g. a semilinear
+isomorphism of curves). -/
+theorem coverConst_of_semilinear : CoverConst Ω C hc C' hc' F := by
+  refine ⟨fun c ↦ ?_, fun c ↦ ?_⟩
+  · exact exists_algebraMap_eq_of_isAlgebraic_Omega Ω C' _
+      (isAlgebraic_apply_of_semilinear (K₀ := K)
+        ((coverσ Ω C hc C' hc' F : FFClosure (geomCurve Ω C) →+* FFClosure (geomCurve Ω C')).comp
+          (algebraMap Ω (FFClosure (geomCurve Ω C))))
+        ((algebraMap K' Ω).comp (φ : K →+* K'))
+        (coverσ_algebraMap_semilinear Ω C hc C' hc' F φ hF) c)
+  · refine exists_algebraMap_eq_of_isAlgebraic_Omega Ω C _
+      (isAlgebraic_apply_of_semilinear (K₀ := K')
+        (((coverσ Ω C hc C' hc' F).symm : FFClosure (geomCurve Ω C') →+*
+          FFClosure (geomCurve Ω C)).comp (algebraMap Ω (FFClosure (geomCurve Ω C'))))
+        ((algebraMap K Ω).comp (φ.symm : K' →+* K)) (fun b ↦ ?_) c)
+    change (coverσ Ω C hc C' hc' F).symm _ = _
+    rw [RingEquiv.symm_apply_eq, RingHom.comp_apply, coverσ_algebraMap_semilinear Ω C hc C' hc' F
+      φ hF]
+    simp
+
+include hF in
+/-- **Places over cusps correspond** for a cover lying over an isomorphism `φ : K ≃+* K'`. -/
+theorem isCuspPlace_comap_coverσ_semilinear
+    (W : ValuationSubring (FFClosure (geomCurve Ω C'))) :
+    IsCuspPlace Ω C' hc' W ↔
+      IsCuspPlace Ω C hc (W.comap (coverσ Ω C hc C' hc' F : _ →+* _)) :=
+  isCuspPlace_comap_coverσ' Ω C hc C' hc' F (coverConst_of_semilinear Ω C hc C' hc' F φ hF) W
+
+include hF in
+/-- **(b)** for a cover lying over an isomorphism `φ : K ≃+* K'`. -/
+theorem exists_arithCusps_map_coverPiHom_semilinear [IsSlimGk K Ω] [IsSlimGk K' Ω]
+    {J} (hJ : J ∈ arithCusps Ω C' hc') :
+    ∃ I ∈ arithCusps Ω C hc, J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom ≤ I ∧
+      (J.map (coverPiHom Ω C hc C' hc' F).toMonoidHom).relIndex I ≠ 0 :=
+  exists_arithCusps_map_coverPiHom' Ω C hc C' hc' F
+    (coverConst_of_semilinear Ω C hc C' hc' F φ hF) hJ
+
+end Semilinear
 
 end Cover
 

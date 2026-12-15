@@ -82,16 +82,18 @@ end Res
 
 /-! ### The cover `V' ⟶ V ⟶ X` -/
 
-variable {K : Type u} [Field K] [NumberField K] (Ω : Type u) [Field Ω] [Algebra K Ω]
+variable {K : Type u} [Field K] [CharZero K] (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSlimGk K Ω]
   [IsAlgClosed Ω] [Algebra.IsAlgebraic K Ω] [CharZero Ω]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M] [Algebra M Ω] [IsScalarTower K M Ω]
+  {M : Type u} [Field M] [CharZero M] [Algebra K M] [Algebra M Ω] [IsSlimGk M Ω]
+    [IsScalarTower K M Ω]
   [Algebra.IsAlgebraic M Ω]
-  {M' : Type u} [Field M'] [NumberField M'] [Algebra M M'] [Algebra M' Ω] [IsScalarTower M M' Ω]
+  {M' : Type u} [Field M'] [CharZero M'] [Algebra M M'] [Algebra M' Ω] [IsSlimGk M' Ω]
+    [IsScalarTower M M' Ω]
   [Algebra K M'] [IsScalarTower K M M'] [IsScalarTower K M' Ω] [Algebra.IsAlgebraic M' Ω]
 
 attribute [local instance] isAlgClosure_of_isAlgebraic
 
-omit [NumberField K] [Algebra K M'] [IsScalarTower K M M'] in
+omit [CharZero K] [IsSlimGk K Ω] [Algebra K M'] [IsScalarTower K M M'] in
 /-- A base change of `Spec M' ⟶ Spec M` is finite étale. -/
 lemma isFiniteEtale_of_isPullback_sKU {C : HypCurve M} {C' : HypCurve M'}
     {aV : Spec Γ(C'.Xbar, C'.U) ⟶ Spec Γ(C.Xbar, C.U)}
