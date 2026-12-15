@@ -28,6 +28,7 @@ import CurvesJacobian.Cusp.BelyiChainHV
 import CurvesJacobian.Cusp.BelyiCover
 import CurvesJacobian.Cusp.BelyiCuspSpec
 import CurvesJacobian.Cusp.BelyiCuspSpecPadic
+import CurvesJacobian.Cusp.BelyiDataBaseChange
 import CurvesJacobian.Cusp.BelyiDataExists
 import CurvesJacobian.Cusp.BelyiGaloisCover
 import CurvesJacobian.Cusp.BigLoops
@@ -130,6 +131,7 @@ import CurvesJacobian.Cusp.GaloisDescentOpen
 import CurvesJacobian.Cusp.GaloisFibreTransitive
 import CurvesJacobian.Cusp.GaloisOfNormal
 import CurvesJacobian.Cusp.GaloisQuotient
+import CurvesJacobian.Cusp.GaloisSubcover
 import CurvesJacobian.Cusp.GenusBaseChange
 import CurvesJacobian.Cusp.GenusLocAn
 import CurvesJacobian.Cusp.GenusLocAnEq
