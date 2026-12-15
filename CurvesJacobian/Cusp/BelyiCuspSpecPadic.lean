@@ -181,4 +181,81 @@ theorem cor38_exists_padic_numberField
 
 end NumberField
 
+/-! ### IUT's once-punctured elliptic curve -/
+
+section OncePunctured
+
+variable {K₀ : Type u} [Field K₀] [NumberField K₀] [Algebra K₀ K] {E : WeierstrassCurve K₀}
+  [E.IsElliptic]
+
+variable (K E) in
+/-- `X = (E ∖ {O})_K`, the base change of IUT's once-punctured elliptic curve to `K`. -/
+abbrev hypCurveXK : HypCurve K := (hypCurveX E).bcExt K
+
+variable (K E) in
+lemma compl_XEK_nonempty : ((hypCurveXK K E).U : Set (hypCurveXK K E).Xbar)ᶜ.Nonempty :=
+  HypCurve.bcExt_cusp K _ (compl_XE_nonempty E)
+
+/-- **[AbsTopII] Cor 3.7 (b) over `K/ℚ_p` for `X = (E ∖ {O})_K`**, with `E` an elliptic curve over
+a number field `K₀ ⊆ K` with `K₀`-rational `E[2]` (`hE`; IUT I Def 3.1 (b)), for every nonempty
+open `U_X = (U_{X₀})_K` defined over `K₀`. The only global hypothesis is `hDGC`. -/
+theorem belyiCusp_complete_padic_oncePunctured
+    (hDGC : LocAn.ForallMLF.{u} p fun L _ _ ↦ RelIsomDGC.Exists L) (hE : E.Ψ₂Sq.Splits)
+    (UX₀ : (hypCurveX E).Xbar.Opens) (hUX₀ : UX₀ ≤ (hypCurveX E).U)
+    (hne₀ : (UX₀ : Set (hypCurveX E).Xbar).Nonempty)
+    (α₀ : fiber (basePoint Ω (hypCurveXK K E) (compl_XEK_nonempty K E)) ≅
+      fiber (fillPoint Ω (subCurve (hypCurveXK K E) _ (preimage_bcπ_le_U K hUX₀)
+        (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+        (compl_XEK_nonempty K E)) (preimage_bcπ_le_U K hUX₀))) :
+    ∃ x ∈ belyiCusp (arithmeticExt Ω (hypCurveXK K E) (compl_XEK_nonempty K E)),
+      x.emb.toMonoidHom.range.Normal ∧
+      (∀ (B : x.PiV ≃ₜ* x.PiV)
+        (g : (arithmeticExt Ω (hypCurveXK K E) (compl_XEK_nonempty K E)).Pi),
+        (∀ v, x.emb (B v) = g * x.emb v * g⁻¹) →
+          ∃ ψ : x.PiU ≃ₜ* x.PiU, ∀ u, x.surj (ψ u) = B (x.surj u)) ∧
+      ∃ (k : (arithmeticExt Ω (hypCurveXK K E) (compl_XEK_nonempty K E)).Pi)
+        (J : x.PiU ≃ₜ* x.emb.toMonoidHom.range.comap (cor38Fill Ω (hypCurveXK K E)
+          (compl_XEK_nonempty K E) _ (preimage_bcπ_le_U K hUX₀)
+          (preimage_bcπ_nonempty K hne₀) α₀)),
+        ∀ u, cor38Fill Ω (hypCurveXK K E) (compl_XEK_nonempty K E) _
+            (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀) α₀ (J u) =
+          k * x.emb (x.surj u) * k⁻¹ := by
+  obtain ⟨S⟩ := nonempty_galoisBelyiInput E hE
+  exact belyiCusp_complete_padic_numberField p Ω (compl_XE_nonempty E) S hDGC UX₀ hUX₀ hne₀ α₀
+
+/-- **[AbsTopII] Cor 3.8 (existence) over `K/ℚ_p` for `X = (E ∖ {O})_K`**, `E` as in
+`belyiCusp_complete_padic_oncePunctured`, for every nonempty open `U_X = (U_{X₀})_K` defined over
+`K₀` and every `Φ : Π_X ≅ Π_{X₂}` with `X₂` an affine hyperbolic curve over a finite extension of
+`ℚ_p`. The only global hypothesis is `hDGC`. -/
+theorem cor38_exists_padic_oncePunctured
+    (hDGC : LocAn.ForallMLF.{u} p fun L _ _ ↦ RelIsomDGC.Exists L) (hE : E.Ψ₂Sq.Splits)
+    {K₂ : Type u} [Field K₂] [Algebra ℚ_[p] K₂] [FiniteDimensional ℚ_[p] K₂] [CharZero K₂]
+    (Ω₂ : Type u) [Field Ω₂] [Algebra K₂ Ω₂] [IsSlimGk K₂ Ω₂] [IsAlgClosed Ω₂]
+    [Algebra.IsAlgebraic K₂ Ω₂] [CharZero Ω₂] (CX₂ : HypCurve K₂)
+    (hcX₂ : (CX₂.U : Set CX₂.Xbar)ᶜ.Nonempty)
+    (Φ : (arithmeticExt Ω (hypCurveXK K E) (compl_XEK_nonempty K E)).Iso
+      (arithmeticExt Ω₂ CX₂ hcX₂))
+    (UX₀ : (hypCurveX E).Xbar.Opens) (hUX₀ : UX₀ ≤ (hypCurveX E).U)
+    (hne₀ : (UX₀ : Set (hypCurveX E).Xbar).Nonempty)
+    (α₀ : fiber (basePoint Ω (hypCurveXK K E) (compl_XEK_nonempty K E)) ≅
+      fiber (fillPoint Ω (subCurve (hypCurveXK K E) _ (preimage_bcπ_le_U K hUX₀)
+        (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+        (compl_XEK_nonempty K E)) (preimage_bcπ_le_U K hUX₀))) :
+    ∃ (UX₂ : CX₂.Xbar.Opens) (hUX₂ : UX₂ ≤ CX₂.U) (hne₂ : (UX₂ : Set CX₂.Xbar).Nonempty),
+      ∀ α₂ : fiber (basePoint Ω₂ CX₂ hcX₂) ≅
+          fiber (fillPoint Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)
+            hUX₂),
+        ∃ φU : (arithmeticExt Ω (subCurve (hypCurveXK K E) _ (preimage_bcπ_le_U K hUX₀)
+              (preimage_bcπ_nonempty K hne₀)) (compl_nonempty_of_le (preimage_bcπ_le_U K hUX₀)
+              (compl_XEK_nonempty K E))).Pi ≃ₜ*
+            (arithmeticExt Ω₂ (subCurve CX₂ UX₂ hUX₂ hne₂) (compl_nonempty_of_le hUX₂ hcX₂)).Pi,
+          ∀ e, cor38Fill Ω₂ CX₂ hcX₂ UX₂ hUX₂ hne₂ α₂ (φU e) =
+            Φ.pi (cor38Fill Ω (hypCurveXK K E) (compl_XEK_nonempty K E) _
+              (preimage_bcπ_le_U K hUX₀) (preimage_bcπ_nonempty K hne₀) α₀ e) := by
+  obtain ⟨S⟩ := nonempty_galoisBelyiInput E hE
+  exact cor38_exists_padic_numberField p Ω (compl_XE_nonempty E) S hDGC Ω₂ CX₂ hcX₂ Φ UX₀ hUX₀
+    hne₀ α₀
+
+end OncePunctured
+
 end CurvesJacobian.Cusp
