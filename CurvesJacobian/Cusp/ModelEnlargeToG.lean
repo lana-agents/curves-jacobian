@@ -170,7 +170,7 @@ theorem exists_toGk_enlPhi : ∃ c : π₁ᵉᵗ(sK), ∀ e : D.enlE₁ hDGC hre
   refine ⟨D.g₀ * c, fun e ↦ ?_⟩
   change a e = (D.g₀ * c) * b e * (D.g₀ * c)⁻¹
   have hz : ((D.g₀ * c) * b e)⁻¹ * a e * (D.g₀ * c) = 1 := by
-    refine isSlim_Gk (K := K) Ω ⟨_, hopen⟩ _ ?_
+    refine IsSlimGk.isSlim (K := K) (Ω := Ω) ⟨_, hopen⟩ _ ?_
     rintro _ ⟨m, hm, rfl⟩
     have hmE : m ∈ D.enlE₁ hDGC hrel :=
       coverSubgroup_le_quot (ρ := D.enlCoverAut hDGC hrel) (D.enlPt_spec hDGC hrel) hm
