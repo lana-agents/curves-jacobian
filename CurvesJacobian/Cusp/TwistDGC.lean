@@ -203,12 +203,14 @@ def twistTheta (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     (fundamentalGroupMap (specRingEquiv α) (rfl : sM ≫ specRingEquiv α = _)).toMonoidHom
 
 omit [Algebra.IsAlgebraic M Ω] in
+omit [IsSlimGk M Ω] in
 lemma twistTheta_bijective (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     Function.Bijective (twistTheta Ω α C hc) :=
   (autContinuousMulEquivOfIso (twistFibM Ω α C hc)).bijective.comp
     (fundamentalGroupMap_bijective_of_isIso (specRingEquiv α) rfl)
 
 omit [Algebra.IsAlgebraic M Ω] in
+omit [IsSlimGk M Ω] in
 /-- **`twistPiEquiv` lies over `Θ₀ = twistTheta`.** -/
 lemma projGk_twistPiEquiv (C : HypCurve M) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (σ : π₁ᵉᵗ(basePoint Ω (C.twist α) (twist_cusp α C hc) ≫

@@ -292,6 +292,7 @@ lemma exists_theta_of_res_conj [FiniteDimensional K M]
   refine ⟨Θ, hΘ, fun σ ↦ resGal_injective (K := K) (Ω := Ω) M ?_⟩
   rw [hφ, hΘ]
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC over conjugation by a Galois element, existence**: for hyperbolic curves
 `C₁, C₂` over a number field `M ⊇ K` with cusps, `τ ∈ Gal(Ω/K)` restricting to `α ∈ Aut_K(M)`,
 every continuous isomorphism `φ : Π_{U₁} ≃ₜ* Π_{U₂}` with `res ∘ pr₂ ∘ φ = conj(τ⁻¹) ∘ res ∘ pr₁`
@@ -309,6 +310,7 @@ theorem exists_isConjInduced_of_relIsomDGC_gal [FiniteDimensional K M] (hDGC : R
   exact exists_isConjInduced_of_relIsomDGC_twist Ω α.toRingEquiv hDGC φ Θ
     (isConjInduced_of_res_conj hα Θ hΘ) hφ'
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC over conjugation by a Galois element, uniqueness.** -/
 theorem eq_of_isConjInduced_of_relIsomDGC_gal [FiniteDimensional K M]
     (φ : π₁ᵉᵗ(basePoint Ω C₁ hc₁ ≫ baseChangeSpec M Ω Γ(C₁.Xbar, C₁.U)) ≃ₜ*

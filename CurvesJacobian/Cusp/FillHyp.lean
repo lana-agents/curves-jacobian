@@ -78,6 +78,7 @@ theorem ker_projGkFill_eq_range :
   rfl
 
 include hc' in
+omit [IsSlimGk K Ω] in
 /-- **Hyperbolicity of the filled curve `(X̄, U')` from a non-commutative `Δ_{U'}`**: if
 `ker(projGkFill : Π_{U'} → G_K)` is not commutative then `2 < 2 g(X̄) + Σ_{c ∉ U'} [κ(c) : K]`
 (the hypothesis `hyp` of `fillCurve`). -/

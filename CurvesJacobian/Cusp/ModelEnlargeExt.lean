@@ -261,6 +261,7 @@ lemma isScalarTower_enlAlgebraM₀ :
 def enlZ0PiEquiv :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     (arithmeticExt Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel)).Pi ≃ₜ* D.enlE₁ hDGC hrel :=
   coverCurvePiEquiv Ω (D.enlL hDGC hrel) (D.enlL_cusp hDGC hrel) (D.enlWHom hDGC hrel)
     (D.enlPt hDGC hrel ≫ D.enlQ hDGC hrel) (D.enlQuotPt_spec hDGC hrel)
@@ -269,6 +270,7 @@ def enlZ0PiEquiv :
 theorem isConjInduced_enlZ0PiEquiv :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     IsConjInduced
       ((lineQuotCurveIso K (D.enlT hDGC hrel) (D.enlH hDGC hrel) (D.enlH_ne_zero hDGC hrel)
         (D.finite_enlT hDGC hrel) (D.enlH_etale hDGC hrel) (D.enlRho hDGC hrel)
@@ -276,6 +278,7 @@ theorem isConjInduced_enlZ0PiEquiv :
       (fun γ ↦ ((D.enlZ0PiEquiv hDGC hrel γ : D.enlE₁ hDGC hrel) : π₁ᵉᵗ(D.enlEta hDGC hrel))) :=
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   (isConjInduced_coverPiEquiv Ω (D.enlL hDGC hrel) (D.enlL_cusp hDGC hrel) (D.enlZ0 hDGC hrel)
     (D.enlZ0_cusp hDGC hrel) (D.enlWHom hDGC hrel) (D.enlPt hDGC hrel ≫ D.enlQ hDGC hrel)
     (D.enlQuotPt_spec hDGC hrel) _).congr_fun fun _ ↦ rfl

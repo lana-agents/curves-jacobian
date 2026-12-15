@@ -368,7 +368,7 @@ end Hyp
 
 /-! ### The construction -/
 
-variable (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω]
+variable [CharZero K] [CharZero M] (Ω : Type u) [Field Ω] [Algebra K Ω] [Algebra M Ω]
   [IsScalarTower K M Ω] [IsAlgClosed Ω] [Algebra.IsAlgebraic M Ω] {CX : HypCurve K}
   (hcX : (CX.U : Set CX.Xbar)ᶜ.Nonempty)
   (S : StrictlyBelyiInput CX M)

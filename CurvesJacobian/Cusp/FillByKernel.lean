@@ -111,6 +111,7 @@ lemma isCentredOn_baseChangeOpen_iff_mem (V : C.Xbar.Opens) (hV : C.U ≤ V)
       ⟨C.Xbar.presheaf.germ _ y hyV a, by rw [Scheme.algebraMap_germ_eq_germToFunctionField]⟩⟩
 
 omit [Algebra.IsAlgebraic K Ω] in
+omit [IsSlimGk K Ω] in
 /-- A place `W ⊇ Ω` not centred on `U_Ω` is centred at a point outside `U`. -/
 lemma not_mem_of_stalkVS_eq_comap_ffEmb {W : ValuationSubring (FFClosure (geomCurve Ω C))}
     (hW : ∀ c : Ω, algebraMap Ω (FFClosure (geomCurve Ω C)) c ∈ W)
@@ -134,6 +135,7 @@ lemma exists_map_geomCuspInertia_eq_conj {W W' : ValuationSubring (FFClosure (ge
   obtain ⟨τ, rfl⟩ := exists_algEquiv_comap_eq W W' e'
   exact ⟨arithAction Ω C hc τ, map_geomCuspInertia_comap Ω C hc hW τ hW'⟩
 
+omit [IsSlimGk K Ω] in
 /-- **Inertia groups of places centred in `U' ∖ U` lie in the filling kernel.** -/
 theorem map_geomCuspInertia_le_ker_fillMap_of_mem {U' : C.Xbar.Opens} (h : C.U ≤ U')
     (hc' : (U' : Set C.Xbar)ᶜ.Nonempty) [Nonempty (baseChangeOpen K Ω U')]

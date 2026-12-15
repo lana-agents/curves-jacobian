@@ -235,6 +235,7 @@ theorem exists_projGk_enlZ0PiEquiv :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
     haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∃ c : π₁ᵉᵗ(Spec.map (CommRingCat.ofHom (algebraMap K Ω))), ∀ γ,
       projGk Ω (D.enlL hDGC hrel) (D.enlL_cusp hDGC hrel)
         ((D.enlZ0PiEquiv hDGC hrel γ : D.enlE₁ hDGC hrel) : π₁ᵉᵗ(D.enlEta hDGC hrel)) =
@@ -242,6 +243,7 @@ theorem exists_projGk_enlZ0PiEquiv :
           (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel) γ) * c⁻¹ := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   have hF : ((lineQuotCurveIso K (D.enlT hDGC hrel) (D.enlH hDGC hrel) (D.enlH_ne_zero hDGC hrel)
       (D.finite_enlT hDGC hrel) (D.enlH_etale hDGC hrel) (D.enlRho hDGC hrel)
@@ -265,12 +267,14 @@ theorem exists_toGk_enlPhi_enlZ0 :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
     haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∃ g₀' : π₁ᵉᵗ(sK), ∀ γ,
       toGk A ((D.enlPhi hDGC hrel hPP' (D.enlZ0PiEquiv hDGC hrel γ) : D.Nrm) : A.grp) =
         g₀' * resGal K Ω (D.enlM₀ hDGC hrel)
           (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel) γ) * g₀'⁻¹ := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   obtain ⟨c', hc'⟩ := D.exists_toGk_enlPhi hDGC hrel hPP'
   obtain ⟨c, hc⟩ := D.exists_projGk_enlZ0PiEquiv hDGC hrel
@@ -282,10 +286,12 @@ theorem exists_toGk_enlPhi_enlZ0 :
 theorem mem_ker_projGk_enlZ0_iff :
     letI := D.enlAlgebraM₀ hDGC hrel
     haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+    haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
     ∀ γ, γ ∈ (projGk Ω (D.enlZ0 hDGC hrel) (D.enlZ0_cusp hDGC hrel)).toMonoidHom.ker ↔
       ((D.enlPhi hDGC hrel hPP' (D.enlZ0PiEquiv hDGC hrel γ) : D.Nrm) : A.grp) ∈ A.Delta := by
   letI := D.enlAlgebraM₀ hDGC hrel
   haveI := D.isAlgebraic_enlAlgebraM₀ hDGC hrel
+  haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI := D.isScalarTower_enlAlgebraM₀ hDGC hrel
   haveI : FiniteDimensional K (D.enlM₀ hDGC hrel) :=
     Module.Finite.of_restrictScalars_finite ℚ K (D.enlM₀ hDGC hrel)

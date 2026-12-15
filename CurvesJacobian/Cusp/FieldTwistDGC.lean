@@ -193,6 +193,7 @@ def twistTheta₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
 omit [IsSlimGk M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 lemma twistTheta₂_bijective (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty) :
     Function.Bijective (twistTheta₂ Ω α C hc) :=
   (autContinuousMulEquivOfIso (twistFibM₂ Ω α C hc)).bijective.comp
@@ -200,6 +201,7 @@ lemma twistTheta₂_bijective (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.No
 
 omit [Algebra.IsAlgebraic M₁ Ω] in
 omit [IsSlimGk M₂ Ω] in
+omit [IsSlimGk M₁ Ω] in
 /-- **`twistPiEquiv₂` lies over `Θ₀ = twistTheta₂`.** -/
 lemma projGk_twistPiEquiv₂ (C : HypCurve M₂) (hc : (C.U : Set C.Xbar)ᶜ.Nonempty)
     (σ : π₁ᵉᵗ(basePoint Ω (C.twist₂ α) (twist₂_cusp α C hc) ≫
@@ -499,6 +501,7 @@ lemma exists_theta_of_res_conj₂ [FiniteDimensional K M₂]
   refine ⟨Θ, hΘ, fun σ ↦ resGal_injective (K := K) (Ω := Ω) M₂ ?_⟩
   rw [hφ, hΘ]
 
+omit [IsSlimGk K Ω] in
 /-- **The rel-isom-DGC across two fields, Galois form**: for number fields `K ⊆ M₁, M₂ ⊆ Ω`
 (finite over `K`), hyperbolic curves `C₁` over `M₁` and `C₂` over `M₂` with cusps, and
 `c ∈ G_K`, every continuous isomorphism `φ : Π_{U₁} ≃ₜ* Π_{U₂}` with

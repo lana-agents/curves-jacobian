@@ -218,6 +218,7 @@ lemma fundamentalGroupMap_homOfLE_specTensorIso (δ) :
     (Category.assoc (basePoint Ω C hc) _ _).symm
   exact congrArg (fun φ : _ →ₜ* _ ↦ φ δ) (c1.symm.trans (c3.trans c2))
 
+omit [IsSlimGk K Ω] in
 /-- **`fillMap ∘ geomToPi = geomToPiFill ∘ geomFill`.** -/
 theorem fillMap_geomToPi (g) :
     fillMap Ω C hc h (geomToPi Ω C hc g) = geomToPiFill Ω C hc h hc' (geomFill Ω C h g) := by
@@ -390,6 +391,7 @@ lemma fillStepMap_fillMap (γ) :
 
 omit [Algebra.IsAlgebraic K Ω] [CharZero Ω] [Nonempty (baseChangeOpen K Ω U')] in
 include hc₂ in
+omit [IsSlimGk K Ω] in
 lemma fillStepMap_surjective : Function.Surjective (fillStepMap Ω C hc h₁ h₂) := fun y ↦ by
   obtain ⟨γ, rfl⟩ := fillMap_surjective Ω C hc (h₁.trans h₂) hc₂ y
   exact ⟨_, fillStepMap_fillMap Ω C hc h₁ h₂ γ⟩
