@@ -9,7 +9,9 @@
 # root. Writes to OUTDIR:
 #   lake-cache.tar.xz.part-NN   the xz-compressed tar, split into parts below GitHub's 2 GiB
 #                               limit for release assets (concatenate them to decompress);
-#   lake-cache-manifest.txt     the key, the commit, the packages and the parts with sha256.
+#   lake-cache-manifest.txt     the key, the commit, the packages (`package NAME REV`; manifest
+#                               packages without `.lake/build` are skipped with a warning and listed
+#                               as `not-built NAME REV`) and the parts with sha256.
 set -euo pipefail
 
 out="${1:?usage: scripts/lake-cache-pack.sh OUTDIR}"
@@ -27,13 +29,16 @@ provided="$( { echo mathlib; jq -r '.packages[].name' .lake/packages/mathlib/lak
 
 paths=(.lake/build)
 packages=()
+not_built=()
 while IFS=$'\t' read -r name rev; do
   if grep -qxF "$name" <<<"$provided"; then
     continue
   fi
   if [ ! -d ".lake/packages/$name/.lake/build" ]; then
-    echo "lake-cache-pack: .lake/packages/$name/.lake/build is missing; run a complete lake build first" >&2
-    exit 1
+    # Listed in the manifest but never compiled (e.g. not imported): nothing to pack.
+    echo "lake-cache-pack: warning: .lake/packages/$name/.lake/build is missing; skipping $name (not built)" >&2
+    not_built+=("$name $rev")
+    continue
   fi
   paths+=(".lake/packages/$name/.lake/build")
   packages+=("$name $rev")
@@ -50,6 +55,7 @@ tar --sort=name -cf - "${paths[@]}" \
   echo "toolchain $(cat lean-toolchain)"
   echo "created $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   for p in "${packages[@]}"; do echo "package $p"; done
+  for p in "${not_built[@]}"; do echo "not-built $p"; done
   for f in "$out"/lake-cache.tar.xz.part-*; do
     echo "part $(basename "$f") $(sha256sum "$f" | cut -d' ' -f1) $(stat -c %s "$f")"
   done
